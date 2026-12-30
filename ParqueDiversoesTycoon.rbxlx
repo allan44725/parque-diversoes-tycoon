@@ -1,0 +1,2016 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Workspace" referent="RBX000010">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="FilteringEnabled">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Lighting" referent="RBX000011">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="Brightness">2.2</float>
+      <float name="ClockTime">14.5</float>
+      <bool name="GlobalShadows">true</bool>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="RBX000012">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="RBX000003">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="ModuleScript" referent="RBX000001">
+        <Properties>
+          <string name="Name">NumberFormat</string>
+          <ProtectedString name="Source"><![CDATA[--!strict
+-- NumberFormat.luau
+-- Formata valores numéricos grandes para exibição amigável (ex: $1.5K, $2.3M)
+
+local NumberFormat = {}
+
+local SUFFIXES = { "", "K", "M", "B", "T", "Qa", "Qi" }
+
+function NumberFormat.formatCash(amount: number): string
+	if amount < 0 then
+		return "-" .. NumberFormat.formatCash(-amount)
+	end
+	if amount < 1000 then
+		return "$" .. tostring(math.floor(amount))
+	end
+
+	local tier = 1
+	local scaled = amount
+	while scaled >= 1000 and tier < #SUFFIXES do
+		scaled /= 1000
+		tier += 1
+	end
+
+	if scaled >= 100 then
+		return string.format("$%.0f%s", scaled, SUFFIXES[tier])
+	elseif scaled >= 10 then
+		return string.format("$%.1f%s", scaled, SUFFIXES[tier])
+	else
+		return string.format("$%.2f%s", scaled, SUFFIXES[tier])
+	end
+end
+
+return NumberFormat
+]]></ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX000002">
+        <Properties>
+          <string name="Name">TycoonConfig</string>
+          <ProtectedString name="Source"><![CDATA[--!strict
+-- TycoonConfig.luau
+-- Configuração central do Parque de Diversões Tycoon
+
+export type TycoonItem = {
+	Id: string,
+	Name: string,
+	Description: string,
+	Cost: number,
+	Dependency: string?,
+	DropValue: number?,
+	DropInterval: number?,
+	DropColor: Color3?,
+	ButtonOffset: Vector3,
+	BuildOffset: Vector3,
+	BuildType: string,
+	AccentColor: Color3,
+}
+
+export type ShopUpgrade = {
+	Id: string,
+	Name: string,
+	Description: string,
+	Cost: number,
+	Icon: string,
+}
+
+local TycoonConfig = {}
+
+TycoonConfig.MaxPlots = 4
+TycoonConfig.PlotSize = Vector3.new(90, 2, 110)
+
+-- Posições e rotações dos 4 terrenos ao redor da Praça Central
+TycoonConfig.PlotTransforms = {
+	{ Position = Vector3.new(-85, 0, -90), RotationY = 0 },
+	{ Position = Vector3.new(85, 0, -90), RotationY = 0 },
+	{ Position = Vector3.new(-85, 0, 90), RotationY = 180 },
+	{ Position = Vector3.new(85, 0, 90), RotationY = 180 },
+}
+
+-- Multiplicador ganho por Rebirth (+50% cumulativo por rebirth)
+TycoonConfig.RebirthBonusPerLevel = 0.5
+TycoonConfig.BaseRebirthCost = 500000
+
+function TycoonConfig.getRebirthCost(currentRebirths: number): number
+	return math.floor(TycoonConfig.BaseRebirthCost * (currentRebirths + 1))
+end
+
+function TycoonConfig.getRebirthMultiplier(rebirths: number): number
+	return 1 + (rebirths * TycoonConfig.RebirthBonusPerLevel)
+end
+
+-- Lista ordenada dos itens construíveis do Parque de Diversões
+TycoonConfig.Items = {
+	{
+		Id = "BilheteriaInicial",
+		Name = "Bilheteria Inicial",
+		Description = "Começa a gerar ingressos na esteira!",
+		Cost = 0,
+		Dependency = nil,
+		DropValue = 5,
+		DropInterval = 2.5,
+		DropColor = Color3.fromRGB(255, 221, 87),
+		ButtonOffset = Vector3.new(-14, 1.5, 22),
+		BuildOffset = Vector3.new(-12, 1, 14),
+		BuildType = "Bilheteria",
+		AccentColor = Color3.fromRGB(231, 76, 60),
+	},
+	{
+		Id = "BarracaPipoca",
+		Name = "Barraca de Pipoca",
+		Description = "Pipoca quentinha que gera $15 por ficha.",
+		Cost = 75,
+		Dependency = "BilheteriaInicial",
+		DropValue = 15,
+		DropInterval = 2.4,
+		DropColor = Color3.fromRGB(255, 243, 176),
+		ButtonOffset = Vector3.new(-14, 1.5, 10),
+		BuildOffset = Vector3.new(-12, 1, 2),
+		BuildType = "BarracaPipoca",
+		AccentColor = Color3.fromRGB(241, 196, 15),
+	},
+	{
+		Id = "BarracaAlgodaoDoce",
+		Name = "Barraca de Algodão-Doce",
+		Description = "Doce rosa que gera $35 por ficha.",
+		Cost = 250,
+		Dependency = "BarracaPipoca",
+		DropValue = 35,
+		DropInterval = 2.2,
+		DropColor = Color3.fromRGB(255, 159, 243),
+		ButtonOffset = Vector3.new(-14, 1.5, -2),
+		BuildOffset = Vector3.new(-12, 1, -10),
+		BuildType = "BarracaAlgodao",
+		AccentColor = Color3.fromRGB(255, 121, 198),
+	},
+	{
+		Id = "MelhoriaEsteira",
+		Name = "Esteira Turbo Neon",
+		Description = "Acelera a esteira de ingressos do parque!",
+		Cost = 500,
+		Dependency = "BarracaAlgodaoDoce",
+		DropValue = nil,
+		DropInterval = nil,
+		DropColor = nil,
+		ButtonOffset = Vector3.new(12, 1.5, 22),
+		BuildOffset = Vector3.new(0, 1, 0),
+		BuildType = "EsteiraTurbo",
+		AccentColor = Color3.fromRGB(0, 210, 211),
+	},
+	{
+		Id = "Carrossel",
+		Name = "Carrossel Clássico",
+		Description = "Brinquedo giratório que gera $85 por ficha.",
+		Cost = 1200,
+		Dependency = "MelhoriaEsteira",
+		DropValue = 85,
+		DropInterval = 2.0,
+		DropColor = Color3.fromRGB(84, 160, 255),
+		ButtonOffset = Vector3.new(14, 1.5, 10),
+		BuildOffset = Vector3.new(24, 1, 16),
+		BuildType = "Carrossel",
+		AccentColor = Color3.fromRGB(52, 152, 219),
+	},
+	{
+		Id = "BateBate",
+		Name = "Pista Bate-Bate",
+		Description = "Carrinhos elétricos que geram $180 por ficha.",
+		Cost = 3000,
+		Dependency = "Carrossel",
+		DropValue = 180,
+		DropInterval = 2.0,
+		DropColor = Color3.fromRGB(255, 107, 107),
+		ButtonOffset = Vector3.new(14, 1.5, -2),
+		BuildOffset = Vector3.new(24, 1, -8),
+		BuildType = "BateBate",
+		AccentColor = Color3.fromRGB(230, 126, 34),
+	},
+	{
+		Id = "PortalMultiplicador",
+		Name = "Portal Mágico (1.5x)",
+		Description = "Multiplica em 1.5x todas as fichas que passam pela esteira!",
+		Cost = 6500,
+		Dependency = "BateBate",
+		DropValue = nil,
+		DropInterval = nil,
+		DropColor = nil,
+		ButtonOffset = Vector3.new(-14, 1.5, -16),
+		BuildOffset = Vector3.new(0, 1, 8),
+		BuildType = "PortalMultiplicador",
+		AccentColor = Color3.fromRGB(155, 89, 182),
+	},
+	{
+		Id = "RodaGigante",
+		Name = "Roda-Gigante Panorâmica",
+		Description = "Atração gigante que gera $420 por ficha.",
+		Cost = 15000,
+		Dependency = "PortalMultiplicador",
+		DropValue = 420,
+		DropInterval = 1.8,
+		DropColor = Color3.fromRGB(46, 204, 113),
+		ButtonOffset = Vector3.new(-26, 1.5, -16),
+		BuildOffset = Vector3.new(-28, 1, -28),
+		BuildType = "RodaGigante",
+		AccentColor = Color3.fromRGB(46, 204, 113),
+	},
+	{
+		Id = "CasaDoTerror",
+		Name = "Casa do Terror",
+		Description = "Mansão assombrada que gera $950 por ficha.",
+		Cost = 35000,
+		Dependency = "RodaGigante",
+		DropValue = 950,
+		DropInterval = 1.8,
+		DropColor = Color3.fromRGB(142, 68, 173),
+		ButtonOffset = Vector3.new(14, 1.5, -16),
+		BuildOffset = Vector3.new(26, 1, -30),
+		BuildType = "CasaDoTerror",
+		AccentColor = Color3.fromRGB(142, 68, 173),
+	},
+	{
+		Id = "TorreQuedaLivre",
+		Name = "Torre Queda Livre",
+		Description = "Adrenalina pura! Gera $2.2K por ficha.",
+		Cost = 80000,
+		Dependency = "CasaDoTerror",
+		DropValue = 2200,
+		DropInterval = 1.5,
+		DropColor = Color3.fromRGB(255, 159, 67),
+		ButtonOffset = Vector3.new(-14, 1.5, -30),
+		BuildOffset = Vector3.new(-28, 1, 22),
+		BuildType = "TorreQuedaLivre",
+		AccentColor = Color3.fromRGB(255, 159, 67),
+	},
+	{
+		Id = "MontanhaRussa",
+		Name = "Mega Montanha-Russa",
+		Description = "A estrela do parque! Gera $5.5K por ficha.",
+		Cost = 200000,
+		Dependency = "TorreQuedaLivre",
+		DropValue = 5500,
+		DropInterval = 1.5,
+		DropColor = Color3.fromRGB(238, 82, 83),
+		ButtonOffset = Vector3.new(14, 1.5, -30),
+		BuildOffset = Vector3.new(0, 1, -36),
+		BuildType = "MontanhaRussa",
+		AccentColor = Color3.fromRGB(238, 82, 83),
+	},
+	{
+		Id = "CasteloDoParque",
+		Name = "Castelo Mágico do Parque",
+		Description = "O marco final do parque! Libera o Rebirth.",
+		Cost = 500000,
+		Dependency = "MontanhaRussa",
+		DropValue = 12000,
+		DropInterval = 1.4,
+		DropColor = Color3.fromRGB(255, 215, 0),
+		ButtonOffset = Vector3.new(0, 1.5, -42),
+		BuildOffset = Vector3.new(0, 1, -46),
+		BuildType = "CasteloDoParque",
+		AccentColor = Color3.fromRGB(52, 172, 224),
+	},
+}
+
+TycoonConfig.ItemsById = {} :: { [string]: TycoonItem }
+for _, item in ipairs(TycoonConfig.Items) do
+	TycoonConfig.ItemsById[item.Id] = item
+end
+
+-- Loja de Upgrades permanentes (mantidos após Rebirth)
+TycoonConfig.ShopUpgrades = {
+	{
+		Id = "SpeedBoost",
+		Name = "Tênis Turbo",
+		Description = "Aumenta sua velocidade de corrida no parque (28 WalkSpeed).",
+		Cost = 1500,
+		Icon = "⚡",
+	},
+	{
+		Id = "DoubleCash",
+		Name = "2x Dinheiro",
+		Description = "Dobra permanentemente todo o dinheiro coletado no parque!",
+		Cost = 10000,
+		Icon = "💰",
+	},
+	{
+		Id = "AutoCollector",
+		Name = "Coletor Automático",
+		Description = "Coleta o dinheiro do seu cofre automaticamente a cada 3 segundos.",
+		Cost = 25000,
+		Icon = "🤖",
+	},
+	{
+		Id = "VIPPass",
+		Name = "Passe VIP Dourado",
+		Description = "+50% de bônus extra em todos os ganhos + efeito brilhante!",
+		Cost = 100000,
+		Icon = "👑",
+	},
+}
+
+TycoonConfig.UpgradesById = {} :: { [string]: ShopUpgrade }
+for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
+	TycoonConfig.UpgradesById[upg.Id] = upg
+end
+
+return TycoonConfig
+]]></ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="RBX000013">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="ModuleScript" referent="RBX000004">
+      <Properties>
+        <string name="Name">DataManager</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- DataManager.luau
+-- Gerencia carregamento, cache em memória e salvamento automático via DataStoreService
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+
+export type PlayerData = {
+	Cash: number,
+	Rebirths: number,
+	UnlockedItems: { [string]: boolean },
+	Upgrades: { [string]: boolean },
+}
+
+local DataManager = {}
+
+local DATASTORE_NAME = "ParqueDiversoesTycoon_v1"
+local AUTO_SAVE_INTERVAL = 60
+
+local dataStore: DataStore? = nil
+do
+	local ok, ds = pcall(function()
+		return DataStoreService:GetDataStore(DATASTORE_NAME)
+	end)
+	if ok then
+		dataStore = ds
+	else
+		warn("[DataManager] DataStore indisponível (modo Studio offline?): " .. tostring(ds))
+	end
+end
+
+local sessionData: { [number]: PlayerData } = {}
+
+local function createDefaultData(): PlayerData
+	return {
+		Cash = 0,
+		Rebirths = 0,
+		UnlockedItems = {},
+		Upgrades = {},
+	}
+end
+
+local function reconcileData(raw: any): PlayerData
+	local data = createDefaultData()
+	if type(raw) ~= "table" then
+		return data
+	end
+
+	if type(raw.Cash) == "number" then
+		data.Cash = math.max(0, math.floor(raw.Cash))
+	end
+	if type(raw.Rebirths) == "number" then
+		data.Rebirths = math.max(0, math.floor(raw.Rebirths))
+	end
+	if type(raw.UnlockedItems) == "table" then
+		for k, v in pairs(raw.UnlockedItems) do
+			if type(k) == "string" and v == true then
+				data.UnlockedItems[k] = true
+			end
+		end
+	end
+	if type(raw.Upgrades) == "table" then
+		for k, v in pairs(raw.Upgrades) do
+			if type(k) == "string" and v == true then
+				data.Upgrades[k] = true
+			end
+		end
+	end
+
+	return data
+end
+
+function DataManager.loadPlayer(player: Player): PlayerData
+	local key = "Player_" .. tostring(player.UserId)
+	local loaded: any = nil
+
+	if dataStore then
+		local ok, result = pcall(function()
+			return dataStore:GetAsync(key)
+		end)
+		if ok then
+			loaded = result
+		else
+			warn("[DataManager] Falha ao carregar dados de " .. player.Name .. ": " .. tostring(result))
+		end
+	end
+
+	local data = reconcileData(loaded)
+	sessionData[player.UserId] = data
+	return data
+end
+
+function DataManager.getData(player: Player): PlayerData?
+	return sessionData[player.UserId]
+end
+
+function DataManager.savePlayer(player: Player): boolean
+	local data = sessionData[player.UserId]
+	if not data or not dataStore then
+		return false
+	end
+
+	local key = "Player_" .. tostring(player.UserId)
+	local ok, err = pcall(function()
+		dataStore:SetAsync(key, data)
+	end)
+	if not ok then
+		warn("[DataManager] Falha ao salvar dados de " .. player.Name .. ": " .. tostring(err))
+		return false
+	end
+	return true
+end
+
+function DataManager.releasePlayer(player: Player)
+	DataManager.savePlayer(player)
+	sessionData[player.UserId] = nil
+end
+
+-- Loop de Auto-Save a cada 60 segundos
+task.spawn(function()
+	while true do
+		task.wait(AUTO_SAVE_INTERVAL)
+		for _, player in ipairs(Players:GetPlayers()) do
+			DataManager.savePlayer(player)
+		end
+	end
+end)
+
+-- Garante salvamento quando o servidor fechar
+game:BindToClose(function()
+	for _, player in ipairs(Players:GetPlayers()) do
+		DataManager.savePlayer(player)
+	end
+end)
+
+return DataManager
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000005">
+      <Properties>
+        <string name="Name">InitRemotes</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- InitRemotes.server.luau
+-- Inicializa os RemoteEvents e RemoteFunctions em ReplicatedStorage.Remotes
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+if not remotesFolder then
+	remotesFolder = Instance.new("Folder")
+	remotesFolder.Name = "Remotes"
+	remotesFolder.Parent = ReplicatedStorage
+end
+
+local function ensureRemote(className: string, name: string)
+	if not remotesFolder:FindFirstChild(name) then
+		local r = Instance.new(className)
+		r.Name = name
+		r.Parent = remotesFolder
+	end
+end
+
+-- Eventos Servidor -> Cliente
+ensureRemote("RemoteEvent", "NotifyPlayer")
+ensureRemote("RemoteEvent", "SyncState")
+
+-- Ações Cliente -> Servidor
+ensureRemote("RemoteFunction", "BuyUpgrade")
+ensureRemote("RemoteFunction", "RequestRebirth")
+ensureRemote("RemoteFunction", "GetPlayerState")
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX000006">
+      <Properties>
+        <string name="Name">PlotManager</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- PlotManager.luau
+-- Constrói os 4 terrenos (plots), esteiras, coletores, botões e atrações 3D do Parque de Diversões
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+
+export type PlotInstance = {
+	Index: number,
+	Origin: CFrame,
+	Model: Model,
+	BuildsFolder: Folder,
+	ButtonsFolder: Folder,
+	DropsFolder: Folder,
+	ClaimPad: Part,
+	CollectPad: Part,
+	CollectorSensor: Part,
+	Conveyor: Part,
+	SignLabel: TextLabel,
+	VaultLabel: TextLabel,
+	Owner: Player?,
+	VaultCash: number,
+	ConveyorSpeed: number,
+	HasMultiplierPortal: boolean,
+	ActiveDroppers: { [string]: boolean },
+}
+
+local PlotManager = {}
+
+local plotsFolder = Workspace:FindFirstChild("TycoonPlots") or Instance.new("Folder")
+plotsFolder.Name = "TycoonPlots"
+plotsFolder.Parent = Workspace
+
+local function makePart(props: {
+	Name: string,
+	Size: Vector3,
+	CFrame: CFrame,
+	Color: Color3,
+	Material: Enum.Material?,
+	Shape: Enum.PartType?,
+	Transparency: number?,
+	CanCollide: boolean?,
+	Parent: Instance,
+}): Part
+	local p = Instance.new("Part")
+	p.Name = props.Name
+	p.Size = props.Size
+	p.CFrame = props.CFrame
+	p.Color = props.Color
+	p.Material = props.Material or Enum.Material.SmoothPlastic
+	if props.Shape then
+		p.Shape = props.Shape
+	end
+	p.Transparency = props.Transparency or 0
+	p.CanCollide = if props.CanCollide == nil then true else props.CanCollide
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = props.Parent
+	return p
+end
+
+local function addBillboard(parent: BasePart, title: string, subtitle: string, titleColor: Color3, offsetY: number): (TextLabel, TextLabel)
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(220, 75)
+	bb.StudsOffset = Vector3.new(0, offsetY, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 90
+	bb.Parent = parent
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.fromScale(1, 1)
+	bg.BackgroundColor3 = Color3.fromRGB(22, 26, 36)
+	bg.BackgroundTransparency = 0.2
+	bg.Parent = bb
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = bg
+
+	local t1 = Instance.new("TextLabel")
+	t1.Size = UDim2.new(1, -10, 0.55, 0)
+	t1.Position = UDim2.fromOffset(5, 2)
+	t1.BackgroundTransparency = 1
+	t1.Text = title
+	t1.TextColor3 = titleColor
+	t1.TextScaled = true
+	t1.Font = Enum.Font.FredokaOne
+	t1.Parent = bg
+
+	local t2 = Instance.new("TextLabel")
+	t2.Size = UDim2.new(1, -10, 0.42, 0)
+	t2.Position = UDim2.new(0, 5, 0.55, 0)
+	t2.BackgroundTransparency = 1
+	t2.Text = subtitle
+	t2.TextColor3 = Color3.fromRGB(245, 245, 245)
+	t2.TextScaled = true
+	t2.Font = Enum.Font.GothamBold
+	t2.Parent = bg
+
+	return t1, t2
+end
+
+function PlotManager.createAllPlots(): { PlotInstance }
+	local plots: { PlotInstance } = {}
+
+	for idx, transform in ipairs(TycoonConfig.PlotTransforms) do
+		local origin = CFrame.new(transform.Position) * CFrame.Angles(0, math.rad(transform.RotationY), 0)
+
+		local model = Instance.new("Model")
+		model.Name = "Plot_" .. tostring(idx)
+		model.Parent = plotsFolder
+
+		local buildsFolder = Instance.new("Folder")
+		buildsFolder.Name = "Builds"
+		buildsFolder.Parent = model
+
+		local buttonsFolder = Instance.new("Folder")
+		buttonsFolder.Name = "Buttons"
+		buttonsFolder.Parent = model
+
+		local dropsFolder = Instance.new("Folder")
+		dropsFolder.Name = "Drops"
+		dropsFolder.Parent = model
+
+		-- Base do terreno
+		makePart({
+			Name = "PlotBase",
+			Size = TycoonConfig.PlotSize,
+			CFrame = origin * CFrame.new(0, 0, 0),
+			Color = Color3.fromRGB(115, 198, 106),
+			Material = Enum.Material.Grass,
+			Parent = model,
+		})
+
+		-- Piso interno do parque
+		makePart({
+			Name = "ParkFloor",
+			Size = Vector3.new(82, 0.4, 102),
+			CFrame = origin * CFrame.new(0, 1.1, 0),
+			Color = Color3.fromRGB(236, 230, 215),
+			Material = Enum.Material.Cobblestone,
+			Parent = model,
+		})
+
+		-- Arco de Entrada do Parque
+		makePart({
+			Name = "ArchLeft",
+			Size = Vector3.new(2.5, 14, 2.5),
+			CFrame = origin * CFrame.new(-10, 8, 50),
+			Color = Color3.fromRGB(231, 76, 60),
+			Parent = model,
+		})
+		makePart({
+			Name = "ArchRight",
+			Size = Vector3.new(2.5, 14, 2.5),
+			CFrame = origin * CFrame.new(10, 8, 50),
+			Color = Color3.fromRGB(231, 76, 60),
+			Parent = model,
+		})
+		local archTop = makePart({
+			Name = "ArchSign",
+			Size = Vector3.new(23, 4.5, 2.5),
+			CFrame = origin * CFrame.new(0, 15.5, 50),
+			Color = Color3.fromRGB(52, 152, 219),
+			Parent = model,
+		})
+
+		local signGui = Instance.new("SurfaceGui")
+		signGui.Face = Enum.NormalId.Front
+		signGui.Parent = archTop
+
+		local signLabel = Instance.new("TextLabel")
+		signLabel.Size = UDim2.fromScale(1, 1)
+		signLabel.BackgroundTransparency = 1
+		signLabel.Text = "TERRENO LIVRE - PISE PARA REIVINDICAR"
+		signLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+		signLabel.TextScaled = true
+		signLabel.Font = Enum.Font.FredokaOne
+		signLabel.Parent = signGui
+
+		-- Pad para Reivindicar o Terreno
+		local claimPad = makePart({
+			Name = "ClaimPad",
+			Size = Vector3.new(10, 0.8, 10),
+			CFrame = origin * CFrame.new(0, 1.5, 43),
+			Color = Color3.fromRGB(46, 204, 113),
+			Material = Enum.Material.Neon,
+			Parent = model,
+		})
+		addBillboard(claimPad, "🎟️ PARQUE LIVRE", "Pise aqui para começar!", Color3.fromRGB(46, 204, 113), 4)
+
+		-- Esteira Principal (leva fichas de Z = -20 até Z = +28)
+		local conveyor = makePart({
+			Name = "Conveyor",
+			Size = Vector3.new(6, 1.2, 54),
+			CFrame = origin * CFrame.new(0, 1.8, 2),
+			Color = Color3.fromRGB(55, 62, 74),
+			Material = Enum.Material.DiamondPlate,
+			Parent = model,
+		})
+		conveyor.AssemblyLinearVelocity = conveyor.CFrame.LookVector * -14
+
+		-- Bordas laterais da esteira
+		makePart({
+			Name = "ConveyorRailL",
+			Size = Vector3.new(0.6, 2, 54),
+			CFrame = origin * CFrame.new(-3.3, 2.2, 2),
+			Color = Color3.fromRGB(241, 196, 15),
+			Parent = model,
+		})
+		makePart({
+			Name = "ConveyorRailR",
+			Size = Vector3.new(0.6, 2, 54),
+			CFrame = origin * CFrame.new(3.3, 2.2, 2),
+			Color = Color3.fromRGB(241, 196, 15),
+			Parent = model,
+		})
+
+		-- Sensor no final da esteira (onde as fichas entram no cofre)
+		local collectorSensor = makePart({
+			Name = "CollectorSensor",
+			Size = Vector3.new(7, 4, 4),
+			CFrame = origin * CFrame.new(0, 3.2, 30),
+			Color = Color3.fromRGB(46, 204, 113),
+			Material = Enum.Material.Neon,
+			Transparency = 0.25,
+			CanCollide = false,
+			Parent = model,
+		})
+
+		-- Estrutura da Cabine do Cofre
+		makePart({
+			Name = "VaultBox",
+			Size = Vector3.new(8, 6, 6),
+			CFrame = origin * CFrame.new(0, 4.2, 33),
+			Color = Color3.fromRGB(44, 62, 80),
+			Parent = model,
+		})
+
+		-- Pad de Coleta de Dinheiro
+		local collectPad = makePart({
+			Name = "CollectPad",
+			Size = Vector3.new(8, 0.8, 8),
+			CFrame = origin * CFrame.new(10, 1.5, 32),
+			Color = Color3.fromRGB(241, 196, 15),
+			Material = Enum.Material.Neon,
+			Parent = model,
+		})
+		local _, vaultLabel = addBillboard(collectPad, "💰 COFRE DO PARQUE", "$0", Color3.fromRGB(255, 221, 87), 4.5)
+
+		local plot: PlotInstance = {
+			Index = idx,
+			Origin = origin,
+			Model = model,
+			BuildsFolder = buildsFolder,
+			ButtonsFolder = buttonsFolder,
+			DropsFolder = dropsFolder,
+			ClaimPad = claimPad,
+			CollectPad = collectPad,
+			CollectorSensor = collectorSensor,
+			Conveyor = conveyor,
+			SignLabel = signLabel,
+			VaultLabel = vaultLabel,
+			Owner = nil,
+			VaultCash = 0,
+			ConveyorSpeed = 14,
+			HasMultiplierPortal = false,
+			ActiveDroppers = {},
+		}
+
+		table.insert(plots, plot)
+	end
+
+	return plots
+end
+
+function PlotManager.updateVaultDisplay(plot: PlotInstance)
+	plot.VaultLabel.Text = NumberFormat.formatCash(plot.VaultCash)
+end
+
+function PlotManager.setOwnerVisuals(plot: PlotInstance, owner: Player?)
+	plot.Owner = owner
+	if owner then
+		plot.SignLabel.Text = "🎢 PARQUE DE " .. string.upper(owner.DisplayName) .. " 🎡"
+		plot.ClaimPad.Transparency = 1
+		plot.ClaimPad.CanCollide = false
+		local bb = plot.ClaimPad:FindFirstChildOfClass("BillboardGui")
+		if bb then
+			bb.Enabled = false
+		end
+	else
+		plot.SignLabel.Text = "TERRENO LIVRE - PISE PARA REIVINDICAR"
+		plot.ClaimPad.Transparency = 0
+		plot.ClaimPad.CanCollide = true
+		local bb = plot.ClaimPad:FindFirstChildOfClass("BillboardGui")
+		if bb then
+			bb.Enabled = true
+		end
+	end
+end
+
+function PlotManager.clearPlot(plot: PlotInstance)
+	plot.BuildsFolder:ClearAllChildren()
+	plot.ButtonsFolder:ClearAllChildren()
+	plot.DropsFolder:ClearAllChildren()
+	plot.ActiveDroppers = {}
+	plot.VaultCash = 0
+	plot.ConveyorSpeed = 14
+	plot.HasMultiplierPortal = false
+	plot.Conveyor.Color = Color3.fromRGB(55, 62, 74)
+	plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
+	PlotManager.updateVaultDisplay(plot)
+end
+
+function PlotManager.createButton(plot: PlotInstance, item: TycoonConfig.TycoonItem): Part
+	local existing = plot.ButtonsFolder:FindFirstChild(item.Id)
+	if existing and existing:IsA("Part") then
+		return existing
+	end
+
+	local btn = makePart({
+		Name = item.Id,
+		Size = Vector3.new(6, 0.8, 6),
+		CFrame = plot.Origin * CFrame.new(item.ButtonOffset),
+		Color = if item.Cost == 0 then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(52, 152, 219),
+		Material = Enum.Material.Neon,
+		Parent = plot.ButtonsFolder,
+	})
+
+	local priceText = if item.Cost == 0 then "GRÁTIS!" else NumberFormat.formatCash(item.Cost)
+	addBillboard(btn, item.Name, priceText, Color3.fromRGB(255, 235, 120), 4)
+	return btn
+end
+
+-- Constrói a versão 3D procedural de cada atração do Parque de Diversões
+function PlotManager.buildItem(plot: PlotInstance, item: TycoonConfig.TycoonItem): Vector3?
+	if plot.BuildsFolder:FindFirstChild(item.Id) then
+		return nil
+	end
+
+	local model = Instance.new("Model")
+	model.Name = item.Id
+	model.Parent = plot.BuildsFolder
+
+	local baseCF = plot.Origin * CFrame.new(item.BuildOffset)
+	local spoutWorldPos: Vector3? = nil
+
+	if item.BuildType == "EsteiraTurbo" then
+		plot.ConveyorSpeed = 26
+		plot.Conveyor.Color = Color3.fromRGB(0, 180, 216)
+		plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
+		-- Arcos neon ao longo da esteira
+		for z = -15, 20, 12 do
+			makePart({
+				Name = "TurboArch",
+				Size = Vector3.new(7.5, 0.8, 0.8),
+				CFrame = plot.Origin * CFrame.new(0, 6, z),
+				Color = Color3.fromRGB(0, 245, 212),
+				Material = Enum.Material.Neon,
+				Parent = model,
+			})
+		end
+		return nil
+	elseif item.BuildType == "PortalMultiplicador" then
+		plot.HasMultiplierPortal = true
+		makePart({
+			Name = "PortalLeft",
+			Size = Vector3.new(1, 7, 1.5),
+			CFrame = baseCF * CFrame.new(-3.5, 3.5, 0),
+			Color = Color3.fromRGB(155, 89, 182),
+			Parent = model,
+		})
+		makePart({
+			Name = "PortalRight",
+			Size = Vector3.new(1, 7, 1.5),
+			CFrame = baseCF * CFrame.new(3.5, 3.5, 0),
+			Color = Color3.fromRGB(155, 89, 182),
+			Parent = model,
+		})
+		local beam = makePart({
+			Name = "PortalBeam",
+			Size = Vector3.new(6, 5.5, 0.5),
+			CFrame = baseCF * CFrame.new(0, 3.8, 0),
+			Color = Color3.fromRGB(190, 90, 255),
+			Material = Enum.Material.Neon,
+			Transparency = 0.45,
+			CanCollide = false,
+			Parent = model,
+		})
+		addBillboard(beam, "✨ PORTAL 1.5x ✨", "Multiplica fichas!", Color3.fromRGB(220, 160, 255), 4)
+		return nil
+	elseif item.BuildType == "Carrossel" then
+		makePart({
+			Name = "Base",
+			Size = Vector3.new(1.5, 16, 16),
+			CFrame = baseCF * CFrame.new(0, 0.8, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(236, 240, 241),
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		makePart({
+			Name = "Poste",
+			Size = Vector3.new(12, 2.5, 2.5),
+			CFrame = baseCF * CFrame.new(0, 6.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(241, 196, 15),
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		makePart({
+			Name = "Teto",
+			Size = Vector3.new(3, 18, 18),
+			CFrame = baseCF * CFrame.new(0, 12.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = item.AccentColor,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, 10)).Position
+	elseif item.BuildType == "RodaGigante" then
+		makePart({
+			Name = "SuporteL",
+			Size = Vector3.new(2, 24, 2),
+			CFrame = baseCF * CFrame.new(-4, 12, 0),
+			Color = Color3.fromRGB(236, 240, 241),
+			Parent = model,
+		})
+		makePart({
+			Name = "SuporteR",
+			Size = Vector3.new(2, 24, 2),
+			CFrame = baseCF * CFrame.new(4, 12, 0),
+			Color = Color3.fromRGB(236, 240, 241),
+			Parent = model,
+		})
+		makePart({
+			Name = "Roda",
+			Size = Vector3.new(2, 24, 24),
+			CFrame = baseCF * CFrame.new(0, 18, 0),
+			Color = item.AccentColor,
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, -18)).Position
+	elseif item.BuildType == "CasteloDoParque" then
+		makePart({
+			Name = "CorpoCastelo",
+			Size = Vector3.new(24, 16, 14),
+			CFrame = baseCF * CFrame.new(0, 8, 0),
+			Color = Color3.fromRGB(240, 244, 250),
+			Parent = model,
+		})
+		for _, xOff in ipairs({ -11, 0, 11 }) do
+			local h = if xOff == 0 then 26 else 20
+			makePart({
+				Name = "Torre",
+				Size = Vector3.new(h, 6, 6),
+				CFrame = baseCF * CFrame.new(xOff, h / 2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(52, 172, 224),
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
+			makePart({
+				Name = "TopoOuro",
+				Size = Vector3.new(3, 3, 3),
+				CFrame = baseCF * CFrame.new(xOff, h + 1.5, 0),
+				Color = Color3.fromRGB(255, 215, 0),
+				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Ball,
+				Parent = model,
+			})
+		end
+		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, -22)).Position
+	else
+		-- Barracas, Bilheteria, Bate-Bate, Casa do Terror, Torre, Montanha-Russa
+		local h = if item.BuildType == "TorreQuedaLivre" then 26 elseif item.BuildType == "MontanhaRussa" then 14 else 9
+		local w = if item.BuildType == "MontanhaRussa" or item.BuildType == "BateBate" then 16 else 9
+		makePart({
+			Name = "Estrutura",
+			Size = Vector3.new(w, h, 9),
+			CFrame = baseCF * CFrame.new(0, h / 2, 0),
+			Color = item.AccentColor,
+			Parent = model,
+		})
+		makePart({
+			Name = "TetoDestaque",
+			Size = Vector3.new(w + 1.5, 1.8, 10.5),
+			CFrame = baseCF * CFrame.new(0, h + 0.9, 0),
+			Color = Color3.fromRGB(255, 255, 255),
+			Material = Enum.Material.Neon,
+			Parent = model,
+		})
+
+		-- Posição do dropper sobre a esteira
+		local dropZ = math.clamp(item.BuildOffset.Z, -22, 18)
+		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, dropZ)).Position
+	end
+
+	-- Placa identificando a atração construída
+	local labelPart = model:FindFirstChildOfClass("Part")
+	if labelPart then
+		addBillboard(labelPart, item.Name, if item.DropValue then ("+" .. NumberFormat.formatCash(item.DropValue) .. "/ficha") else "Upgrade Ativo!", Color3.fromRGB(255, 255, 255), 7)
+	end
+
+	return spoutWorldPos
+end
+
+return PlotManager
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000007">
+      <Properties>
+        <string name="Name">TycoonServer</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- TycoonServer.server.luau
+-- Controlador principal do Parque de Diversões Tycoon (Plots, Droppers, Coletor, Loja e Rebirth)
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+
+local DataManager = require(script.Parent:WaitForChild("DataManager"))
+local PlotManager = require(script.Parent:WaitForChild("PlotManager"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+local SyncState = Remotes:WaitForChild("SyncState") :: RemoteEvent
+local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade") :: RemoteFunction
+local RequestRebirth = Remotes:WaitForChild("RequestRebirth") :: RemoteFunction
+local GetPlayerState = Remotes:WaitForChild("GetPlayerState") :: RemoteFunction
+
+local plots = PlotManager.createAllPlots()
+local playerPlots: { [Player]: PlotManager.PlotInstance } = {}
+local touchDebounce: { [string]: number } = {}
+
+local function getCashMultiplier(data: DataManager.PlayerData): number
+	local mult = TycoonConfig.getRebirthMultiplier(data.Rebirths)
+	if data.Upgrades["DoubleCash"] then
+		mult *= 2
+	end
+	if data.Upgrades["VIPPass"] then
+		mult *= 1.5
+	end
+	return mult
+end
+
+local function updateLeaderstats(player: Player, data: DataManager.PlayerData)
+	local ls = player:FindFirstChild("leaderstats")
+	if not ls then
+		return
+	end
+	local cashVal = ls:FindFirstChild("Dinheiro") :: IntValue?
+	local rebVal = ls:FindFirstChild("Rebirths") :: IntValue?
+	if cashVal then
+		cashVal.Value = data.Cash
+	end
+	if rebVal then
+		rebVal.Value = data.Rebirths
+	end
+end
+
+local function syncClient(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	updateLeaderstats(player, data)
+	SyncState:FireClient(player, {
+		Cash = data.Cash,
+		Rebirths = data.Rebirths,
+		Multiplier = getCashMultiplier(data),
+		Upgrades = data.Upgrades,
+		UnlockedCount = (function()
+			local c = 0
+			for _ in pairs(data.UnlockedItems) do
+				c += 1
+			end
+			return c
+		end)(),
+		TotalItems = #TycoonConfig.Items,
+		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= TycoonConfig.getRebirthCost(data.Rebirths),
+		RebirthCost = TycoonConfig.getRebirthCost(data.Rebirths),
+	})
+end
+
+local function applyCharacterUpgrades(player: Player, character: Model)
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	local humanoid = character:WaitForChild("Humanoid", 5) :: Humanoid?
+	if humanoid then
+		humanoid.WalkSpeed = if data.Upgrades["SpeedBoost"] then 28 else 16
+	end
+	if data.Upgrades["VIPPass"] then
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		if hrp and not hrp:FindFirstChild("VIPSparkles") then
+			local sp = Instance.new("Sparkles")
+			sp.Name = "VIPSparkles"
+			sp.SparkleColor = Color3.fromRGB(255, 215, 0)
+			sp.Parent = hrp
+		end
+	end
+end
+
+local function startDropperLoop(plot: PlotManager.PlotInstance, item: TycoonConfig.TycoonItem, spoutPos: Vector3)
+	if not item.DropValue or not item.DropInterval then
+		return
+	end
+	if plot.ActiveDroppers[item.Id] then
+		return
+	end
+	plot.ActiveDroppers[item.Id] = true
+
+	task.spawn(function()
+		while plot.Owner ~= nil and plot.ActiveDroppers[item.Id] do
+			local drop = Instance.new("Part")
+			drop.Name = "TicketDrop"
+			drop.Size = Vector3.new(1.5, 0.9, 1.5)
+			drop.Position = spoutPos
+			drop.Color = item.DropColor or Color3.fromRGB(255, 221, 87)
+			drop.Material = Enum.Material.Neon
+			drop.TopSurface = Enum.SurfaceType.Smooth
+			drop.BottomSurface = Enum.SurfaceType.Smooth
+			drop:SetAttribute("Value", item.DropValue)
+			drop.Parent = plot.DropsFolder
+			Debris:AddItem(drop, 12)
+
+			task.wait(item.DropInterval)
+		end
+	end)
+end
+
+local function refreshButtons(plot: PlotManager.PlotInstance, data: DataManager.PlayerData)
+	for _, item in ipairs(TycoonConfig.Items) do
+		local alreadyOwned = data.UnlockedItems[item.Id] == true
+		local depMet = (item.Dependency == nil) or (data.UnlockedItems[item.Dependency] == true)
+
+		local existingBtn = plot.ButtonsFolder:FindFirstChild(item.Id)
+		if alreadyOwned then
+			if existingBtn then
+				existingBtn:Destroy()
+			end
+		elseif depMet and not existingBtn then
+			local btn = PlotManager.createButton(plot, item)
+			btn.Touched:Connect(function(hit)
+				local owner = plot.Owner
+				if not owner or not owner.Character or not hit:IsDescendantOf(owner.Character) then
+					return
+				end
+				local key = owner.UserId .. "_btn_" .. item.Id
+				if (os.clock() - (touchDebounce[key] or 0)) < 0.7 then
+					return
+				end
+				touchDebounce[key] = os.clock()
+
+				local pData = DataManager.getData(owner)
+				if not pData or pData.UnlockedItems[item.Id] then
+					return
+				end
+
+				if pData.Cash < item.Cost then
+					NotifyPlayer:FireClient(owner, "Você precisa de " .. NumberFormat.formatCash(item.Cost) .. " para " .. item.Name .. "!", "error")
+					return
+				end
+
+				pData.Cash -= item.Cost
+				pData.UnlockedItems[item.Id] = true
+				btn:Destroy()
+
+				local spout = PlotManager.buildItem(plot, item)
+				if spout then
+					startDropperLoop(plot, item, spout)
+				end
+
+				NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
+				refreshButtons(plot, pData)
+				syncClient(owner)
+			end)
+		end
+	end
+end
+
+local function claimPlot(player: Player, plot: PlotManager.PlotInstance)
+	if plot.Owner ~= nil or playerPlots[player] ~= nil then
+		return
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+
+	playerPlots[player] = plot
+	PlotManager.setOwnerVisuals(plot, player)
+	PlotManager.clearPlot(plot)
+
+	-- Reconstrói itens já salvos no DataStore
+	for _, item in ipairs(TycoonConfig.Items) do
+		if data.UnlockedItems[item.Id] then
+			local spout = PlotManager.buildItem(plot, item)
+			if spout then
+				startDropperLoop(plot, item, spout)
+			end
+		end
+	end
+
+	refreshButtons(plot, data)
+	NotifyPlayer:FireClient(player, "Bem-vindo ao seu Parque de Diversões! Pise no botão verde para começar.", "info")
+	syncClient(player)
+end
+
+-- Configura eventos de toque em cada um dos 4 plots
+for _, plot in ipairs(plots) do
+	-- Reivindicar terreno
+	plot.ClaimPad.Touched:Connect(function(hit)
+		if plot.Owner ~= nil then
+			return
+		end
+		local character = hit.Parent
+		if not character then
+			return
+		end
+		local player = Players:GetPlayerFromCharacter(character)
+		if not player or playerPlots[player] ~= nil then
+			return
+		end
+		claimPlot(player, plot)
+	end)
+
+	-- Sensor do Coletor (fichas que chegam ao final da esteira)
+	plot.CollectorSensor.Touched:Connect(function(hit)
+		if hit.Parent ~= plot.DropsFolder then
+			return
+		end
+		local value = hit:GetAttribute("Value")
+		if type(value) ~= "number" then
+			return
+		end
+		hit:Destroy()
+
+		local owner = plot.Owner
+		if not owner then
+			return
+		end
+		local data = DataManager.getData(owner)
+		if not data then
+			return
+		end
+
+		local portalMult = if plot.HasMultiplierPortal then 1.5 else 1
+		local earned = math.floor(value * portalMult * getCashMultiplier(data))
+		plot.VaultCash += earned
+		PlotManager.updateVaultDisplay(plot)
+	end)
+
+	-- Pad de Coleta do Cofre
+	plot.CollectPad.Touched:Connect(function(hit)
+		local owner = plot.Owner
+		if not owner or not owner.Character or not hit:IsDescendantOf(owner.Character) then
+			return
+		end
+		if plot.VaultCash <= 0 then
+			return
+		end
+		local key = owner.UserId .. "_collect"
+		if (os.clock() - (touchDebounce[key] or 0)) < 0.5 then
+			return
+		end
+		touchDebounce[key] = os.clock()
+
+		local data = DataManager.getData(owner)
+		if not data then
+			return
+		end
+
+		local collected = plot.VaultCash
+		plot.VaultCash = 0
+		data.Cash += collected
+		PlotManager.updateVaultDisplay(plot)
+		NotifyPlayer:FireClient(owner, "+" .. NumberFormat.formatCash(collected) .. " coletados!", "cash")
+		syncClient(owner)
+	end)
+end
+
+-- Loop do Upgrade AutoCollector (coleta a cada 3 segundos)
+task.spawn(function()
+	while true do
+		task.wait(3)
+		for player, plot in pairs(playerPlots) do
+			local data = DataManager.getData(player)
+			if data and data.Upgrades["AutoCollector"] and plot.VaultCash > 0 then
+				local collected = plot.VaultCash
+				plot.VaultCash = 0
+				data.Cash += collected
+				PlotManager.updateVaultDisplay(plot)
+				syncClient(player)
+			end
+		end
+	end
+end)
+
+-- RemoteFunction: Estado inicial do jogador
+GetPlayerState.OnServerInvoke = function(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return nil
+	end
+	return {
+		Cash = data.Cash,
+		Rebirths = data.Rebirths,
+		Multiplier = getCashMultiplier(data),
+		Upgrades = data.Upgrades,
+		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= TycoonConfig.getRebirthCost(data.Rebirths),
+		RebirthCost = TycoonConfig.getRebirthCost(data.Rebirths),
+	}
+end
+
+-- RemoteFunction: Comprar Upgrade na Loja
+BuyUpgrade.OnServerInvoke = function(player: Player, upgradeId: string)
+	if type(upgradeId) ~= "string" then
+		return false, "Upgrade inválido."
+	end
+	local upg = TycoonConfig.UpgradesById[upgradeId]
+	if not upg then
+		return false, "Upgrade não encontrado."
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	if data.Upgrades[upgradeId] then
+		return false, "Você já possui este upgrade!"
+	end
+	if data.Cash < upg.Cost then
+		return false, "Dinheiro insuficiente (" .. NumberFormat.formatCash(upg.Cost) .. ")."
+	end
+
+	data.Cash -= upg.Cost
+	data.Upgrades[upgradeId] = true
+	if player.Character then
+		applyCharacterUpgrades(player, player.Character)
+	end
+	syncClient(player)
+	NotifyPlayer:FireClient(player, "Upgrade desbloqueado: " .. upg.Name .. "!", "success")
+	return true, "Comprado com sucesso!"
+end
+
+-- RemoteFunction: Fazer Rebirth
+RequestRebirth.OnServerInvoke = function(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+
+	local cost = TycoonConfig.getRebirthCost(data.Rebirths)
+	local hasCastle = data.UnlockedItems["CasteloDoParque"] == true
+	if not hasCastle and data.Cash < cost then
+		return false, "Construa o Castelo do Parque ou junte " .. NumberFormat.formatCash(cost) .. " para dar Rebirth!"
+	end
+
+	data.Rebirths += 1
+	data.Cash = 0
+	data.UnlockedItems = {}
+
+	local plot = playerPlots[player]
+	if plot then
+		PlotManager.clearPlot(plot)
+		refreshButtons(plot, data)
+	end
+
+	syncClient(player)
+	NotifyPlayer:FireClient(player, "🔥 REBIRTH #" .. tostring(data.Rebirths) .. "! Multiplicador agora: " .. string.format("%.1fx", getCashMultiplier(data)), "success")
+	return true, "Rebirth realizado!"
+end
+
+-- Entrada e saída de jogadores
+Players.PlayerAdded:Connect(function(player: Player)
+	local data = DataManager.loadPlayer(player)
+
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	ls.Parent = player
+
+	local cashVal = Instance.new("IntValue")
+	cashVal.Name = "Dinheiro"
+	cashVal.Value = data.Cash
+	cashVal.Parent = ls
+
+	local rebVal = Instance.new("IntValue")
+	rebVal.Name = "Rebirths"
+	rebVal.Value = data.Rebirths
+	rebVal.Parent = ls
+
+	player.CharacterAdded:Connect(function(character)
+		applyCharacterUpgrades(player, character)
+	end)
+
+	syncClient(player)
+end)
+
+Players.PlayerRemoving:Connect(function(player: Player)
+	local plot = playerPlots[player]
+	if plot then
+		PlotManager.clearPlot(plot)
+		PlotManager.setOwnerVisuals(plot, nil)
+		playerPlots[player] = nil
+	end
+	DataManager.releasePlayer(player)
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000008">
+      <Properties>
+        <string name="Name">WorldBuilder</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- WorldBuilder.server.luau
+-- Constrói a Praça Central do Parque de Diversões, calçadas e iluminação festiva
+
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+-- Iluminação alegre de parque de diversões
+Lighting.ClockTime = 14.5
+Lighting.Brightness = 2.2
+Lighting.Ambient = Color3.fromRGB(115, 130, 150)
+Lighting.OutdoorAmbient = Color3.fromRGB(140, 160, 180)
+Lighting.GlobalShadows = true
+
+local mapFolder = Workspace:FindFirstChild("WorldMap") or Instance.new("Folder")
+mapFolder.Name = "WorldMap"
+mapFolder.Parent = Workspace
+
+local function makePart(props: {
+	Name: string,
+	Size: Vector3,
+	CFrame: CFrame,
+	Color: Color3,
+	Material: Enum.Material?,
+	Shape: Enum.PartType?,
+	Parent: Instance?,
+}): Part
+	local p = Instance.new("Part")
+	p.Name = props.Name
+	p.Size = props.Size
+	p.CFrame = props.CFrame
+	p.Color = props.Color
+	p.Material = props.Material or Enum.Material.SmoothPlastic
+	if props.Shape then
+		p.Shape = props.Shape
+	end
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = props.Parent or mapFolder
+	return p
+end
+
+-- Gramado principal do mundo
+makePart({
+	Name = "Ground",
+	Size = Vector3.new(420, 2, 420),
+	CFrame = CFrame.new(0, -1, 0),
+	Color = Color3.fromRGB(88, 177, 82),
+	Material = Enum.Material.Grass,
+})
+
+-- Praça Central circular
+makePart({
+	Name = "CentralPlaza",
+	Size = Vector3.new(2, 64, 64),
+	CFrame = CFrame.new(0, 0.2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+	Color = Color3.fromRGB(236, 240, 241),
+	Material = Enum.Material.Cobblestone,
+	Shape = Enum.PartType.Cylinder,
+})
+
+-- Calçadas conectando a praça aos 4 terrenos
+makePart({
+	Name = "PathNorthSouth",
+	Size = Vector3.new(16, 0.6, 220),
+	CFrame = CFrame.new(0, 0.3, 0),
+	Color = Color3.fromRGB(220, 215, 200),
+	Material = Enum.Material.Concrete,
+})
+
+makePart({
+	Name = "PathEastWest",
+	Size = Vector3.new(220, 0.6, 16),
+	CFrame = CFrame.new(0, 0.3, 0),
+	Color = Color3.fromRGB(220, 215, 200),
+	Material = Enum.Material.Concrete,
+})
+
+-- Fonte Central Decorativa
+local fountainModel = Instance.new("Model")
+fountainModel.Name = "FonteCentral"
+fountainModel.Parent = mapFolder
+
+makePart({
+	Name = "Bacia",
+	Size = Vector3.new(3, 16, 16),
+	CFrame = CFrame.new(0, 1.8, 0) * CFrame.Angles(0, 0, math.rad(90)),
+	Color = Color3.fromRGB(200, 205, 215),
+	Material = Enum.Material.Marble,
+	Shape = Enum.PartType.Cylinder,
+	Parent = fountainModel,
+})
+
+makePart({
+	Name = "Agua",
+	Size = Vector3.new(2.2, 13.5, 13.5),
+	CFrame = CFrame.new(0, 2.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+	Color = Color3.fromRGB(52, 190, 235),
+	Material = Enum.Material.Neon,
+	Shape = Enum.PartType.Cylinder,
+	Parent = fountainModel,
+})
+
+makePart({
+	Name = "Coluna",
+	Size = Vector3.new(9, 3, 3),
+	CFrame = CFrame.new(0, 5.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+	Color = Color3.fromRGB(245, 245, 250),
+	Material = Enum.Material.Marble,
+	Shape = Enum.PartType.Cylinder,
+	Parent = fountainModel,
+})
+
+-- Placa de Boas-Vindas no topo da fonte
+local signPart = makePart({
+	Name = "PlacaBoasVindas",
+	Size = Vector3.new(18, 4, 1),
+	CFrame = CFrame.new(0, 12.5, 0),
+	Color = Color3.fromRGB(41, 128, 185),
+	Material = Enum.Material.SmoothPlastic,
+	Parent = fountainModel,
+})
+
+for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+	local sg = Instance.new("SurfaceGui")
+	sg.Face = face
+	sg.Parent = signPart
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = "🎢 PARQUE DE DIVERSÕES TYCOON 🎡"
+	lbl.TextColor3 = Color3.fromRGB(255, 235, 100)
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Parent = sg
+end
+
+-- SpawnLocation na Praça Central
+local spawnLoc = Workspace:FindFirstChildOfClass("SpawnLocation")
+if not spawnLoc then
+	spawnLoc = Instance.new("SpawnLocation")
+	spawnLoc.Parent = Workspace
+end
+spawnLoc.Size = Vector3.new(10, 1, 10)
+spawnLoc.CFrame = CFrame.new(0, 1, 20)
+spawnLoc.Anchored = true
+spawnLoc.Color = Color3.fromRGB(46, 204, 113)
+spawnLoc.Material = Enum.Material.Neon
+spawnLoc.Neutral = true
+spawnLoc.Duration = 0
+]]></ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="RBX000014">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="RBX000015">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="RBX000009">
+        <Properties>
+          <string name="Name">TycoonClient</string>
+          <ProtectedString name="Source"><![CDATA[--!strict
+-- TycoonClient.client.luau
+-- Interface do Jogador: HUD de Dinheiro/Rebirth/Multiplicador, Loja de Upgrades, Painel de Rebirth e Notificações
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+local SyncState = Remotes:WaitForChild("SyncState") :: RemoteEvent
+local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade") :: RemoteFunction
+local RequestRebirth = Remotes:WaitForChild("RequestRebirth") :: RemoteFunction
+local GetPlayerState = Remotes:WaitForChild("GetPlayerState") :: RemoteFunction
+
+local currentState = {
+	Cash = 0,
+	Rebirths = 0,
+	Multiplier = 1,
+	Upgrades = {} :: { [string]: boolean },
+	CanRebirth = false,
+	RebirthCost = TycoonConfig.BaseRebirthCost,
+}
+
+-- Cria o ScreenGui principal
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ParqueTycoonHUD"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local function addCorner(inst: GuiObject, radius: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	c.Parent = inst
+end
+
+local function addStroke(inst: GuiObject, color: Color3, thickness: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	s.Parent = inst
+end
+
+-- ==========================================
+-- BARRA SUPERIOR DE STATUS (HUD)
+-- ==========================================
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.fromOffset(460, 56)
+topBar.Position = UDim2.new(0.5, -230, 0, 14)
+topBar.BackgroundColor3 = Color3.fromRGB(24, 28, 40)
+topBar.BackgroundTransparency = 0.1
+topBar.Parent = screenGui
+addCorner(topBar, 14)
+addStroke(topBar, Color3.fromRGB(70, 90, 130), 2)
+
+local topLayout = Instance.new("UIListLayout")
+topLayout.FillDirection = Enum.FillDirection.Horizontal
+topLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+topLayout.Padding = UDim.new(0, 16)
+topLayout.Parent = topBar
+
+local function makeStatLabel(name: string, text: string, color: Color3): TextLabel
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = name
+	lbl.Size = UDim2.fromOffset(135, 40)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = text
+	lbl.TextColor3 = color
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Parent = topBar
+	return lbl
+end
+
+local cashLabel = makeStatLabel("CashLabel", "💰 $0", Color3.fromRGB(85, 239, 196))
+local rebirthLabel = makeStatLabel("RebirthLabel", "🔄 0", Color3.fromRGB(255, 177, 66))
+local multLabel = makeStatLabel("MultLabel", "⚡ 1.0x", Color3.fromRGB(116, 185, 255))
+
+-- ==========================================
+-- BOTÕES LATERAIS (LOJA E REBIRTH)
+-- ==========================================
+local sideMenu = Instance.new("Frame")
+sideMenu.Size = UDim2.fromOffset(140, 120)
+sideMenu.Position = UDim2.new(0, 16, 0.5, -60)
+sideMenu.BackgroundTransparency = 1
+sideMenu.Parent = screenGui
+
+local sideLayout = Instance.new("UIListLayout")
+sideLayout.Padding = UDim.new(0, 12)
+sideLayout.Parent = sideMenu
+
+local function makeSideButton(text: string, bgColor: Color3): TextButton
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.fromOffset(136, 48)
+	btn.BackgroundColor3 = bgColor
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.TextScaled = true
+	btn.Font = Enum.Font.FredokaOne
+	btn.Parent = sideMenu
+	addCorner(btn, 12)
+	addStroke(btn, Color3.fromRGB(255, 255, 255), 2)
+	return btn
+end
+
+local shopToggleBtn = makeSideButton("🛒 LOJA", Color3.fromRGB(41, 128, 185))
+local rebirthToggleBtn = makeSideButton("🔄 REBIRTH", Color3.fromRGB(211, 84, 0))
+
+-- ==========================================
+-- NOTIFICAÇÕES (TOAST)
+-- ==========================================
+local toastLabel = Instance.new("TextLabel")
+toastLabel.Name = "Toast"
+toastLabel.Size = UDim2.fromOffset(420, 42)
+toastLabel.Position = UDim2.new(0.5, -210, 0, 80)
+toastLabel.BackgroundColor3 = Color3.fromRGB(30, 35, 50)
+toastLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+toastLabel.TextScaled = true
+toastLabel.Font = Enum.Font.GothamBold
+toastLabel.Visible = false
+toastLabel.Parent = screenGui
+addCorner(toastLabel, 10)
+addStroke(toastLabel, Color3.fromRGB(255, 255, 255), 1.5)
+
+local toastId = 0
+local function showToast(message: string, kind: string?)
+	toastId += 1
+	local myId = toastId
+
+	if kind == "error" then
+		toastLabel.BackgroundColor3 = Color3.fromRGB(192, 57, 43)
+	elseif kind == "success" then
+		toastLabel.BackgroundColor3 = Color3.fromRGB(39, 174, 96)
+	elseif kind == "cash" then
+		toastLabel.BackgroundColor3 = Color3.fromRGB(212, 160, 23)
+	else
+		toastLabel.BackgroundColor3 = Color3.fromRGB(41, 128, 185)
+	end
+
+	toastLabel.Text = "  " .. message .. "  "
+	toastLabel.Visible = true
+	toastLabel.TextTransparency = 0
+	toastLabel.BackgroundTransparency = 0.1
+
+	task.delay(3, function()
+		if toastId == myId then
+			local tween = TweenService:Create(toastLabel, TweenInfo.new(0.35), {
+				BackgroundTransparency = 1,
+				TextTransparency = 1,
+			})
+			tween:Play()
+			tween.Completed:Wait()
+			if toastId == myId then
+				toastLabel.Visible = false
+			end
+		end
+	end)
+end
+
+-- ==========================================
+-- PAINEL DA LOJA DE UPGRADES
+-- ==========================================
+local shopFrame = Instance.new("Frame")
+shopFrame.Name = "ShopModal"
+shopFrame.Size = UDim2.fromOffset(440, 380)
+shopFrame.Position = UDim2.new(0.5, -220, 0.5, -190)
+shopFrame.BackgroundColor3 = Color3.fromRGB(24, 28, 40)
+shopFrame.Visible = false
+shopFrame.Parent = screenGui
+addCorner(shopFrame, 16)
+addStroke(shopFrame, Color3.fromRGB(52, 152, 219), 3)
+
+local shopTitle = Instance.new("TextLabel")
+shopTitle.Size = UDim2.new(1, -50, 0, 44)
+shopTitle.Position = UDim2.fromOffset(16, 8)
+shopTitle.BackgroundTransparency = 1
+shopTitle.Text = "🛒 LOJA DE UPGRADES"
+shopTitle.TextColor3 = Color3.fromRGB(255, 235, 120)
+shopTitle.TextScaled = true
+shopTitle.TextXAlignment = Enum.TextXAlignment.Left
+shopTitle.Font = Enum.Font.FredokaOne
+shopTitle.Parent = shopFrame
+
+local shopClose = Instance.new("TextButton")
+shopClose.Size = UDim2.fromOffset(36, 36)
+shopClose.Position = UDim2.new(1, -44, 0, 10)
+shopClose.BackgroundColor3 = Color3.fromRGB(231, 76, 60)
+shopClose.Text = "X"
+shopClose.TextColor3 = Color3.fromRGB(255, 255, 255)
+shopClose.Font = Enum.Font.FredokaOne
+shopClose.TextScaled = true
+shopClose.Parent = shopFrame
+addCorner(shopClose, 8)
+
+local shopList = Instance.new("ScrollingFrame")
+shopList.Size = UDim2.new(1, -24, 1, -64)
+shopList.Position = UDim2.fromOffset(12, 56)
+shopList.BackgroundTransparency = 1
+shopList.ScrollBarThickness = 6
+shopList.CanvasSize = UDim2.fromOffset(0, #TycoonConfig.ShopUpgrades * 82)
+shopList.Parent = shopFrame
+
+local shopListLayout = Instance.new("UIListLayout")
+shopListLayout.Padding = UDim.new(0, 10)
+shopListLayout.Parent = shopList
+
+local upgradeButtons: { [string]: TextButton } = {}
+
+for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 72)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = shopList
+	addCorner(row, 10)
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Size = UDim2.new(0.65, 0, 0, 28)
+	nameLbl.Position = UDim2.fromOffset(12, 6)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Text = upg.Icon .. " " .. upg.Name
+	nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	nameLbl.TextScaled = true
+	nameLbl.Font = Enum.Font.FredokaOne
+	nameLbl.Parent = row
+
+	local descLbl = Instance.new("TextLabel")
+	descLbl.Size = UDim2.new(0.65, 0, 0, 32)
+	descLbl.Position = UDim2.fromOffset(12, 34)
+	descLbl.BackgroundTransparency = 1
+	descLbl.Text = upg.Description
+	descLbl.TextColor3 = Color3.fromRGB(190, 200, 220)
+	descLbl.TextXAlignment = Enum.TextXAlignment.Left
+	descLbl.TextWrapped = true
+	descLbl.TextSize = 13
+	descLbl.Font = Enum.Font.Gotham
+	descLbl.Parent = row
+
+	local buyBtn = Instance.new("TextButton")
+	buyBtn.Size = UDim2.fromOffset(115, 42)
+	buyBtn.Position = UDim2.new(1, -126, 0.5, -21)
+	buyBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+	buyBtn.Text = NumberFormat.formatCash(upg.Cost)
+	buyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	buyBtn.TextScaled = true
+	buyBtn.Font = Enum.Font.FredokaOne
+	buyBtn.Parent = row
+	addCorner(buyBtn, 8)
+
+	upgradeButtons[upg.Id] = buyBtn
+
+	buyBtn.MouseButton1Click:Connect(function()
+		local ok, msg = BuyUpgrade:InvokeServer(upg.Id)
+		if not ok then
+			showToast(tostring(msg), "error")
+		end
+	end)
+end
+
+-- ==========================================
+-- PAINEL DE REBIRTH
+-- ==========================================
+local rebirthFrame = Instance.new("Frame")
+rebirthFrame.Name = "RebirthModal"
+rebirthFrame.Size = UDim2.fromOffset(400, 260)
+rebirthFrame.Position = UDim2.new(0.5, -200, 0.5, -130)
+rebirthFrame.BackgroundColor3 = Color3.fromRGB(28, 24, 40)
+rebirthFrame.Visible = false
+rebirthFrame.Parent = screenGui
+addCorner(rebirthFrame, 16)
+addStroke(rebirthFrame, Color3.fromRGB(230, 126, 34), 3)
+
+local rebTitle = Instance.new("TextLabel")
+rebTitle.Size = UDim2.new(1, -50, 0, 44)
+rebTitle.Position = UDim2.fromOffset(16, 8)
+rebTitle.BackgroundTransparency = 1
+rebTitle.Text = "🔄 SISTEMA DE REBIRTH"
+rebTitle.TextColor3 = Color3.fromRGB(255, 190, 90)
+rebTitle.TextScaled = true
+rebTitle.TextXAlignment = Enum.TextXAlignment.Left
+rebTitle.Font = Enum.Font.FredokaOne
+rebTitle.Parent = rebirthFrame
+
+local rebClose = Instance.new("TextButton")
+rebClose.Size = UDim2.fromOffset(36, 36)
+rebClose.Position = UDim2.new(1, -44, 0, 10)
+rebClose.BackgroundColor3 = Color3.fromRGB(231, 76, 60)
+rebClose.Text = "X"
+rebClose.TextColor3 = Color3.fromRGB(255, 255, 255)
+rebClose.Font = Enum.Font.FredokaOne
+rebClose.TextScaled = true
+rebClose.Parent = rebirthFrame
+addCorner(rebClose, 8)
+
+local rebInfo = Instance.new("TextLabel")
+rebInfo.Size = UDim2.new(1, -32, 0, 110)
+rebInfo.Position = UDim2.fromOffset(16, 60)
+rebInfo.BackgroundTransparency = 1
+rebInfo.Text = "Reinicie seu parque para ganhar +50% de multiplicador PERMANENTE em todos os ganhos!\n\nSeus Upgrades da Loja são mantidos."
+rebInfo.TextColor3 = Color3.fromRGB(235, 235, 245)
+rebInfo.TextWrapped = true
+rebInfo.TextSize = 16
+rebInfo.Font = Enum.Font.GothamMedium
+rebInfo.Parent = rebirthFrame
+
+local confirmRebirthBtn = Instance.new("TextButton")
+confirmRebirthBtn.Size = UDim2.fromOffset(240, 48)
+confirmRebirthBtn.Position = UDim2.new(0.5, -120, 1, -64)
+confirmRebirthBtn.BackgroundColor3 = Color3.fromRGB(230, 126, 34)
+confirmRebirthBtn.Text = "FAZER REBIRTH"
+confirmRebirthBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+confirmRebirthBtn.TextScaled = true
+confirmRebirthBtn.Font = Enum.Font.FredokaOne
+confirmRebirthBtn.Parent = rebirthFrame
+addCorner(confirmRebirthBtn, 10)
+
+confirmRebirthBtn.MouseButton1Click:Connect(function()
+	local ok, msg = RequestRebirth:InvokeServer()
+	if ok then
+		rebirthFrame.Visible = false
+	else
+		showToast(tostring(msg), "error")
+	end
+end)
+
+-- ==========================================
+-- CONTROLE DE MODAIS E SINCRONIZAÇÃO
+-- ==========================================
+shopToggleBtn.MouseButton1Click:Connect(function()
+	rebirthFrame.Visible = false
+	shopFrame.Visible = not shopFrame.Visible
+end)
+shopClose.MouseButton1Click:Connect(function()
+	shopFrame.Visible = false
+end)
+
+rebirthToggleBtn.MouseButton1Click:Connect(function()
+	shopFrame.Visible = false
+	rebirthFrame.Visible = not rebirthFrame.Visible
+end)
+rebClose.MouseButton1Click:Connect(function()
+	rebirthFrame.Visible = false
+end)
+
+local function refreshUI()
+	cashLabel.Text = "💰 " .. NumberFormat.formatCash(currentState.Cash)
+	rebirthLabel.Text = "🔄 " .. tostring(currentState.Rebirths)
+	multLabel.Text = string.format("⚡ %.1fx", currentState.Multiplier)
+
+	for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
+		local btn = upgradeButtons[upg.Id]
+		if btn then
+			if currentState.Upgrades[upg.Id] then
+				btn.Text = "COMPRADO"
+				btn.BackgroundColor3 = Color3.fromRGB(95, 105, 125)
+			else
+				btn.Text = NumberFormat.formatCash(upg.Cost)
+				btn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+			end
+		end
+	end
+
+	if currentState.CanRebirth then
+		confirmRebirthBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+		confirmRebirthBtn.Text = "🔥 FAZER REBIRTH AGORA!"
+	else
+		confirmRebirthBtn.BackgroundColor3 = Color3.fromRGB(120, 120, 130)
+		confirmRebirthBtn.Text = "Castelo ou " .. NumberFormat.formatCash(currentState.RebirthCost)
+	end
+end
+
+SyncState.OnClientEvent:Connect(function(state)
+	if type(state) == "table" then
+		currentState = state
+		refreshUI()
+	end
+end)
+
+NotifyPlayer.OnClientEvent:Connect(function(message, kind)
+	showToast(tostring(message), kind)
+end)
+
+-- Busca estado inicial ao entrar
+local initial = GetPlayerState:InvokeServer()
+if type(initial) == "table" then
+	currentState = initial
+	refreshUI()
+end
+]]></ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

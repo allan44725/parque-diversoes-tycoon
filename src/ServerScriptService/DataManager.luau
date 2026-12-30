@@ -10,11 +10,14 @@ export type PlayerData = {
 	Rebirths: number,
 	UnlockedItems: { [string]: boolean },
 	Upgrades: { [string]: boolean },
+	Pets: { [string]: boolean },
+	EquippedPet: string?,
+	ClaimedQuests: { [string]: boolean },
 }
 
 local DataManager = {}
 
-local DATASTORE_NAME = "ParqueDiversoesTycoon_v1"
+local DATASTORE_NAME = "ParqueDiversoesTycoon_v2"
 local AUTO_SAVE_INTERVAL = 60
 
 local dataStore: DataStore? = nil
@@ -37,6 +40,9 @@ local function createDefaultData(): PlayerData
 		Rebirths = 0,
 		UnlockedItems = {},
 		Upgrades = {},
+		Pets = {},
+		EquippedPet = nil,
+		ClaimedQuests = {},
 	}
 end
 
@@ -63,6 +69,23 @@ local function reconcileData(raw: any): PlayerData
 		for k, v in pairs(raw.Upgrades) do
 			if type(k) == "string" and v == true then
 				data.Upgrades[k] = true
+			end
+		end
+	end
+	if type(raw.Pets) == "table" then
+		for k, v in pairs(raw.Pets) do
+			if type(k) == "string" and v == true then
+				data.Pets[k] = true
+			end
+		end
+	end
+	if type(raw.EquippedPet) == "string" then
+		data.EquippedPet = raw.EquippedPet
+	end
+	if type(raw.ClaimedQuests) == "table" then
+		for k, v in pairs(raw.ClaimedQuests) do
+			if type(k) == "string" and v == true then
+				data.ClaimedQuests[k] = true
 			end
 		end
 	end

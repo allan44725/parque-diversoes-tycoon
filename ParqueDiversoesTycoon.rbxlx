@@ -1,13 +1,13 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External>
   <External>nil</External>
-  <Item class="Workspace" referent="RBX000010">
+  <Item class="Workspace" referent="RBX000014">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="FilteringEnabled">true</bool>
     </Properties>
   </Item>
-  <Item class="Lighting" referent="RBX000011">
+  <Item class="Lighting" referent="RBX000015">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="Brightness">2.2</float>
@@ -15,7 +15,7 @@
       <bool name="GlobalShadows">true</bool>
     </Properties>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX000012">
+  <Item class="ReplicatedStorage" referent="RBX000016">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
@@ -331,13 +331,76 @@ for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
 	TycoonConfig.UpgradesById[upg.Id] = upg
 end
 
+-- ==========================================
+-- MASCOTES (PETS) DO PARQUE
+-- ==========================================
+export type PetDef = {
+	Id: string,
+	Name: string,
+	Rarity: string,
+	Weight: number,
+	BonusMultiplier: number,
+	Color: Color3,
+	Icon: string,
+}
+
+TycoonConfig.EggCost = 2500
+
+TycoonConfig.Pets = {
+	{ Id = "PipocaMagica", Name = "Pipoca Mágica", Rarity = "Comum", Weight = 55, BonusMultiplier = 0.10, Color = Color3.fromRGB(255, 243, 176), Icon = "🍿" },
+	{ Id = "UrsinhoPelucia", Name = "Ursinho de Pelúcia", Rarity = "Raro", Weight = 30, BonusMultiplier = 0.25, Color = Color3.fromRGB(210, 140, 80), Icon = "🧸" },
+	{ Id = "Palhacinho", Name = "Palhacinho Feliz", Rarity = "Épico", Weight = 12, BonusMultiplier = 0.50, Color = Color3.fromRGB(255, 107, 107), Icon = "🤡" },
+	{ Id = "DragaoCastelo", Name = "Dragão do Castelo", Rarity = "Lendário", Weight = 3, BonusMultiplier = 1.00, Color = Color3.fromRGB(255, 215, 0), Icon = "🐉" },
+}
+
+TycoonConfig.PetsById = {} :: { [string]: PetDef }
+for _, pet in ipairs(TycoonConfig.Pets) do
+	TycoonConfig.PetsById[pet.Id] = pet
+end
+
+-- ==========================================
+-- MISSÕES (QUESTS)
+-- ==========================================
+TycoonConfig.Quests = {
+	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 1000 },
+	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 15000 },
+	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 5000 },
+	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 7500 },
+	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 50000 },
+}
+
+-- ==========================================
+-- RECOMPENSAS POR TEMPO JOGADO (segundos)
+-- ==========================================
+TycoonConfig.PlaytimeRewards = {
+	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 500 },
+	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 2500 },
+	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 10000 },
+	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 35000 },
+	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 100000 },
+}
+
+-- ==========================================
+-- MONETIZAÇÃO (Substitua pelos seus IDs do Roblox)
+-- ==========================================
+TycoonConfig.Gamepasses = {
+	DoubleCash = 0, -- Cole aqui o ID do Gamepass 2x Dinheiro
+	VIPPass = 0, -- Cole aqui o ID do Gamepass VIP
+	AutoCollector = 0, -- Cole aqui o ID do Gamepass Coletor Automático
+}
+
+TycoonConfig.DevProducts = {
+	-- [ProductId] = CashAmount
+	-- Exemplo: [123456789] = 50000,
+}
+
 return TycoonConfig
 ]]></ProtectedString>
         </Properties>
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX000013">
+  <Item class="ServerScriptService" referent="RBX000017">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
@@ -356,11 +419,14 @@ export type PlayerData = {
 	Rebirths: number,
 	UnlockedItems: { [string]: boolean },
 	Upgrades: { [string]: boolean },
+	Pets: { [string]: boolean },
+	EquippedPet: string?,
+	ClaimedQuests: { [string]: boolean },
 }
 
 local DataManager = {}
 
-local DATASTORE_NAME = "ParqueDiversoesTycoon_v1"
+local DATASTORE_NAME = "ParqueDiversoesTycoon_v2"
 local AUTO_SAVE_INTERVAL = 60
 
 local dataStore: DataStore? = nil
@@ -383,6 +449,9 @@ local function createDefaultData(): PlayerData
 		Rebirths = 0,
 		UnlockedItems = {},
 		Upgrades = {},
+		Pets = {},
+		EquippedPet = nil,
+		ClaimedQuests = {},
 	}
 end
 
@@ -409,6 +478,23 @@ local function reconcileData(raw: any): PlayerData
 		for k, v in pairs(raw.Upgrades) do
 			if type(k) == "string" and v == true then
 				data.Upgrades[k] = true
+			end
+		end
+	end
+	if type(raw.Pets) == "table" then
+		for k, v in pairs(raw.Pets) do
+			if type(k) == "string" and v == true then
+				data.Pets[k] = true
+			end
+		end
+	end
+	if type(raw.EquippedPet) == "string" then
+		data.EquippedPet = raw.EquippedPet
+	end
+	if type(raw.ClaimedQuests) == "table" then
+		for k, v in pairs(raw.ClaimedQuests) do
+			if type(k) == "string" and v == true then
+				data.ClaimedQuests[k] = true
 			end
 		end
 	end
@@ -515,10 +601,282 @@ ensureRemote("RemoteEvent", "SyncState")
 ensureRemote("RemoteFunction", "BuyUpgrade")
 ensureRemote("RemoteFunction", "RequestRebirth")
 ensureRemote("RemoteFunction", "GetPlayerState")
+ensureRemote("RemoteFunction", "HatchEgg")
+ensureRemote("RemoteFunction", "EquipPet")
+ensureRemote("RemoteFunction", "ClaimQuest")
+ensureRemote("RemoteFunction", "ClaimPlaytime")
+ensureRemote("RemoteFunction", "SpinWheel")
+ensureRemote("RemoteEvent", "TeleportRequest")
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000006">
+    <Item class="Script" referent="RBX000006">
+      <Properties>
+        <string name="Name">Monetization</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- Monetization.server.luau
+-- Integração pronta com MarketplaceService (Gamepasses e Developer Products)
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local DataManager = require(script.Parent:WaitForChild("DataManager"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+
+-- Verifica Gamepasses ao entrar no jogo
+Players.PlayerAdded:Connect(function(player: Player)
+	task.defer(function()
+		local data = DataManager.getData(player)
+		if not data then
+			return
+		end
+		for upgradeId, passId in pairs(TycoonConfig.Gamepasses) do
+			if passId > 0 then
+				local ok, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
+				end)
+				if ok and owns then
+					data.Upgrades[upgradeId] = true
+				end
+			end
+		end
+	end)
+end)
+
+-- Concede Gamepass imediatamente após compra
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player: Player, passId: number, wasPurchased: boolean)
+	if not wasPurchased then
+		return
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	for upgradeId, configuredId in pairs(TycoonConfig.Gamepasses) do
+		if configuredId == passId and passId > 0 then
+			data.Upgrades[upgradeId] = true
+			NotifyPlayer:FireClient(player, "💎 Gamepass ativado: " .. upgradeId .. "!", "success")
+		end
+	end
+end)
+
+-- Processa Developer Products (pacotes de dinheiro por Robux)
+MarketplaceService.ProcessReceipt = function(receiptInfo)
+	local player = Players:GetPlayerByUserId(receiptInfo.PlayerId)
+	if not player then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	local cashGrant = TycoonConfig.DevProducts[receiptInfo.ProductId]
+	if cashGrant then
+		data.Cash += cashGrant
+		local ls = player:FindFirstChild("leaderstats")
+		if ls then
+			local c = ls:FindFirstChild("Dinheiro") :: IntValue?
+			if c then
+				c.Value = data.Cash
+			end
+		end
+		NotifyPlayer:FireClient(player, "💎 Compra concluída: +" .. NumberFormat.formatCash(cashGrant) .. "!", "cash")
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000007">
+      <Properties>
+        <string name="Name">ParkLife</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- ParkLife.server.luau
+-- Imersão e Vida no Parque: Ciclo Dia/Noite com luzes automáticas, Brinquedos Animados e NPCs Visitantes
+
+local Lighting = game:GetService("Lighting")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+local Debris = game:GetService("Debris")
+
+-- ==========================================
+-- 1. POSTES DE LUZ NA PRAÇA CENTRAL + CICLO DIA/NOITE
+-- ==========================================
+local lampLights: { PointLight } = {}
+local lampFolder = Instance.new("Folder")
+lampFolder.Name = "ParkLamps"
+lampFolder.Parent = Workspace
+
+local lampAngles = { 0, 45, 90, 135, 180, 225, 270, 315 }
+for i, deg in ipairs(lampAngles) do
+	local rad = math.rad(deg)
+	local x = math.cos(rad) * 28
+	local z = math.sin(rad) * 28
+
+	local pole = Instance.new("Part")
+	pole.Name = "LampPole_" .. tostring(i)
+	pole.Size = Vector3.new(1, 12, 1)
+	pole.CFrame = CFrame.new(x, 6, z)
+	pole.Color = Color3.fromRGB(45, 52, 65)
+	pole.Material = Enum.Material.Metal
+	pole.Anchored = true
+	pole.Parent = lampFolder
+
+	local bulb = Instance.new("Part")
+	bulb.Name = "LampBulb_" .. tostring(i)
+	bulb.Size = Vector3.new(2.2, 2.2, 2.2)
+	bulb.Shape = Enum.PartType.Ball
+	bulb.CFrame = CFrame.new(x, 12.6, z)
+	bulb.Color = Color3.fromRGB(255, 235, 150)
+	bulb.Material = Enum.Material.Neon
+	bulb.Anchored = true
+	bulb.Parent = lampFolder
+
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 225, 140)
+	light.Range = 28
+	light.Brightness = 2
+	light.Enabled = false
+	light.Parent = bulb
+	table.insert(lampLights, light)
+end
+
+-- Ciclo suave de Dia/Noite (1 dia completo ≈ 4 minutos)
+task.spawn(function()
+	while true do
+		task.wait(0.2)
+		Lighting.ClockTime = (Lighting.ClockTime + 0.02) % 24
+		local isNight = Lighting.ClockTime >= 18.2 or Lighting.ClockTime <= 5.8
+		for _, light in ipairs(lampLights) do
+			light.Enabled = isNight
+		end
+	end
+end)
+
+-- ==========================================
+-- 2. BRINQUEDOS ANIMADOS (Carrossel & Roda-Gigante)
+-- ==========================================
+RunService.Heartbeat:Connect(function(dt: number)
+	local plotsFolder = Workspace:FindFirstChild("TycoonPlots")
+	if not plotsFolder then
+		return
+	end
+
+	for _, plotModel in ipairs(plotsFolder:GetChildren()) do
+		local builds = plotModel:FindFirstChild("Builds")
+		if not builds then
+			continue
+		end
+
+		local carrossel = builds:FindFirstChild("Carrossel")
+		if carrossel then
+			local teto = carrossel:FindFirstChild("Teto") :: BasePart?
+			if teto then
+				teto.CFrame = teto.CFrame * CFrame.Angles(dt * 1.4, 0, 0)
+			end
+		end
+
+		local roda = builds:FindFirstChild("RodaGigante")
+		if roda then
+			local wheel = roda:FindFirstChild("Roda") :: BasePart?
+			if wheel then
+				wheel.CFrame = wheel.CFrame * CFrame.Angles(dt * 0.6, 0, 0)
+			end
+		end
+	end
+end)
+
+-- ==========================================
+-- 3. NPCS VISITANTES DO PARQUE
+-- ==========================================
+local VISITOR_COLORS = {
+	Color3.fromRGB(52, 152, 219),
+	Color3.fromRGB(231, 76, 60),
+	Color3.fromRGB(46, 204, 113),
+	Color3.fromRGB(155, 89, 182),
+	Color3.fromRGB(241, 196, 15),
+	Color3.fromRGB(255, 121, 198),
+}
+local EMOJIS = { "😄", "🎡", "🍿", "🎢", "🎉", "⭐" }
+
+local visitorsFolder = Instance.new("Folder")
+visitorsFolder.Name = "ParkVisitors"
+visitorsFolder.Parent = Workspace
+
+local function spawnVisitor(startPos: Vector3, targetPos: Vector3)
+	local visitor = Instance.new("Part")
+	visitor.Name = "VisitorNPC"
+	visitor.Size = Vector3.new(2, 4.2, 1.5)
+	visitor.Position = startPos + Vector3.new(math.random(-4, 4), 2.5, 0)
+	visitor.Color = VISITOR_COLORS[math.random(1, #VISITOR_COLORS)]
+	visitor.Material = Enum.Material.SmoothPlastic
+	visitor.Anchored = true
+	visitor.CanCollide = false
+	visitor.Parent = visitorsFolder
+
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(48, 48)
+	bb.StudsOffset = Vector3.new(0, 3.2, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 70
+	bb.Parent = visitor
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = EMOJIS[math.random(1, #EMOJIS)]
+	lbl.TextScaled = true
+	lbl.Parent = bb
+
+	local dist = (targetPos - visitor.Position).Magnitude
+	local duration = math.clamp(dist / 10, 2, 10)
+	local dest = Vector3.new(targetPos.X + math.random(-5, 5), visitor.Position.Y, targetPos.Z + math.random(-5, 5))
+
+	local tween = TweenService:Create(visitor, TweenInfo.new(duration, Enum.EasingStyle.Linear), {
+		Position = dest,
+	})
+	tween:Play()
+	Debris:AddItem(visitor, duration + 2.5)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(5)
+		local plotsFolder = Workspace:FindFirstChild("TycoonPlots")
+		if not plotsFolder then
+			continue
+		end
+
+		for _, plotModel in ipairs(plotsFolder:GetChildren()) do
+			local builds = plotModel:FindFirstChild("Builds")
+			local arch = plotModel:FindFirstChild("ArchSign") :: BasePart?
+			if builds and arch then
+				local builtList = builds:GetChildren()
+				if #builtList > 0 then
+					local chosen = builtList[math.random(1, #builtList)]
+					local part = chosen:FindFirstChildOfClass("Part")
+					if part then
+						spawnVisitor(arch.Position - Vector3.new(0, 12, 0), part.Position)
+					end
+				end
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX000008">
       <Properties>
         <string name="Name">PlotManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -1035,7 +1393,410 @@ return PlotManager
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000007">
+    <Item class="Script" referent="RBX000009">
+      <Properties>
+        <string name="Name">ProgressionAndSocial</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- ProgressionAndSocial.server.luau
+-- Pets/Mascotes, Missões, Playtime Rewards, Roleta da Sorte, Eventos de Servidor, Ranking 3D e Teleporte
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local DataManager = require(script.Parent:WaitForChild("DataManager"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+local HatchEgg = Remotes:WaitForChild("HatchEgg") :: RemoteFunction
+local EquipPet = Remotes:WaitForChild("EquipPet") :: RemoteFunction
+local ClaimQuest = Remotes:WaitForChild("ClaimQuest") :: RemoteFunction
+local ClaimPlaytime = Remotes:WaitForChild("ClaimPlaytime") :: RemoteFunction
+local SpinWheel = Remotes:WaitForChild("SpinWheel") :: RemoteFunction
+local TeleportRequest = Remotes:WaitForChild("TeleportRequest") :: RemoteEvent
+
+local joinTimes: { [number]: number } = {}
+local claimedPlaytime: { [number]: { [string]: boolean } } = {}
+local lastWheelSpin: { [number]: number } = {}
+local activePetParts: { [number]: Part } = {}
+
+local function updateLeaderstatsCash(player: Player, cash: number)
+	local ls = player:FindFirstChild("leaderstats")
+	if ls then
+		local c = ls:FindFirstChild("Dinheiro") :: IntValue?
+		if c then
+			c.Value = cash
+		end
+	end
+end
+
+-- ==========================================
+-- 1. MASCOTE VISUAL SEGUINDO O JOGADOR
+-- ==========================================
+local petsFolder = Instance.new("Folder")
+petsFolder.Name = "ActivePets"
+petsFolder.Parent = Workspace
+
+local function spawnEquippedPet(player: Player)
+	if activePetParts[player.UserId] then
+		activePetParts[player.UserId]:Destroy()
+		activePetParts[player.UserId] = nil
+	end
+	local data = DataManager.getData(player)
+	if not data or not data.EquippedPet then
+		return
+	end
+	local petDef = TycoonConfig.PetsById[data.EquippedPet]
+	if not petDef then
+		return
+	end
+
+	local orb = Instance.new("Part")
+	orb.Name = "Pet_" .. player.Name
+	orb.Size = Vector3.new(2, 2, 2)
+	orb.Shape = Enum.PartType.Ball
+	orb.Color = petDef.Color
+	orb.Material = Enum.Material.Neon
+	orb.Anchored = true
+	orb.CanCollide = false
+	orb.Parent = petsFolder
+
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(120, 42)
+	bb.StudsOffset = Vector3.new(0, 2.2, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 60
+	bb.Parent = orb
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = petDef.Icon .. " " .. petDef.Name
+	lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	lbl.TextStrokeTransparency = 0.2
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Parent = bb
+
+	activePetParts[player.UserId] = orb
+end
+
+RunService.Heartbeat:Connect(function()
+	local t = os.clock()
+	for userId, orb in pairs(activePetParts) do
+		local player = Players:GetPlayerByUserId(userId)
+		local char = if player then player.Character else nil
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if hrp and orb.Parent then
+			local target = hrp.CFrame * CFrame.new(3.2, 1.5 + math.sin(t * 3) * 0.5, 2.5)
+			orb.CFrame = orb.CFrame:Lerp(target, 0.12)
+		end
+	end
+end)
+
+HatchEgg.OnServerInvoke = function(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	if data.Cash < TycoonConfig.EggCost then
+		return false, "Você precisa de " .. NumberFormat.formatCash(TycoonConfig.EggCost) .. " para chocar um Ovo!"
+	end
+
+	data.Cash -= TycoonConfig.EggCost
+	updateLeaderstatsCash(player, data.Cash)
+
+	local totalWeight = 0
+	for _, p in ipairs(TycoonConfig.Pets) do
+		totalWeight += p.Weight
+	end
+	local roll = math.random(1, totalWeight)
+	local chosen = TycoonConfig.Pets[1]
+	local acc = 0
+	for _, p in ipairs(TycoonConfig.Pets) do
+		acc += p.Weight
+		if roll <= acc then
+			chosen = p
+			break
+		end
+	end
+
+	data.Pets[chosen.Id] = true
+	data.EquippedPet = chosen.Id
+	spawnEquippedPet(player)
+
+	local msg = chosen.Icon .. " Você chocou: " .. chosen.Name .. " (" .. chosen.Rarity .. ", +" .. tostring(math.floor(chosen.BonusMultiplier * 100)) .. "%)!"
+	NotifyPlayer:FireClient(player, msg, "success")
+	return true, msg
+end
+
+EquipPet.OnServerInvoke = function(player: Player, petId: string)
+	local data = DataManager.getData(player)
+	if not data or not data.Pets[petId] then
+		return false, "Você ainda não possui este mascote."
+	end
+	data.EquippedPet = petId
+	spawnEquippedPet(player)
+	return true, "Mascote equipado!"
+end
+
+-- ==========================================
+-- 2. MISSÕES (QUESTS)
+-- ==========================================
+local function countMap(tbl: { [string]: boolean }): number
+	local c = 0
+	for _ in pairs(tbl) do
+		c += 1
+	end
+	return c
+end
+
+ClaimQuest.OnServerInvoke = function(player: Player, questId: string)
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	if data.ClaimedQuests[questId] then
+		return false, "Missão já resgatada!"
+	end
+
+	local quest = nil
+	for _, q in ipairs(TycoonConfig.Quests) do
+		if q.Id == questId then
+			quest = q
+			break
+		end
+	end
+	if not quest then
+		return false, "Missão inválida."
+	end
+
+	local progress = 0
+	if quest.Type == "Builds" then
+		progress = countMap(data.UnlockedItems)
+	elseif quest.Type == "Upgrades" then
+		progress = countMap(data.Upgrades)
+	elseif quest.Type == "Pets" then
+		progress = countMap(data.Pets)
+	elseif quest.Type == "Rebirths" then
+		progress = data.Rebirths
+	end
+
+	if progress < quest.Target then
+		return false, "Progresso insuficiente (" .. tostring(progress) .. "/" .. tostring(quest.Target) .. ")."
+	end
+
+	data.ClaimedQuests[questId] = true
+	data.Cash += quest.RewardCash
+	updateLeaderstatsCash(player, data.Cash)
+	NotifyPlayer:FireClient(player, "🏆 Missão concluída! +" .. NumberFormat.formatCash(quest.RewardCash), "success")
+	return true, "Recompensa resgatada!"
+end
+
+-- ==========================================
+-- 3. PLAYTIME REWARDS & ROLETA DA SORTE
+-- ==========================================
+ClaimPlaytime.OnServerInvoke = function(player: Player, rewardId: string)
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	local claimed = claimedPlaytime[player.UserId]
+	if not claimed or claimed[rewardId] then
+		return false, "Recompensa já resgatada nesta sessão!"
+	end
+
+	local elapsed = os.clock() - (joinTimes[player.UserId] or os.clock())
+	for _, r in ipairs(TycoonConfig.PlaytimeRewards) do
+		if r.Id == rewardId then
+			if elapsed < r.Seconds then
+				return false, "Faltam " .. tostring(math.ceil(r.Seconds - elapsed)) .. "s!"
+			end
+			claimed[rewardId] = true
+			data.Cash += r.RewardCash
+			updateLeaderstatsCash(player, data.Cash)
+			NotifyPlayer:FireClient(player, "🎁 Bônus de Tempo (" .. r.Label .. "): +" .. NumberFormat.formatCash(r.RewardCash), "cash")
+			return true, "Resgatado!"
+		end
+	end
+	return false, "Recompensa inválida."
+end
+
+SpinWheel.OnServerInvoke = function(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	local now = os.clock()
+	local last = lastWheelSpin[player.UserId] or 0
+	if (now - last) < 180 then
+		local waitSec = math.ceil(180 - (now - last))
+		return false, "Aguarde " .. tostring(waitSec) .. "s para girar novamente!"
+	end
+	lastWheelSpin[player.UserId] = now
+
+	local prizes = { 500, 1500, 5000, 12000, 25000 }
+	local prize = prizes[math.random(1, #prizes)]
+	data.Cash += prize
+	updateLeaderstatsCash(player, data.Cash)
+	local msg = "🎡 Roleta da Sorte: você ganhou " .. NumberFormat.formatCash(prize) .. "!"
+	NotifyPlayer:FireClient(player, msg, "cash")
+	return true, msg
+end
+
+-- ==========================================
+-- 4. TELEPORTE (PRAÇA / MEU PARQUE)
+-- ==========================================
+TeleportRequest.OnServerEvent:Connect(function(player: Player, dest: string)
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+	if not hrp then
+		return
+	end
+	if dest == "Plaza" then
+		hrp.CFrame = CFrame.new(0, 6, 20)
+	elseif dest == "MyPlot" then
+		local plotsFolder = Workspace:FindFirstChild("TycoonPlots")
+		if plotsFolder then
+			for _, plotModel in ipairs(plotsFolder:GetChildren()) do
+				local sign = plotModel:FindFirstChild("ArchSign") :: BasePart?
+				local sg = if sign then sign:FindFirstChildOfClass("SurfaceGui") else nil
+				local lbl = if sg then sg:FindFirstChildOfClass("TextLabel") else nil
+				if lbl and string.find(lbl.Text, string.upper(player.DisplayName), 1, true) then
+					hrp.CFrame = sign.CFrame * CFrame.new(0, -10, -8)
+					return
+				end
+			end
+		end
+		NotifyPlayer:FireClient(player, "Você ainda não reivindicou um terreno!", "info")
+	end
+end)
+
+-- ==========================================
+-- 5. RANKING 3D NA PRAÇA CENTRAL
+-- ==========================================
+local boardPart = Instance.new("Part")
+boardPart.Name = "Leaderboard3D"
+boardPart.Size = Vector3.new(16, 10, 1.2)
+boardPart.CFrame = CFrame.new(0, 6.5, -24)
+boardPart.Color = Color3.fromRGB(28, 34, 48)
+boardPart.Anchored = true
+boardPart.Parent = Workspace
+
+local boardGui = Instance.new("SurfaceGui")
+boardGui.Face = Enum.NormalId.Front
+boardGui.Parent = boardPart
+
+local boardText = Instance.new("TextLabel")
+boardText.Size = UDim2.fromScale(1, 1)
+boardText.BackgroundTransparency = 1
+boardText.TextColor3 = Color3.fromRGB(255, 235, 130)
+boardText.Font = Enum.Font.FredokaOne
+boardText.TextSize = 26
+boardText.TextYAlignment = Enum.TextYAlignment.Top
+boardText.Text = "🏆 TOP PARQUES DO SERVIDOR 🏆"
+boardText.Parent = boardGui
+
+task.spawn(function()
+	while true do
+		task.wait(8)
+		local list = {}
+		for _, p in ipairs(Players:GetPlayers()) do
+			local d = DataManager.getData(p)
+			if d then
+				table.insert(list, { Name = p.DisplayName, Cash = d.Cash, Rebirths = d.Rebirths })
+			end
+		end
+		table.sort(list, function(a, b)
+			if a.Rebirths ~= b.Rebirths then
+				return a.Rebirths > b.Rebirths
+			end
+			return a.Cash > b.Cash
+		end)
+		local lines = { "🏆 TOP PARQUES DO SERVIDOR 🏆\n" }
+		for i = 1, math.min(5, #list) do
+			local entry = list[i]
+			table.insert(lines, string.format("#%d %s — %s (🔄 %d)", i, entry.Name, NumberFormat.formatCash(entry.Cash), entry.Rebirths))
+		end
+		boardText.Text = table.concat(lines, "\n")
+	end
+end)
+
+-- ==========================================
+-- 6. EVENTOS ALEATÓRIOS DO SERVIDOR (a cada 4 min)
+-- ==========================================
+task.spawn(function()
+	while true do
+		task.wait(240)
+		if math.random(1, 2) == 1 then
+			Workspace:SetAttribute("RushHourActive", true)
+			NotifyPlayer:FireAllClients("🔥 EVENTO: HORA DO RUSH! 2x Dinheiro em todos os parques por 60s!", "success")
+			task.delay(60, function()
+				Workspace:SetAttribute("RushHourActive", false)
+				NotifyPlayer:FireAllClients("⏰ A Hora do Rush terminou!", "info")
+			end)
+		else
+			NotifyPlayer:FireAllClients("✨ EVENTO: CHUVA DE FICHAS DOURADAS na Praça Central!", "cash")
+			for i = 1, 15 do
+				local coin = Instance.new("Part")
+				coin.Name = "GoldenEventTicket"
+				coin.Size = Vector3.new(2.2, 2.2, 0.6)
+				coin.Position = Vector3.new(math.random(-24, 24), 18 + i, math.random(-24, 24))
+				coin.Color = Color3.fromRGB(255, 215, 0)
+				coin.Material = Enum.Material.Neon
+				coin.Parent = Workspace
+				Debris:AddItem(coin, 25)
+
+				local touched = false
+				coin.Touched:Connect(function(hit)
+					if touched then
+						return
+					end
+					local p = Players:GetPlayerFromCharacter(hit.Parent)
+					if not p then
+						return
+					end
+					touched = true
+					coin:Destroy()
+					local d = DataManager.getData(p)
+					if d then
+						d.Cash += 1000
+						updateLeaderstatsCash(p, d.Cash)
+						NotifyPlayer:FireClient(p, "✨ Ficha Dourada coletada! +$1,000", "cash")
+					end
+				end)
+			end
+		end
+	end
+end)
+
+Players.PlayerAdded:Connect(function(player)
+	joinTimes[player.UserId] = os.clock()
+	claimedPlaytime[player.UserId] = {}
+	player.CharacterAdded:Connect(function()
+		task.wait(1)
+		spawnEquippedPet(player)
+	end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	joinTimes[player.UserId] = nil
+	claimedPlaytime[player.UserId] = nil
+	lastWheelSpin[player.UserId] = nil
+	if activePetParts[player.UserId] then
+		activePetParts[player.UserId]:Destroy()
+		activePetParts[player.UserId] = nil
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000010">
       <Properties>
         <string name="Name">TycoonServer</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -1066,11 +1827,20 @@ local touchDebounce: { [string]: number } = {}
 
 local function getCashMultiplier(data: DataManager.PlayerData): number
 	local mult = TycoonConfig.getRebirthMultiplier(data.Rebirths)
+	if data.EquippedPet then
+		local pet = TycoonConfig.PetsById[data.EquippedPet]
+		if pet then
+			mult += pet.BonusMultiplier
+		end
+	end
 	if data.Upgrades["DoubleCash"] then
 		mult *= 2
 	end
 	if data.Upgrades["VIPPass"] then
 		mult *= 1.5
+	end
+	if game:GetService("Workspace"):GetAttribute("RushHourActive") == true then
+		mult *= 2
 	end
 	return mult
 end
@@ -1441,7 +2211,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000008">
+    <Item class="Script" referent="RBX000011">
       <Properties>
         <string name="Name">WorldBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -1600,15 +2370,302 @@ spawnLoc.Duration = 0
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX000014">
+  <Item class="StarterPlayer" referent="RBX000018">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="RBX000015">
+    <Item class="StarterPlayerScripts" referent="RBX000019">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="LocalScript" referent="RBX000009">
+      <Item class="LocalScript" referent="RBX000012">
+        <Properties>
+          <string name="Name">ExtrasClient</string>
+          <ProtectedString name="Source"><![CDATA[--!strict
+-- ExtrasClient.client.luau
+-- Barra lateral direita: Mascotes (Pets), Missões, Recompensas de Tempo, Roleta da Sorte e Teleporte
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local HatchEgg = Remotes:WaitForChild("HatchEgg") :: RemoteFunction
+local EquipPet = Remotes:WaitForChild("EquipPet") :: RemoteFunction
+local ClaimQuest = Remotes:WaitForChild("ClaimQuest") :: RemoteFunction
+local ClaimPlaytime = Remotes:WaitForChild("ClaimPlaytime") :: RemoteFunction
+local SpinWheel = Remotes:WaitForChild("SpinWheel") :: RemoteFunction
+local TeleportRequest = Remotes:WaitForChild("TeleportRequest") :: RemoteEvent
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ParqueExtrasHUD"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local function addCorner(inst: GuiObject, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = inst
+end
+
+local function addStroke(inst: GuiObject, color: Color3, thickness: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	s.Parent = inst
+end
+
+-- ==========================================
+-- MENU LATERAL DIREITO
+-- ==========================================
+local rightMenu = Instance.new("Frame")
+rightMenu.Size = UDim2.fromOffset(145, 340)
+rightMenu.Position = UDim2.new(1, -160, 0.5, -170)
+rightMenu.BackgroundTransparency = 1
+rightMenu.Parent = screenGui
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 10)
+layout.Parent = rightMenu
+
+local function makeBtn(text: string, color: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.fromOffset(142, 44)
+	b.BackgroundColor3 = color
+	b.Text = text
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.TextScaled = true
+	b.Font = Enum.Font.FredokaOne
+	b.Parent = rightMenu
+	addCorner(b, 12)
+	addStroke(b, Color3.fromRGB(255, 255, 255), 2)
+	return b
+end
+
+local petsBtn = makeBtn("🐾 MASCOTES", Color3.fromRGB(142, 68, 173))
+local questsBtn = makeBtn("🏆 MISSÕES", Color3.fromRGB(39, 174, 96))
+local timeBtn = makeBtn("🎁 TEMPO", Color3.fromRGB(230, 126, 34))
+local wheelBtn = makeBtn("🎡 ROLETA", Color3.fromRGB(231, 76, 60))
+local myParkBtn = makeBtn("📍 MEU PARQUE", Color3.fromRGB(41, 128, 185))
+local plazaBtn = makeBtn("🏛️ PRAÇA", Color3.fromRGB(52, 73, 94))
+
+-- Helper para criar modais
+local modals: { Frame } = {}
+local function createModal(title: string, strokeColor: Color3): (Frame, ScrollingFrame)
+	local frame = Instance.new("Frame")
+	frame.Size = UDim2.fromOffset(440, 370)
+	frame.Position = UDim2.new(0.5, -220, 0.5, -185)
+	frame.BackgroundColor3 = Color3.fromRGB(24, 28, 40)
+	frame.Visible = false
+	frame.Parent = screenGui
+	addCorner(frame, 16)
+	addStroke(frame, strokeColor, 3)
+
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.new(1, -55, 0, 44)
+	t.Position = UDim2.fromOffset(16, 8)
+	t.BackgroundTransparency = 1
+	t.Text = title
+	t.TextColor3 = Color3.fromRGB(255, 235, 120)
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextScaled = true
+	t.Font = Enum.Font.FredokaOne
+	t.Parent = frame
+
+	local close = Instance.new("TextButton")
+	close.Size = UDim2.fromOffset(36, 36)
+	close.Position = UDim2.new(1, -44, 0, 10)
+	close.BackgroundColor3 = Color3.fromRGB(231, 76, 60)
+	close.Text = "X"
+	close.TextColor3 = Color3.fromRGB(255, 255, 255)
+	close.TextScaled = true
+	close.Font = Enum.Font.FredokaOne
+	close.Parent = frame
+	addCorner(close, 8)
+	close.MouseButton1Click:Connect(function()
+		frame.Visible = false
+	end)
+
+	local list = Instance.new("ScrollingFrame")
+	list.Size = UDim2.new(1, -24, 1, -64)
+	list.Position = UDim2.fromOffset(12, 56)
+	list.BackgroundTransparency = 1
+	list.ScrollBarThickness = 6
+	list.CanvasSize = UDim2.fromOffset(0, 460)
+	list.Parent = frame
+
+	local ll = Instance.new("UIListLayout")
+	ll.Padding = UDim.new(0, 8)
+	ll.Parent = list
+
+	table.insert(modals, frame)
+	return frame, list
+end
+
+local function toggleModal(target: Frame)
+	local willShow = not target.Visible
+	for _, m in ipairs(modals) do
+		m.Visible = false
+	end
+	target.Visible = willShow
+end
+
+-- ==========================================
+-- MODAL DE MASCOTES (PETS)
+-- ==========================================
+local petsModal, petsList = createModal("🐾 MASCOTES DO PARQUE", Color3.fromRGB(155, 89, 182))
+
+local hatchRow = Instance.new("TextButton")
+hatchRow.Size = UDim2.new(1, -8, 0, 54)
+hatchRow.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+hatchRow.Text = "🥚 CHOCAR OVO DO PARQUE (" .. NumberFormat.formatCash(TycoonConfig.EggCost) .. ")"
+hatchRow.TextColor3 = Color3.fromRGB(255, 255, 255)
+hatchRow.TextScaled = true
+hatchRow.Font = Enum.Font.FredokaOne
+hatchRow.Parent = petsList
+addCorner(hatchRow, 10)
+hatchRow.MouseButton1Click:Connect(function()
+	HatchEgg:InvokeServer()
+end)
+
+for _, pet in ipairs(TycoonConfig.Pets) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 56)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = petsList
+	addCorner(row, 10)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(0.68, 0, 1, 0)
+	lbl.Position = UDim2.fromOffset(10, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = string.format("%s %s (%s | +%d%%)", pet.Icon, pet.Name, pet.Rarity, math.floor(pet.BonusMultiplier * 100))
+	lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.GothamBold
+	lbl.Parent = row
+
+	local eqBtn = Instance.new("TextButton")
+	eqBtn.Size = UDim2.fromOffset(100, 36)
+	eqBtn.Position = UDim2.new(1, -110, 0.5, -18)
+	eqBtn.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
+	eqBtn.Text = "EQUIPAR"
+	eqBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	eqBtn.TextScaled = true
+	eqBtn.Font = Enum.Font.FredokaOne
+	eqBtn.Parent = row
+	addCorner(eqBtn, 8)
+	eqBtn.MouseButton1Click:Connect(function()
+		EquipPet:InvokeServer(pet.Id)
+	end)
+end
+
+-- ==========================================
+-- MODAL DE MISSÕES
+-- ==========================================
+local questsModal, questsList = createModal("🏆 MISSÕES DO PARQUE", Color3.fromRGB(46, 204, 113))
+for _, q in ipairs(TycoonConfig.Quests) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 56)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = questsList
+	addCorner(row, 10)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(0.65, 0, 1, 0)
+	lbl.Position = UDim2.fromOffset(10, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = q.Title .. " (+" .. NumberFormat.formatCash(q.RewardCash) .. ")"
+	lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.GothamBold
+	lbl.Parent = row
+
+	local claimBtn = Instance.new("TextButton")
+	claimBtn.Size = UDim2.fromOffset(110, 36)
+	claimBtn.Position = UDim2.new(1, -120, 0.5, -18)
+	claimBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+	claimBtn.Text = "RESGATAR"
+	claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	claimBtn.TextScaled = true
+	claimBtn.Font = Enum.Font.FredokaOne
+	claimBtn.Parent = row
+	addCorner(claimBtn, 8)
+	claimBtn.MouseButton1Click:Connect(function()
+		ClaimQuest:InvokeServer(q.Id)
+	end)
+end
+
+-- ==========================================
+-- MODAL DE RECOMPENSAS POR TEMPO JOGADO
+-- ==========================================
+local timeModal, timeList = createModal("🎁 RECOMPENSAS DE TEMPO", Color3.fromRGB(230, 126, 34))
+for _, r in ipairs(TycoonConfig.PlaytimeRewards) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 56)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = timeList
+	addCorner(row, 10)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(0.65, 0, 1, 0)
+	lbl.Position = UDim2.fromOffset(10, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = "⏱️ " .. r.Label .. " jogando → " .. NumberFormat.formatCash(r.RewardCash)
+	lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.GothamBold
+	lbl.Parent = row
+
+	local claimBtn = Instance.new("TextButton")
+	claimBtn.Size = UDim2.fromOffset(110, 36)
+	claimBtn.Position = UDim2.new(1, -120, 0.5, -18)
+	claimBtn.BackgroundColor3 = Color3.fromRGB(230, 126, 34)
+	claimBtn.Text = "RESGATAR"
+	claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	claimBtn.TextScaled = true
+	claimBtn.Font = Enum.Font.FredokaOne
+	claimBtn.Parent = row
+	addCorner(claimBtn, 8)
+	claimBtn.MouseButton1Click:Connect(function()
+		ClaimPlaytime:InvokeServer(r.Id)
+	end)
+end
+
+-- ==========================================
+-- CONEXÕES DOS BOTÕES
+-- ==========================================
+petsBtn.MouseButton1Click:Connect(function()
+	toggleModal(petsModal)
+end)
+questsBtn.MouseButton1Click:Connect(function()
+	toggleModal(questsModal)
+end)
+timeBtn.MouseButton1Click:Connect(function()
+	toggleModal(timeModal)
+end)
+wheelBtn.MouseButton1Click:Connect(function()
+	SpinWheel:InvokeServer()
+end)
+myParkBtn.MouseButton1Click:Connect(function()
+	TeleportRequest:FireServer("MyPlot")
+end)
+plazaBtn.MouseButton1Click:Connect(function()
+	TeleportRequest:FireServer("Plaza")
+end)
+]]></ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="LocalScript" referent="RBX000013">
         <Properties>
           <string name="Name">TycoonClient</string>
           <ProtectedString name="Source"><![CDATA[--!strict

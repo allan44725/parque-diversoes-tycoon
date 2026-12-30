@@ -26,11 +26,20 @@ local touchDebounce: { [string]: number } = {}
 
 local function getCashMultiplier(data: DataManager.PlayerData): number
 	local mult = TycoonConfig.getRebirthMultiplier(data.Rebirths)
+	if data.EquippedPet then
+		local pet = TycoonConfig.PetsById[data.EquippedPet]
+		if pet then
+			mult += pet.BonusMultiplier
+		end
+	end
 	if data.Upgrades["DoubleCash"] then
 		mult *= 2
 	end
 	if data.Upgrades["VIPPass"] then
 		mult *= 1.5
+	end
+	if game:GetService("Workspace"):GetAttribute("RushHourActive") == true then
+		mult *= 2
 	end
 	return mult
 end

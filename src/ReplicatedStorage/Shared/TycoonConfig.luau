@@ -264,4 +264,67 @@ for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
 	TycoonConfig.UpgradesById[upg.Id] = upg
 end
 
+-- ==========================================
+-- MASCOTES (PETS) DO PARQUE
+-- ==========================================
+export type PetDef = {
+	Id: string,
+	Name: string,
+	Rarity: string,
+	Weight: number,
+	BonusMultiplier: number,
+	Color: Color3,
+	Icon: string,
+}
+
+TycoonConfig.EggCost = 2500
+
+TycoonConfig.Pets = {
+	{ Id = "PipocaMagica", Name = "Pipoca Mágica", Rarity = "Comum", Weight = 55, BonusMultiplier = 0.10, Color = Color3.fromRGB(255, 243, 176), Icon = "🍿" },
+	{ Id = "UrsinhoPelucia", Name = "Ursinho de Pelúcia", Rarity = "Raro", Weight = 30, BonusMultiplier = 0.25, Color = Color3.fromRGB(210, 140, 80), Icon = "🧸" },
+	{ Id = "Palhacinho", Name = "Palhacinho Feliz", Rarity = "Épico", Weight = 12, BonusMultiplier = 0.50, Color = Color3.fromRGB(255, 107, 107), Icon = "🤡" },
+	{ Id = "DragaoCastelo", Name = "Dragão do Castelo", Rarity = "Lendário", Weight = 3, BonusMultiplier = 1.00, Color = Color3.fromRGB(255, 215, 0), Icon = "🐉" },
+}
+
+TycoonConfig.PetsById = {} :: { [string]: PetDef }
+for _, pet in ipairs(TycoonConfig.Pets) do
+	TycoonConfig.PetsById[pet.Id] = pet
+end
+
+-- ==========================================
+-- MISSÕES (QUESTS)
+-- ==========================================
+TycoonConfig.Quests = {
+	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 1000 },
+	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 15000 },
+	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 5000 },
+	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 7500 },
+	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 50000 },
+}
+
+-- ==========================================
+-- RECOMPENSAS POR TEMPO JOGADO (segundos)
+-- ==========================================
+TycoonConfig.PlaytimeRewards = {
+	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 500 },
+	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 2500 },
+	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 10000 },
+	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 35000 },
+	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 100000 },
+}
+
+-- ==========================================
+-- MONETIZAÇÃO (Substitua pelos seus IDs do Roblox)
+-- ==========================================
+TycoonConfig.Gamepasses = {
+	DoubleCash = 0, -- Cole aqui o ID do Gamepass 2x Dinheiro
+	VIPPass = 0, -- Cole aqui o ID do Gamepass VIP
+	AutoCollector = 0, -- Cole aqui o ID do Gamepass Coletor Automático
+}
+
+TycoonConfig.DevProducts = {
+	-- [ProductId] = CashAmount
+	-- Exemplo: [123456789] = 50000,
+}
+
 return TycoonConfig

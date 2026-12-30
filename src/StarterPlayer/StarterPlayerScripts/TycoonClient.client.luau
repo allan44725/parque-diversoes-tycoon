@@ -19,6 +19,9 @@ local SyncState = Remotes:WaitForChild("SyncState") :: RemoteEvent
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade") :: RemoteFunction
 local RequestRebirth = Remotes:WaitForChild("RequestRebirth") :: RemoteFunction
 local GetPlayerState = Remotes:WaitForChild("GetPlayerState") :: RemoteFunction
+local BuySkinCash = Remotes:WaitForChild("BuySkinCash") :: RemoteFunction
+local BuySkinRobux = Remotes:WaitForChild("BuySkinRobux") :: RemoteFunction
+local EquipSkin = Remotes:WaitForChild("EquipSkin") :: RemoteFunction
 
 local currentState = {
 	Cash = 0,
@@ -171,8 +174,8 @@ end
 -- ==========================================
 local shopFrame = Instance.new("Frame")
 shopFrame.Name = "ShopModal"
-shopFrame.Size = UDim2.fromOffset(440, 380)
-shopFrame.Position = UDim2.new(0.5, -220, 0.5, -190)
+shopFrame.Size = UDim2.fromOffset(500, 420)
+shopFrame.Position = UDim2.new(0.5, -250, 0.5, -210)
 shopFrame.BackgroundColor3 = Color3.fromRGB(24, 28, 40)
 shopFrame.Visible = false
 shopFrame.Parent = screenGui
@@ -180,10 +183,10 @@ addCorner(shopFrame, 16)
 addStroke(shopFrame, Color3.fromRGB(52, 152, 219), 3)
 
 local shopTitle = Instance.new("TextLabel")
-shopTitle.Size = UDim2.new(1, -50, 0, 44)
+shopTitle.Size = UDim2.new(1, -55, 0, 40)
 shopTitle.Position = UDim2.fromOffset(16, 8)
 shopTitle.BackgroundTransparency = 1
-shopTitle.Text = "🛒 LOJA DE UPGRADES"
+shopTitle.Text = "🛒 LOJA DO PARQUE"
 shopTitle.TextColor3 = Color3.fromRGB(255, 235, 120)
 shopTitle.TextScaled = true
 shopTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -201,9 +204,32 @@ shopClose.TextScaled = true
 shopClose.Parent = shopFrame
 addCorner(shopClose, 8)
 
+-- Abas da Loja (Upgrades vs Customizáveis)
+local tabUpgrades = Instance.new("TextButton")
+tabUpgrades.Size = UDim2.new(0.46, 0, 0, 34)
+tabUpgrades.Position = UDim2.new(0.03, 0, 0, 52)
+tabUpgrades.BackgroundColor3 = Color3.fromRGB(41, 128, 185)
+tabUpgrades.Text = "⚡ UPGRADES"
+tabUpgrades.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabUpgrades.TextScaled = true
+tabUpgrades.Font = Enum.Font.FredokaOne
+tabUpgrades.Parent = shopFrame
+addCorner(tabUpgrades, 8)
+
+local tabSkins = Instance.new("TextButton")
+tabSkins.Size = UDim2.new(0.46, 0, 0, 34)
+tabSkins.Position = UDim2.new(0.51, 0, 0, 52)
+tabSkins.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+tabSkins.Text = "🎨 CUSTOMIZÁVEIS"
+tabSkins.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabSkins.TextScaled = true
+tabSkins.Font = Enum.Font.FredokaOne
+tabSkins.Parent = shopFrame
+addCorner(tabSkins, 8)
+
 local shopList = Instance.new("ScrollingFrame")
-shopList.Size = UDim2.new(1, -24, 1, -64)
-shopList.Position = UDim2.fromOffset(12, 56)
+shopList.Size = UDim2.new(1, -24, 1, -102)
+shopList.Position = UDim2.fromOffset(12, 94)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
 shopList.CanvasSize = UDim2.fromOffset(0, #TycoonConfig.ShopUpgrades * 82)
@@ -212,6 +238,33 @@ shopList.Parent = shopFrame
 local shopListLayout = Instance.new("UIListLayout")
 shopListLayout.Padding = UDim.new(0, 10)
 shopListLayout.Parent = shopList
+
+local skinsList = Instance.new("ScrollingFrame")
+skinsList.Size = UDim2.new(1, -24, 1, -102)
+skinsList.Position = UDim2.fromOffset(12, 94)
+skinsList.BackgroundTransparency = 1
+skinsList.ScrollBarThickness = 6
+skinsList.CanvasSize = UDim2.fromOffset(0, #TycoonConfig.CustomSkins * 92)
+skinsList.Visible = false
+skinsList.Parent = shopFrame
+
+local skinsListLayout = Instance.new("UIListLayout")
+skinsListLayout.Padding = UDim.new(0, 10)
+skinsListLayout.Parent = skinsList
+
+tabUpgrades.MouseButton1Click:Connect(function()
+	shopList.Visible = true
+	skinsList.Visible = false
+	tabUpgrades.BackgroundColor3 = Color3.fromRGB(41, 128, 185)
+	tabSkins.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+end)
+
+tabSkins.MouseButton1Click:Connect(function()
+	shopList.Visible = false
+	skinsList.Visible = true
+	tabSkins.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
+	tabUpgrades.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+end)
 
 local upgradeButtons: { [string]: TextButton } = {}
 
@@ -260,6 +313,92 @@ for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
 
 	buyBtn.MouseButton1Click:Connect(function()
 		local ok, msg = BuyUpgrade:InvokeServer(upg.Id)
+		if not ok then
+			showToast(tostring(msg), "error")
+		end
+	end)
+end
+
+-- Popula a aba de Itens Customizáveis (Skins)
+for _, skin in ipairs(TycoonConfig.CustomSkins) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 82)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = skinsList
+	addCorner(row, 10)
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Size = UDim2.new(0.56, 0, 0, 28)
+	nameLbl.Position = UDim2.fromOffset(10, 6)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Text = skin.Icon .. " " .. skin.Name
+	nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	nameLbl.TextScaled = true
+	nameLbl.Font = Enum.Font.FredokaOne
+	nameLbl.Parent = row
+
+	local descLbl = Instance.new("TextLabel")
+	descLbl.Size = UDim2.new(0.56, 0, 0, 40)
+	descLbl.Position = UDim2.fromOffset(10, 36)
+	descLbl.BackgroundTransparency = 1
+	descLbl.Text = skin.Description
+	descLbl.TextColor3 = Color3.fromRGB(190, 200, 220)
+	descLbl.TextXAlignment = Enum.TextXAlignment.Left
+	descLbl.TextWrapped = true
+	descLbl.TextSize = 12
+	descLbl.Font = Enum.Font.Gotham
+	descLbl.Parent = row
+
+	local cashBtn = Instance.new("TextButton")
+	cashBtn.Size = UDim2.fromOffset(90, 32)
+	cashBtn.Position = UDim2.new(1, -192, 0, 8)
+	cashBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+	cashBtn.Text = "💰 " .. NumberFormat.formatCash(skin.CashCost)
+	cashBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	cashBtn.TextScaled = true
+	cashBtn.Font = Enum.Font.FredokaOne
+	cashBtn.Parent = row
+	addCorner(cashBtn, 8)
+
+	local robuxBtn = Instance.new("TextButton")
+	robuxBtn.Size = UDim2.fromOffset(90, 32)
+	robuxBtn.Position = UDim2.new(1, -96, 0, 8)
+	robuxBtn.BackgroundColor3 = Color3.fromRGB(241, 196, 15)
+	robuxBtn.Text = "💎 " .. tostring(skin.RobuxPrice) .. " R$"
+	robuxBtn.TextColor3 = Color3.fromRGB(30, 30, 30)
+	robuxBtn.TextScaled = true
+	robuxBtn.Font = Enum.Font.FredokaOne
+	robuxBtn.Parent = row
+	addCorner(robuxBtn, 8)
+
+	local equipBtn = Instance.new("TextButton")
+	equipBtn.Size = UDim2.fromOffset(186, 30)
+	equipBtn.Position = UDim2.new(1, -192, 0, 44)
+	equipBtn.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
+	equipBtn.Text = "🎨 EQUIPAR SKIN"
+	equipBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	equipBtn.TextScaled = true
+	equipBtn.Font = Enum.Font.FredokaOne
+	equipBtn.Parent = row
+	addCorner(equipBtn, 8)
+
+	cashBtn.MouseButton1Click:Connect(function()
+		local ok, msg = BuySkinCash:InvokeServer(skin.Id)
+		if not ok then
+			showToast(tostring(msg), "error")
+		end
+	end)
+
+	robuxBtn.MouseButton1Click:Connect(function()
+		local ok, msg = BuySkinRobux:InvokeServer(skin.Id)
+		if not ok then
+			showToast(tostring(msg), "info")
+		end
+	end)
+
+	equipBtn.MouseButton1Click:Connect(function()
+		local ok, msg = EquipSkin:InvokeServer(skin.Id)
 		if not ok then
 			showToast(tostring(msg), "error")
 		end

@@ -13,6 +13,8 @@ export type PlayerData = {
 	Pets: { [string]: boolean },
 	EquippedPet: string?,
 	ClaimedQuests: { [string]: boolean },
+	UnlockedSkins: { [string]: boolean },
+	EquippedSkins: { [string]: string }, -- [TargetItemId] = SkinId
 }
 
 local DataManager = {}
@@ -43,6 +45,8 @@ local function createDefaultData(): PlayerData
 		Pets = {},
 		EquippedPet = nil,
 		ClaimedQuests = {},
+		UnlockedSkins = {},
+		EquippedSkins = {},
 	}
 end
 
@@ -86,6 +90,20 @@ local function reconcileData(raw: any): PlayerData
 		for k, v in pairs(raw.ClaimedQuests) do
 			if type(k) == "string" and v == true then
 				data.ClaimedQuests[k] = true
+			end
+		end
+	end
+	if type(raw.UnlockedSkins) == "table" then
+		for k, v in pairs(raw.UnlockedSkins) do
+			if type(k) == "string" and v == true then
+				data.UnlockedSkins[k] = true
+			end
+		end
+	end
+	if type(raw.EquippedSkins) == "table" then
+		for k, v in pairs(raw.EquippedSkins) do
+			if type(k) == "string" and type(v) == "string" then
+				data.EquippedSkins[k] = v
 			end
 		end
 	end

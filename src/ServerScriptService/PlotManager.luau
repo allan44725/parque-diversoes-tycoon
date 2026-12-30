@@ -508,4 +508,128 @@ function PlotManager.buildItem(plot: PlotInstance, item: TycoonConfig.TycoonItem
 	return spoutWorldPos
 end
 
+-- Aplica visualmente uma Skin Customizável em uma atração já construída no terreno
+function PlotManager.applySkin(plotModel: Model, skin: TycoonConfig.CustomSkin)
+	local builds = plotModel:FindFirstChild("Builds")
+	if not builds then
+		return
+	end
+	local targetModel = builds:FindFirstChild(skin.TargetItemId)
+	if not targetModel or not targetModel:IsA("Model") then
+		return
+	end
+
+	-- Remove decorações de skins anteriores
+	local oldDecor = targetModel:FindFirstChild("SkinDecor")
+	if oldDecor then
+		oldDecor:Destroy()
+	end
+	local decor = Instance.new("Folder")
+	decor.Name = "SkinDecor"
+	decor.Parent = targetModel
+
+	local parts: { BasePart } = {}
+	for _, child in ipairs(targetModel:GetChildren()) do
+		if child:IsA("BasePart") then
+			table.insert(parts, child)
+		end
+	end
+
+	local anchorPart = parts[1]
+	if not anchorPart then
+		return
+	end
+
+	-- Recolore as peças base da atração
+	for i, part in ipairs(parts) do
+		part.Color = if i % 2 == 1 then skin.PrimaryColor else skin.SecondaryColor
+		if skin.EffectType == "Ice" then
+			part.Material = Enum.Material.Ice
+		elseif skin.EffectType == "Gold" then
+			part.Material = Enum.Material.Metal
+		elseif skin.EffectType == "Fire" or skin.EffectType == "Cyber" or skin.EffectType == "Space" then
+			part.Material = Enum.Material.Neon
+		end
+	end
+
+	-- Efeitos e detalhes 3D exclusivos de cada skin
+	if skin.EffectType == "Fire" then
+		for _, part in ipairs(parts) do
+			local f = Instance.new("Fire")
+			f.Size = 10
+			f.Heat = 12
+			f.Color = Color3.fromRGB(255, 95, 0)
+			f.SecondaryColor = Color3.fromRGB(255, 220, 40)
+			f.Parent = part
+		end
+	elseif skin.EffectType == "Rocket" then
+		local basePos = anchorPart.Position
+		makePart({
+			Name = "RocketBody",
+			Size = Vector3.new(18, 6, 6),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 12, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(245, 248, 255),
+			Shape = Enum.PartType.Cylinder,
+			Parent = decor,
+		})
+		local nose = makePart({
+			Name = "RocketNose",
+			Size = Vector3.new(5, 5, 5),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 22, 0)),
+			Color = Color3.fromRGB(231, 76, 60),
+			Shape = Enum.PartType.Ball,
+			Parent = decor,
+		})
+		addBillboard(nose, "🚀 FOGUETE MEGA", "Skin Equipada!", Color3.fromRGB(255, 220, 100), 4)
+		local thruster = makePart({
+			Name = "RocketThruster",
+			Size = Vector3.new(5, 2, 5),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 2.5, 0)),
+			Color = Color3.fromRGB(255, 120, 0),
+			Material = Enum.Material.Neon,
+			Parent = decor,
+		})
+		local fire = Instance.new("Fire")
+		fire.Size = 12
+		fire.Heat = 15
+		fire.Parent = thruster
+	elseif skin.EffectType == "Capybara" then
+		local basePos = anchorPart.Position
+		local offsets = {
+			Vector3.new(5, 3, 0),
+			Vector3.new(-5, 3, 0),
+			Vector3.new(0, 3, 5),
+			Vector3.new(0, 3, -5),
+		}
+		for idx, off in ipairs(offsets) do
+			local capy = makePart({
+				Name = "Capivara_" .. tostring(idx),
+				Size = Vector3.new(3.2, 2.2, 2),
+				CFrame = CFrame.new(basePos + off),
+				Color = Color3.fromRGB(165, 113, 78),
+				Parent = decor,
+			})
+			addBillboard(capy, "🦫", "Capivara VIP", Color3.fromRGB(255, 240, 180), 2.5)
+		end
+	elseif skin.EffectType == "UFO" then
+		local basePos = anchorPart.Position
+		for idx, xOff in ipairs({ -4, 4 }) do
+			makePart({
+				Name = "UFO_" .. tostring(idx),
+				Size = Vector3.new(1.2, 5, 5),
+				CFrame = CFrame.new(basePos + Vector3.new(xOff, 6, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(46, 255, 130),
+				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Cylinder,
+				Parent = decor,
+			})
+		end
+	else
+		-- Ice, Cyber, Gold, Space recebem Sparkles brilhantes
+		local sp = Instance.new("Sparkles")
+		sp.SparkleColor = skin.SecondaryColor
+		sp.Parent = anchorPart
+	end
+end
+
 return PlotManager

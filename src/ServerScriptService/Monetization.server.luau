@@ -76,5 +76,15 @@ MarketplaceService.ProcessReceipt = function(receiptInfo)
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end
 
+	-- Verifica se o Developer Product é um Item Customizável (Skin)
+	for _, skin in ipairs(TycoonConfig.CustomSkins) do
+		if skin.DevProductId > 0 and skin.DevProductId == receiptInfo.ProductId then
+			data.UnlockedSkins[skin.Id] = true
+			data.EquippedSkins[skin.TargetItemId] = skin.Id
+			NotifyPlayer:FireClient(player, "💎 " .. skin.Icon .. " " .. skin.Name .. " desbloqueado via Robux!", "success")
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+	end
+
 	return Enum.ProductPurchaseDecision.NotProcessedYet
 end

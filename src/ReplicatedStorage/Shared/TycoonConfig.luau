@@ -327,4 +327,133 @@ TycoonConfig.DevProducts = {
 	-- Exemplo: [123456789] = 50000,
 }
 
+-- ==========================================
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - DINHEIRO OU ROBUX)
+-- ==========================================
+export type CustomSkin = {
+	Id: string,
+	TargetItemId: string,
+	Name: string,
+	Description: string,
+	Icon: string,
+	CashCost: number,
+	RobuxPrice: number,
+	DevProductId: number, -- Cole aqui o ID do Developer Product do Roblox para venda em Robux
+	PrimaryColor: Color3,
+	SecondaryColor: Color3,
+	EffectType: string, -- "Fire", "Rocket", "Capybara", "Ice", "Cyber", "Gold", "UFO", "Space"
+}
+
+TycoonConfig.CustomSkins = {
+	{
+		Id = "RodaGiganteFogo",
+		TargetItemId = "RodaGigante",
+		Name = "Roda-Gigante de Fogo",
+		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
+		Icon = "🔥",
+		CashCost = 45000,
+		RobuxPrice = 49,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(255, 85, 0),
+		SecondaryColor = Color3.fromRGB(255, 200, 0),
+		EffectType = "Fire",
+	},
+	{
+		Id = "MontanhaRussaFoguete",
+		TargetItemId = "MontanhaRussa",
+		Name = "Montanha-Russa Foguete",
+		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
+		Icon = "🚀",
+		CashCost = 350000,
+		RobuxPrice = 99,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(245, 248, 255),
+		SecondaryColor = Color3.fromRGB(231, 76, 60),
+		EffectType = "Rocket",
+	},
+	{
+		Id = "CarrosselCapivara",
+		TargetItemId = "Carrossel",
+		Name = "Carrossel com Capivara",
+		Description = "Capivaras fofas girando no seu Carrossel com clima tropical!",
+		Icon = "🦫",
+		CashCost = 15000,
+		RobuxPrice = 29,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(165, 113, 78),
+		SecondaryColor = Color3.fromRGB(46, 204, 113),
+		EffectType = "Capybara",
+	},
+	{
+		Id = "CasteloCristal",
+		TargetItemId = "CasteloDoParque",
+		Name = "Castelo de Cristal Gelado",
+		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
+		Icon = "❄️",
+		CashCost = 750000,
+		RobuxPrice = 149,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(130, 225, 255),
+		SecondaryColor = Color3.fromRGB(220, 248, 255),
+		EffectType = "Ice",
+	},
+	{
+		Id = "CasaTerrorCyber",
+		TargetItemId = "CasaDoTerror",
+		Name = "Casa do Terror Cyber Neon",
+		Description = "Mansão futurista cyberpunk com luzes roxas e ciano pulsantes!",
+		Icon = "🤖",
+		CashCost = 90000,
+		RobuxPrice = 59,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(20, 20, 35),
+		SecondaryColor = Color3.fromRGB(0, 255, 255),
+		EffectType = "Cyber",
+	},
+	{
+		Id = "PipocaDourada",
+		TargetItemId = "BarracaPipoca",
+		Name = "Barraca de Pipoca Dourada",
+		Description = "Barraca de ouro maciço com brilho VIP e partículas douradas!",
+		Icon = "✨",
+		CashCost = 8000,
+		RobuxPrice = 19,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(255, 215, 0),
+		SecondaryColor = Color3.fromRGB(255, 245, 150),
+		EffectType = "Gold",
+	},
+	{
+		Id = "BateBateOVNI",
+		TargetItemId = "BateBate",
+		Name = "Pista Bate-Bate de OVNIs",
+		Description = "Carrinhos trocados por discos voadores alienígenas brilhantes!",
+		Icon = "🛸",
+		CashCost = 25000,
+		RobuxPrice = 39,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(46, 255, 130),
+		SecondaryColor = Color3.fromRGB(140, 82, 255),
+		EffectType = "UFO",
+	},
+	{
+		Id = "TorreEspacial",
+		TargetItemId = "TorreQuedaLivre",
+		Name = "Torre Queda Livre Galáxia",
+		Description = "Torre cósmica roxa com estrelas neon subindo até o espaço!",
+		Icon = "🌌",
+		CashCost = 180000,
+		RobuxPrice = 79,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(60, 20, 120),
+		SecondaryColor = Color3.fromRGB(255, 100, 220),
+		EffectType = "Space",
+	},
+}
+
+TycoonConfig.CustomSkinsById = {} :: { [string]: CustomSkin }
+for _, skin in ipairs(TycoonConfig.CustomSkins) do
+	TycoonConfig.CustomSkinsById[skin.Id] = skin
+end
+
 return TycoonConfig

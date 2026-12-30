@@ -1,13 +1,13 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External>
   <External>nil</External>
-  <Item class="Workspace" referent="RBX000014">
+  <Item class="Workspace" referent="RBX000015">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="FilteringEnabled">true</bool>
     </Properties>
   </Item>
-  <Item class="Lighting" referent="RBX000015">
+  <Item class="Lighting" referent="RBX000016">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="Brightness">2.2</float>
@@ -15,7 +15,7 @@
       <bool name="GlobalShadows">true</bool>
     </Properties>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX000016">
+  <Item class="ReplicatedStorage" referent="RBX000017">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
@@ -394,13 +394,142 @@ TycoonConfig.DevProducts = {
 	-- Exemplo: [123456789] = 50000,
 }
 
+-- ==========================================
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - DINHEIRO OU ROBUX)
+-- ==========================================
+export type CustomSkin = {
+	Id: string,
+	TargetItemId: string,
+	Name: string,
+	Description: string,
+	Icon: string,
+	CashCost: number,
+	RobuxPrice: number,
+	DevProductId: number, -- Cole aqui o ID do Developer Product do Roblox para venda em Robux
+	PrimaryColor: Color3,
+	SecondaryColor: Color3,
+	EffectType: string, -- "Fire", "Rocket", "Capybara", "Ice", "Cyber", "Gold", "UFO", "Space"
+}
+
+TycoonConfig.CustomSkins = {
+	{
+		Id = "RodaGiganteFogo",
+		TargetItemId = "RodaGigante",
+		Name = "Roda-Gigante de Fogo",
+		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
+		Icon = "🔥",
+		CashCost = 45000,
+		RobuxPrice = 49,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(255, 85, 0),
+		SecondaryColor = Color3.fromRGB(255, 200, 0),
+		EffectType = "Fire",
+	},
+	{
+		Id = "MontanhaRussaFoguete",
+		TargetItemId = "MontanhaRussa",
+		Name = "Montanha-Russa Foguete",
+		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
+		Icon = "🚀",
+		CashCost = 350000,
+		RobuxPrice = 99,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(245, 248, 255),
+		SecondaryColor = Color3.fromRGB(231, 76, 60),
+		EffectType = "Rocket",
+	},
+	{
+		Id = "CarrosselCapivara",
+		TargetItemId = "Carrossel",
+		Name = "Carrossel com Capivara",
+		Description = "Capivaras fofas girando no seu Carrossel com clima tropical!",
+		Icon = "🦫",
+		CashCost = 15000,
+		RobuxPrice = 29,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(165, 113, 78),
+		SecondaryColor = Color3.fromRGB(46, 204, 113),
+		EffectType = "Capybara",
+	},
+	{
+		Id = "CasteloCristal",
+		TargetItemId = "CasteloDoParque",
+		Name = "Castelo de Cristal Gelado",
+		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
+		Icon = "❄️",
+		CashCost = 750000,
+		RobuxPrice = 149,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(130, 225, 255),
+		SecondaryColor = Color3.fromRGB(220, 248, 255),
+		EffectType = "Ice",
+	},
+	{
+		Id = "CasaTerrorCyber",
+		TargetItemId = "CasaDoTerror",
+		Name = "Casa do Terror Cyber Neon",
+		Description = "Mansão futurista cyberpunk com luzes roxas e ciano pulsantes!",
+		Icon = "🤖",
+		CashCost = 90000,
+		RobuxPrice = 59,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(20, 20, 35),
+		SecondaryColor = Color3.fromRGB(0, 255, 255),
+		EffectType = "Cyber",
+	},
+	{
+		Id = "PipocaDourada",
+		TargetItemId = "BarracaPipoca",
+		Name = "Barraca de Pipoca Dourada",
+		Description = "Barraca de ouro maciço com brilho VIP e partículas douradas!",
+		Icon = "✨",
+		CashCost = 8000,
+		RobuxPrice = 19,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(255, 215, 0),
+		SecondaryColor = Color3.fromRGB(255, 245, 150),
+		EffectType = "Gold",
+	},
+	{
+		Id = "BateBateOVNI",
+		TargetItemId = "BateBate",
+		Name = "Pista Bate-Bate de OVNIs",
+		Description = "Carrinhos trocados por discos voadores alienígenas brilhantes!",
+		Icon = "🛸",
+		CashCost = 25000,
+		RobuxPrice = 39,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(46, 255, 130),
+		SecondaryColor = Color3.fromRGB(140, 82, 255),
+		EffectType = "UFO",
+	},
+	{
+		Id = "TorreEspacial",
+		TargetItemId = "TorreQuedaLivre",
+		Name = "Torre Queda Livre Galáxia",
+		Description = "Torre cósmica roxa com estrelas neon subindo até o espaço!",
+		Icon = "🌌",
+		CashCost = 180000,
+		RobuxPrice = 79,
+		DevProductId = 0,
+		PrimaryColor = Color3.fromRGB(60, 20, 120),
+		SecondaryColor = Color3.fromRGB(255, 100, 220),
+		EffectType = "Space",
+	},
+}
+
+TycoonConfig.CustomSkinsById = {} :: { [string]: CustomSkin }
+for _, skin in ipairs(TycoonConfig.CustomSkins) do
+	TycoonConfig.CustomSkinsById[skin.Id] = skin
+end
+
 return TycoonConfig
 ]]></ProtectedString>
         </Properties>
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX000017">
+  <Item class="ServerScriptService" referent="RBX000018">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
@@ -422,6 +551,8 @@ export type PlayerData = {
 	Pets: { [string]: boolean },
 	EquippedPet: string?,
 	ClaimedQuests: { [string]: boolean },
+	UnlockedSkins: { [string]: boolean },
+	EquippedSkins: { [string]: string }, -- [TargetItemId] = SkinId
 }
 
 local DataManager = {}
@@ -452,6 +583,8 @@ local function createDefaultData(): PlayerData
 		Pets = {},
 		EquippedPet = nil,
 		ClaimedQuests = {},
+		UnlockedSkins = {},
+		EquippedSkins = {},
 	}
 end
 
@@ -495,6 +628,20 @@ local function reconcileData(raw: any): PlayerData
 		for k, v in pairs(raw.ClaimedQuests) do
 			if type(k) == "string" and v == true then
 				data.ClaimedQuests[k] = true
+			end
+		end
+	end
+	if type(raw.UnlockedSkins) == "table" then
+		for k, v in pairs(raw.UnlockedSkins) do
+			if type(k) == "string" and v == true then
+				data.UnlockedSkins[k] = true
+			end
+		end
+	end
+	if type(raw.EquippedSkins) == "table" then
+		for k, v in pairs(raw.EquippedSkins) do
+			if type(k) == "string" and type(v) == "string" then
+				data.EquippedSkins[k] = v
 			end
 		end
 	end
@@ -607,6 +754,9 @@ ensureRemote("RemoteFunction", "ClaimQuest")
 ensureRemote("RemoteFunction", "ClaimPlaytime")
 ensureRemote("RemoteFunction", "SpinWheel")
 ensureRemote("RemoteEvent", "TeleportRequest")
+ensureRemote("RemoteFunction", "BuySkinCash")
+ensureRemote("RemoteFunction", "BuySkinRobux")
+ensureRemote("RemoteFunction", "EquipSkin")
 ]]></ProtectedString>
       </Properties>
     </Item>
@@ -689,6 +839,16 @@ MarketplaceService.ProcessReceipt = function(receiptInfo)
 		end
 		NotifyPlayer:FireClient(player, "💎 Compra concluída: +" .. NumberFormat.formatCash(cashGrant) .. "!", "cash")
 		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+
+	-- Verifica se o Developer Product é um Item Customizável (Skin)
+	for _, skin in ipairs(TycoonConfig.CustomSkins) do
+		if skin.DevProductId > 0 and skin.DevProductId == receiptInfo.ProductId then
+			data.UnlockedSkins[skin.Id] = true
+			data.EquippedSkins[skin.TargetItemId] = skin.Id
+			NotifyPlayer:FireClient(player, "💎 " .. skin.Icon .. " " .. skin.Name .. " desbloqueado via Robux!", "success")
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
 	end
 
 	return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -1389,6 +1549,130 @@ function PlotManager.buildItem(plot: PlotInstance, item: TycoonConfig.TycoonItem
 	return spoutWorldPos
 end
 
+-- Aplica visualmente uma Skin Customizável em uma atração já construída no terreno
+function PlotManager.applySkin(plotModel: Model, skin: TycoonConfig.CustomSkin)
+	local builds = plotModel:FindFirstChild("Builds")
+	if not builds then
+		return
+	end
+	local targetModel = builds:FindFirstChild(skin.TargetItemId)
+	if not targetModel or not targetModel:IsA("Model") then
+		return
+	end
+
+	-- Remove decorações de skins anteriores
+	local oldDecor = targetModel:FindFirstChild("SkinDecor")
+	if oldDecor then
+		oldDecor:Destroy()
+	end
+	local decor = Instance.new("Folder")
+	decor.Name = "SkinDecor"
+	decor.Parent = targetModel
+
+	local parts: { BasePart } = {}
+	for _, child in ipairs(targetModel:GetChildren()) do
+		if child:IsA("BasePart") then
+			table.insert(parts, child)
+		end
+	end
+
+	local anchorPart = parts[1]
+	if not anchorPart then
+		return
+	end
+
+	-- Recolore as peças base da atração
+	for i, part in ipairs(parts) do
+		part.Color = if i % 2 == 1 then skin.PrimaryColor else skin.SecondaryColor
+		if skin.EffectType == "Ice" then
+			part.Material = Enum.Material.Ice
+		elseif skin.EffectType == "Gold" then
+			part.Material = Enum.Material.Metal
+		elseif skin.EffectType == "Fire" or skin.EffectType == "Cyber" or skin.EffectType == "Space" then
+			part.Material = Enum.Material.Neon
+		end
+	end
+
+	-- Efeitos e detalhes 3D exclusivos de cada skin
+	if skin.EffectType == "Fire" then
+		for _, part in ipairs(parts) do
+			local f = Instance.new("Fire")
+			f.Size = 10
+			f.Heat = 12
+			f.Color = Color3.fromRGB(255, 95, 0)
+			f.SecondaryColor = Color3.fromRGB(255, 220, 40)
+			f.Parent = part
+		end
+	elseif skin.EffectType == "Rocket" then
+		local basePos = anchorPart.Position
+		makePart({
+			Name = "RocketBody",
+			Size = Vector3.new(18, 6, 6),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 12, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(245, 248, 255),
+			Shape = Enum.PartType.Cylinder,
+			Parent = decor,
+		})
+		local nose = makePart({
+			Name = "RocketNose",
+			Size = Vector3.new(5, 5, 5),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 22, 0)),
+			Color = Color3.fromRGB(231, 76, 60),
+			Shape = Enum.PartType.Ball,
+			Parent = decor,
+		})
+		addBillboard(nose, "🚀 FOGUETE MEGA", "Skin Equipada!", Color3.fromRGB(255, 220, 100), 4)
+		local thruster = makePart({
+			Name = "RocketThruster",
+			Size = Vector3.new(5, 2, 5),
+			CFrame = CFrame.new(basePos + Vector3.new(0, 2.5, 0)),
+			Color = Color3.fromRGB(255, 120, 0),
+			Material = Enum.Material.Neon,
+			Parent = decor,
+		})
+		local fire = Instance.new("Fire")
+		fire.Size = 12
+		fire.Heat = 15
+		fire.Parent = thruster
+	elseif skin.EffectType == "Capybara" then
+		local basePos = anchorPart.Position
+		local offsets = {
+			Vector3.new(5, 3, 0),
+			Vector3.new(-5, 3, 0),
+			Vector3.new(0, 3, 5),
+			Vector3.new(0, 3, -5),
+		}
+		for idx, off in ipairs(offsets) do
+			local capy = makePart({
+				Name = "Capivara_" .. tostring(idx),
+				Size = Vector3.new(3.2, 2.2, 2),
+				CFrame = CFrame.new(basePos + off),
+				Color = Color3.fromRGB(165, 113, 78),
+				Parent = decor,
+			})
+			addBillboard(capy, "🦫", "Capivara VIP", Color3.fromRGB(255, 240, 180), 2.5)
+		end
+	elseif skin.EffectType == "UFO" then
+		local basePos = anchorPart.Position
+		for idx, xOff in ipairs({ -4, 4 }) do
+			makePart({
+				Name = "UFO_" .. tostring(idx),
+				Size = Vector3.new(1.2, 5, 5),
+				CFrame = CFrame.new(basePos + Vector3.new(xOff, 6, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(46, 255, 130),
+				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Cylinder,
+				Parent = decor,
+			})
+		end
+	else
+		-- Ice, Cyber, Gold, Space recebem Sparkles brilhantes
+		local sp = Instance.new("Sparkles")
+		sp.SparkleColor = skin.SecondaryColor
+		sp.Parent = anchorPart
+	end
+end
+
 return PlotManager
 ]]></ProtectedString>
       </Properties>
@@ -1797,6 +2081,172 @@ end)
       </Properties>
     </Item>
     <Item class="Script" referent="RBX000010">
+      <Properties>
+        <string name="Name">SkinShopManager</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- SkinShopManager.server.luau
+-- Gerencia compra (Dinheiro ou Robux) e aplicação de Itens Customizáveis (Skins) nas atrações do parque
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local DataManager = require(script.Parent:WaitForChild("DataManager"))
+local PlotManager = require(script.Parent:WaitForChild("PlotManager"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+local BuySkinCash = Remotes:WaitForChild("BuySkinCash") :: RemoteFunction
+local BuySkinRobux = Remotes:WaitForChild("BuySkinRobux") :: RemoteFunction
+local EquipSkin = Remotes:WaitForChild("EquipSkin") :: RemoteFunction
+
+local function findPlayerPlotModel(player: Player): Model?
+	local plotsFolder = Workspace:FindFirstChild("TycoonPlots")
+	if not plotsFolder then
+		return nil
+	end
+	local upperName = string.upper(player.DisplayName)
+	for _, plotModel in ipairs(plotsFolder:GetChildren()) do
+		if plotModel:IsA("Model") then
+			local sign = plotModel:FindFirstChild("ArchSign") :: BasePart?
+			local sg = if sign then sign:FindFirstChildOfClass("SurfaceGui") else nil
+			local lbl = if sg then sg:FindFirstChildOfClass("TextLabel") else nil
+			if lbl and string.find(lbl.Text, upperName, 1, true) then
+				return plotModel
+			end
+		end
+	end
+	return nil
+end
+
+local function updateLeaderstatsCash(player: Player, cash: number)
+	local ls = player:FindFirstChild("leaderstats")
+	if ls then
+		local c = ls:FindFirstChild("Dinheiro") :: IntValue?
+		if c then
+			c.Value = cash
+		end
+	end
+end
+
+local function applyPlayerEquippedSkins(player: Player)
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	local plotModel = findPlayerPlotModel(player)
+	if not plotModel then
+		return
+	end
+	for _, skinId in pairs(data.EquippedSkins) do
+		local skin = TycoonConfig.CustomSkinsById[skinId]
+		if skin then
+			PlotManager.applySkin(plotModel, skin)
+		end
+	end
+end
+
+-- Comprar Skin com Dinheiro do Jogo
+BuySkinCash.OnServerInvoke = function(player: Player, skinId: string)
+	local skin = TycoonConfig.CustomSkinsById[skinId]
+	if not skin then
+		return false, "Item customizável não encontrado."
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	if data.UnlockedSkins[skinId] then
+		return false, "Você já possui este item!"
+	end
+	if data.Cash < skin.CashCost then
+		return false, "Você precisa de " .. NumberFormat.formatCash(skin.CashCost) .. "!"
+	end
+
+	data.Cash -= skin.CashCost
+	data.UnlockedSkins[skinId] = true
+	data.EquippedSkins[skin.TargetItemId] = skinId
+	updateLeaderstatsCash(player, data.Cash)
+
+	applyPlayerEquippedSkins(player)
+	NotifyPlayer:FireClient(player, skin.Icon .. " Customizável comprado e equipado: " .. skin.Name .. "!", "success")
+	return true, "Comprado com sucesso!"
+end
+
+-- Comprar Skin com Robux (Developer Product)
+BuySkinRobux.OnServerInvoke = function(player: Player, skinId: string)
+	local skin = TycoonConfig.CustomSkinsById[skinId]
+	if not skin then
+		return false, "Item customizável não encontrado."
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return false, "Dados não carregados."
+	end
+	if data.UnlockedSkins[skinId] then
+		return false, "Você já possui este item!"
+	end
+
+	if skin.DevProductId <= 0 then
+		NotifyPlayer:FireClient(player, "Configure o DevProductId de '" .. skin.Name .. "' em TycoonConfig.luau para vender por Robux!", "info")
+		return false, "ID de Robux não configurado ainda."
+	end
+
+	MarketplaceService:PromptProductPurchase(player, skin.DevProductId)
+	return true, "Abrindo janela do Roblox..."
+end
+
+-- Equipar Skin já desbloqueada
+EquipSkin.OnServerInvoke = function(player: Player, skinId: string)
+	local skin = TycoonConfig.CustomSkinsById[skinId]
+	if not skin then
+		return false, "Item não encontrado."
+	end
+	local data = DataManager.getData(player)
+	if not data or not data.UnlockedSkins[skinId] then
+		return false, "Compre este item antes de equipar!"
+	end
+
+	data.EquippedSkins[skin.TargetItemId] = skinId
+	applyPlayerEquippedSkins(player)
+	NotifyPlayer:FireClient(player, skin.Icon .. " Equipado: " .. skin.Name .. "!", "success")
+	return true, "Equipado!"
+end
+
+-- Reaplica automaticamente skins equipadas sempre que o jogador construir uma nova atração
+task.spawn(function()
+	local plotsFolder = Workspace:WaitForChild("TycoonPlots", 10)
+	if not plotsFolder then
+		return
+	end
+	for _, plotModel in ipairs(plotsFolder:GetChildren()) do
+		local builds = plotModel:FindFirstChild("Builds")
+		if builds then
+			builds.ChildAdded:Connect(function(child)
+				task.wait(0.2)
+				for _, player in ipairs(game:GetService("Players"):GetPlayers()) do
+					local d = DataManager.getData(player)
+					if d and findPlayerPlotModel(player) == plotModel then
+						local equippedId = d.EquippedSkins[child.Name]
+						if equippedId then
+							local skin = TycoonConfig.CustomSkinsById[equippedId]
+							if skin then
+								PlotManager.applySkin(plotModel :: Model, skin)
+							end
+						end
+					end
+				end
+			end)
+		end
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX000011">
       <Properties>
         <string name="Name">TycoonServer</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -2211,7 +2661,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000011">
+    <Item class="Script" referent="RBX000012">
       <Properties>
         <string name="Name">WorldBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -2370,15 +2820,15 @@ spawnLoc.Duration = 0
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX000018">
+  <Item class="StarterPlayer" referent="RBX000019">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="RBX000019">
+    <Item class="StarterPlayerScripts" referent="RBX000020">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="LocalScript" referent="RBX000012">
+      <Item class="LocalScript" referent="RBX000013">
         <Properties>
           <string name="Name">ExtrasClient</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -2665,7 +3115,7 @@ end)
 ]]></ProtectedString>
         </Properties>
       </Item>
-      <Item class="LocalScript" referent="RBX000013">
+      <Item class="LocalScript" referent="RBX000014">
         <Properties>
           <string name="Name">TycoonClient</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -2689,6 +3139,9 @@ local SyncState = Remotes:WaitForChild("SyncState") :: RemoteEvent
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade") :: RemoteFunction
 local RequestRebirth = Remotes:WaitForChild("RequestRebirth") :: RemoteFunction
 local GetPlayerState = Remotes:WaitForChild("GetPlayerState") :: RemoteFunction
+local BuySkinCash = Remotes:WaitForChild("BuySkinCash") :: RemoteFunction
+local BuySkinRobux = Remotes:WaitForChild("BuySkinRobux") :: RemoteFunction
+local EquipSkin = Remotes:WaitForChild("EquipSkin") :: RemoteFunction
 
 local currentState = {
 	Cash = 0,
@@ -2841,8 +3294,8 @@ end
 -- ==========================================
 local shopFrame = Instance.new("Frame")
 shopFrame.Name = "ShopModal"
-shopFrame.Size = UDim2.fromOffset(440, 380)
-shopFrame.Position = UDim2.new(0.5, -220, 0.5, -190)
+shopFrame.Size = UDim2.fromOffset(500, 420)
+shopFrame.Position = UDim2.new(0.5, -250, 0.5, -210)
 shopFrame.BackgroundColor3 = Color3.fromRGB(24, 28, 40)
 shopFrame.Visible = false
 shopFrame.Parent = screenGui
@@ -2850,10 +3303,10 @@ addCorner(shopFrame, 16)
 addStroke(shopFrame, Color3.fromRGB(52, 152, 219), 3)
 
 local shopTitle = Instance.new("TextLabel")
-shopTitle.Size = UDim2.new(1, -50, 0, 44)
+shopTitle.Size = UDim2.new(1, -55, 0, 40)
 shopTitle.Position = UDim2.fromOffset(16, 8)
 shopTitle.BackgroundTransparency = 1
-shopTitle.Text = "🛒 LOJA DE UPGRADES"
+shopTitle.Text = "🛒 LOJA DO PARQUE"
 shopTitle.TextColor3 = Color3.fromRGB(255, 235, 120)
 shopTitle.TextScaled = true
 shopTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -2871,9 +3324,32 @@ shopClose.TextScaled = true
 shopClose.Parent = shopFrame
 addCorner(shopClose, 8)
 
+-- Abas da Loja (Upgrades vs Customizáveis)
+local tabUpgrades = Instance.new("TextButton")
+tabUpgrades.Size = UDim2.new(0.46, 0, 0, 34)
+tabUpgrades.Position = UDim2.new(0.03, 0, 0, 52)
+tabUpgrades.BackgroundColor3 = Color3.fromRGB(41, 128, 185)
+tabUpgrades.Text = "⚡ UPGRADES"
+tabUpgrades.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabUpgrades.TextScaled = true
+tabUpgrades.Font = Enum.Font.FredokaOne
+tabUpgrades.Parent = shopFrame
+addCorner(tabUpgrades, 8)
+
+local tabSkins = Instance.new("TextButton")
+tabSkins.Size = UDim2.new(0.46, 0, 0, 34)
+tabSkins.Position = UDim2.new(0.51, 0, 0, 52)
+tabSkins.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+tabSkins.Text = "🎨 CUSTOMIZÁVEIS"
+tabSkins.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabSkins.TextScaled = true
+tabSkins.Font = Enum.Font.FredokaOne
+tabSkins.Parent = shopFrame
+addCorner(tabSkins, 8)
+
 local shopList = Instance.new("ScrollingFrame")
-shopList.Size = UDim2.new(1, -24, 1, -64)
-shopList.Position = UDim2.fromOffset(12, 56)
+shopList.Size = UDim2.new(1, -24, 1, -102)
+shopList.Position = UDim2.fromOffset(12, 94)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
 shopList.CanvasSize = UDim2.fromOffset(0, #TycoonConfig.ShopUpgrades * 82)
@@ -2882,6 +3358,33 @@ shopList.Parent = shopFrame
 local shopListLayout = Instance.new("UIListLayout")
 shopListLayout.Padding = UDim.new(0, 10)
 shopListLayout.Parent = shopList
+
+local skinsList = Instance.new("ScrollingFrame")
+skinsList.Size = UDim2.new(1, -24, 1, -102)
+skinsList.Position = UDim2.fromOffset(12, 94)
+skinsList.BackgroundTransparency = 1
+skinsList.ScrollBarThickness = 6
+skinsList.CanvasSize = UDim2.fromOffset(0, #TycoonConfig.CustomSkins * 92)
+skinsList.Visible = false
+skinsList.Parent = shopFrame
+
+local skinsListLayout = Instance.new("UIListLayout")
+skinsListLayout.Padding = UDim.new(0, 10)
+skinsListLayout.Parent = skinsList
+
+tabUpgrades.MouseButton1Click:Connect(function()
+	shopList.Visible = true
+	skinsList.Visible = false
+	tabUpgrades.BackgroundColor3 = Color3.fromRGB(41, 128, 185)
+	tabSkins.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+end)
+
+tabSkins.MouseButton1Click:Connect(function()
+	shopList.Visible = false
+	skinsList.Visible = true
+	tabSkins.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
+	tabUpgrades.BackgroundColor3 = Color3.fromRGB(52, 60, 82)
+end)
 
 local upgradeButtons: { [string]: TextButton } = {}
 
@@ -2930,6 +3433,92 @@ for _, upg in ipairs(TycoonConfig.ShopUpgrades) do
 
 	buyBtn.MouseButton1Click:Connect(function()
 		local ok, msg = BuyUpgrade:InvokeServer(upg.Id)
+		if not ok then
+			showToast(tostring(msg), "error")
+		end
+	end)
+end
+
+-- Popula a aba de Itens Customizáveis (Skins)
+for _, skin in ipairs(TycoonConfig.CustomSkins) do
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 82)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 60)
+	row.Parent = skinsList
+	addCorner(row, 10)
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Size = UDim2.new(0.56, 0, 0, 28)
+	nameLbl.Position = UDim2.fromOffset(10, 6)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Text = skin.Icon .. " " .. skin.Name
+	nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	nameLbl.TextScaled = true
+	nameLbl.Font = Enum.Font.FredokaOne
+	nameLbl.Parent = row
+
+	local descLbl = Instance.new("TextLabel")
+	descLbl.Size = UDim2.new(0.56, 0, 0, 40)
+	descLbl.Position = UDim2.fromOffset(10, 36)
+	descLbl.BackgroundTransparency = 1
+	descLbl.Text = skin.Description
+	descLbl.TextColor3 = Color3.fromRGB(190, 200, 220)
+	descLbl.TextXAlignment = Enum.TextXAlignment.Left
+	descLbl.TextWrapped = true
+	descLbl.TextSize = 12
+	descLbl.Font = Enum.Font.Gotham
+	descLbl.Parent = row
+
+	local cashBtn = Instance.new("TextButton")
+	cashBtn.Size = UDim2.fromOffset(90, 32)
+	cashBtn.Position = UDim2.new(1, -192, 0, 8)
+	cashBtn.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+	cashBtn.Text = "💰 " .. NumberFormat.formatCash(skin.CashCost)
+	cashBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	cashBtn.TextScaled = true
+	cashBtn.Font = Enum.Font.FredokaOne
+	cashBtn.Parent = row
+	addCorner(cashBtn, 8)
+
+	local robuxBtn = Instance.new("TextButton")
+	robuxBtn.Size = UDim2.fromOffset(90, 32)
+	robuxBtn.Position = UDim2.new(1, -96, 0, 8)
+	robuxBtn.BackgroundColor3 = Color3.fromRGB(241, 196, 15)
+	robuxBtn.Text = "💎 " .. tostring(skin.RobuxPrice) .. " R$"
+	robuxBtn.TextColor3 = Color3.fromRGB(30, 30, 30)
+	robuxBtn.TextScaled = true
+	robuxBtn.Font = Enum.Font.FredokaOne
+	robuxBtn.Parent = row
+	addCorner(robuxBtn, 8)
+
+	local equipBtn = Instance.new("TextButton")
+	equipBtn.Size = UDim2.fromOffset(186, 30)
+	equipBtn.Position = UDim2.new(1, -192, 0, 44)
+	equipBtn.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
+	equipBtn.Text = "🎨 EQUIPAR SKIN"
+	equipBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	equipBtn.TextScaled = true
+	equipBtn.Font = Enum.Font.FredokaOne
+	equipBtn.Parent = row
+	addCorner(equipBtn, 8)
+
+	cashBtn.MouseButton1Click:Connect(function()
+		local ok, msg = BuySkinCash:InvokeServer(skin.Id)
+		if not ok then
+			showToast(tostring(msg), "error")
+		end
+	end)
+
+	robuxBtn.MouseButton1Click:Connect(function()
+		local ok, msg = BuySkinRobux:InvokeServer(skin.Id)
+		if not ok then
+			showToast(tostring(msg), "info")
+		end
+	end)
+
+	equipBtn.MouseButton1Click:Connect(function()
+		local ok, msg = EquipSkin:InvokeServer(skin.Id)
 		if not ok then
 			showToast(tostring(msg), "error")
 		end

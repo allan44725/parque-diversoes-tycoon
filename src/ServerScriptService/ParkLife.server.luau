@@ -148,23 +148,110 @@ task.spawn(function()
 end)
 
 -- ==========================================
--- 3. NPCS VISITANTES ESTILIZADOS (máx 3 por parque)
+-- 3. NPCS VISITANTES COMO AVATARES DO ROBLOX (R15, máx 3 por parque)
 -- ==========================================
-local SHIRT_COLORS = {
-	Color3.fromRGB(52, 152, 219),
-	Color3.fromRGB(231, 76, 60),
-	Color3.fromRGB(46, 204, 113),
-	Color3.fromRGB(155, 89, 182),
-	Color3.fromRGB(241, 196, 15),
-	Color3.fromRGB(255, 121, 198),
-}
-local SKIN_COLORS = {
-	Color3.fromRGB(255, 224, 189),
-	Color3.fromRGB(235, 190, 145),
-	Color3.fromRGB(198, 134, 66),
-	Color3.fromRGB(141, 85, 36),
-}
+local Players = game:GetService("Players")
+
 local EMOJIS = { "😄", "🎡", "🍿", "🎢", "⭐" }
+local R15_WALK_ANIM_ID = "rbxassetid://507777826"
+
+-- Contas clássicas do Roblox para variar avatares reais quando online
+local CLASSIC_ROBLOX_USER_IDS = { 1, 156, 261, 16 }
+
+-- Presets locais de HumanoidDescription (funcionam 100% mesmo offline no Studio)
+local FALLBACK_PRESETS = {
+	-- Clássico Noob Roblox
+	{
+		Head = Color3.fromRGB(245, 205, 48),
+		Torso = Color3.fromRGB(13, 105, 172),
+		Arms = Color3.fromRGB(245, 205, 48),
+		Legs = Color3.fromRGB(164, 189, 71),
+	},
+	-- Turista Vermelho
+	{
+		Head = Color3.fromRGB(255, 224, 189),
+		Torso = Color3.fromRGB(231, 76, 60),
+		Arms = Color3.fromRGB(255, 224, 189),
+		Legs = Color3.fromRGB(48, 56, 74),
+	},
+	-- Visitante Parque Verde
+	{
+		Head = Color3.fromRGB(235, 190, 145),
+		Torso = Color3.fromRGB(46, 204, 113),
+		Arms = Color3.fromRGB(235, 190, 145),
+		Legs = Color3.fromRGB(52, 73, 94),
+	},
+	-- Visitante Pop Roxo
+	{
+		Head = Color3.fromRGB(198, 134, 66),
+		Torso = Color3.fromRGB(155, 89, 182),
+		Arms = Color3.fromRGB(198, 134, 66),
+		Legs = Color3.fromRGB(44, 48, 62),
+	},
+	-- Visitante Rosa
+	{
+		Head = Color3.fromRGB(255, 214, 178),
+		Torso = Color3.fromRGB(255, 121, 198),
+		Arms = Color3.fromRGB(255, 214, 178),
+		Legs = Color3.fromRGB(60, 75, 110),
+	},
+	-- Visitante VIP Dourado
+	{
+		Head = Color3.fromRGB(141, 85, 36),
+		Torso = Color3.fromRGB(241, 196, 15),
+		Arms = Color3.fromRGB(141, 85, 36),
+		Legs = Color3.fromRGB(36, 40, 52),
+	},
+}
+
+local cachedDescriptions: { HumanoidDescription } = {}
+local loadedUserIds: { [number]: boolean } = {}
+
+local function cacheUserDescription(userId: number)
+	if userId <= 0 or loadedUserIds[userId] then
+		return
+	end
+	loadedUserIds[userId] = true
+	task.spawn(function()
+		local ok, desc = pcall(function()
+			return Players:GetHumanoidDescriptionFromUserId(userId)
+		end)
+		if ok and desc and desc:IsA("HumanoidDescription") then
+			table.insert(cachedDescriptions, desc)
+		end
+	end)
+end
+
+-- Carrega avatares de jogadores conectados e contas clássicas em segundo plano
+Players.PlayerAdded:Connect(function(player)
+	cacheUserDescription(player.UserId)
+end)
+for _, player in ipairs(Players:GetPlayers()) do
+	cacheUserDescription(player.UserId)
+end
+for _, uid in ipairs(CLASSIC_ROBLOX_USER_IDS) do
+	cacheUserDescription(uid)
+end
+
+local function makeFallbackDescription(): HumanoidDescription
+	local preset = FALLBACK_PRESETS[math.random(1, #FALLBACK_PRESETS)]
+	local desc = Instance.new("HumanoidDescription")
+	desc.HeadColor = preset.Head
+	desc.TorsoColor = preset.Torso
+	desc.LeftArmColor = preset.Arms
+	desc.RightArmColor = preset.Arms
+	desc.LeftLegColor = preset.Legs
+	desc.RightLegColor = preset.Legs
+	return desc
+end
+
+local function pickAvatarDescription(): HumanoidDescription
+	-- 75% de chance de usar avatar real em cache (jogadores/contas Roblox) quando disponível
+	if #cachedDescriptions > 0 and math.random(1, 4) ~= 1 then
+		return cachedDescriptions[math.random(1, #cachedDescriptions)]:Clone()
+	end
+	return makeFallbackDescription()
+end
 
 local visitorsFolder = Workspace:FindFirstChild("ParkVisitors") or Instance.new("Folder")
 visitorsFolder.Name = "ParkVisitors"
@@ -173,66 +260,62 @@ visitorsFolder:ClearAllChildren()
 
 local activePerPlot: { [string]: number } = {}
 
-local function makeVisitorPart(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, shape: Enum.PartType?): Part
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.CFrame = cf
-	p.Color = color
-	p.Material = Enum.Material.SmoothPlastic
-	if shape then
-		p.Shape = shape
-	end
-	p.Anchored = true
-	p.CanCollide = false
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.Parent = parent
-	return p
-end
-
 local function spawnVisitor(plotName: string, startPos: Vector3, targetPos: Vector3)
 	if (activePerPlot[plotName] or 0) >= 3 then
 		return
 	end
 	activePerPlot[plotName] = (activePerPlot[plotName] or 0) + 1
 
-	local npc = Instance.new("Model")
-	npc.Name = "VisitorNPC"
-	npc.Parent = visitorsFolder
+	local desc = pickAvatarDescription()
+	local ok, npc = pcall(function()
+		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+	end)
+	desc:Destroy()
 
-	local spawnPos = Vector3.new(startPos.X + math.random(-3, 3), 2.8, startPos.Z)
-	local destPos = Vector3.new(targetPos.X + math.random(-5, 5), 2.8, targetPos.Z + math.random(-5, 5))
+	if not ok or not npc or not npc:IsA("Model") then
+		activePerPlot[plotName] = math.max(0, (activePerPlot[plotName] or 1) - 1)
+		return
+	end
+
+	npc.Name = "VisitorNPC"
+	local hrp = npc:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local head = npc:FindFirstChild("Head") :: BasePart?
+	local hum = npc:FindFirstChildOfClass("Humanoid")
+	if not hrp or not head or not hum then
+		npc:Destroy()
+		activePerPlot[plotName] = math.max(0, (activePerPlot[plotName] or 1) - 1)
+		return
+	end
+
+	-- Evita empurrar jogadores ou exibir barra de vida/nome poluindo a tela
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+	hum.WalkSpeed = 10 + math.random(0, 3)
+	hum.AutoRotate = true
+	hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+	hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+	hum:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+
+	for _, d in ipairs(npc:GetDescendants()) do
+		if d:IsA("BasePart") then
+			if d ~= hrp then
+				d.CanCollide = false
+				d.Massless = true
+			end
+		end
+	end
+
+	local spawnPos = Vector3.new(startPos.X + math.random(-4, 4), 4.2, startPos.Z)
+	local destPos = Vector3.new(targetPos.X + math.random(-6, 6), 2.5, targetPos.Z + math.random(-6, 6))
 	local lookCF = CFrame.lookAt(spawnPos, Vector3.new(destPos.X, spawnPos.Y, destPos.Z))
 
-	local shirt = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
-	local skin = SKIN_COLORS[math.random(1, #SKIN_COLORS)]
-
-	local torso = makeVisitorPart(npc, "Torso", Vector3.new(1.35, 1.55, 0.85), lookCF, shirt)
-	npc.PrimaryPart = torso
-
-	local head = makeVisitorPart(npc, "Head", Vector3.new(1.2, 1.2, 1.2), lookCF * CFrame.new(0, 1.45, 0), skin, Enum.PartType.Ball)
-	local capCol = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
-	makeVisitorPart(npc, "CapTop", Vector3.new(0.45, 1.28, 1.28), lookCF * CFrame.new(0, 1.88, 0) * CFrame.Angles(0, 0, math.rad(90)), capCol, Enum.PartType.Cylinder)
-	makeVisitorPart(npc, "CapBrim", Vector3.new(0.95, 0.16, 0.55), lookCF * CFrame.new(0, 1.72, -0.68), capCol)
-	for _, sx in ipairs({ -0.35, 0.35 }) do
-		makeVisitorPart(npc, "Leg", Vector3.new(1.35, 0.5, 0.5), lookCF * CFrame.new(sx, -1.42, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(48, 56, 74), Enum.PartType.Cylinder)
-	end
-	for _, sx in ipairs({ -0.92, 0.92 }) do
-		makeVisitorPart(npc, "Arm", Vector3.new(1.2, 0.42, 0.42), lookCF * CFrame.new(sx, 0.12, 0) * CFrame.Angles(0, 0, math.rad(90)), shirt, Enum.PartType.Cylinder)
-	end
-
-	-- Balão colorido opcional para dar charme de parque!
-	if math.random(1, 2) == 1 then
-		local bCol = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
-		makeVisitorPart(npc, "String", Vector3.new(0.08, 2.2, 0.08), lookCF * CFrame.new(1.0, 1.4, 0), Color3.fromRGB(240, 240, 240))
-		makeVisitorPart(npc, "Balloon", Vector3.new(1.1, 1.3, 1.1), lookCF * CFrame.new(1.0, 3.0, 0), bCol, Enum.PartType.Ball)
-	end
+	npc:PivotTo(lookCF)
+	npc.Parent = visitorsFolder
 
 	-- Emoji discreto (NÃO AlwaysOnTop, alcance curto!)
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromScale(1.3, 1.3)
-	bb.StudsOffset = Vector3.new(0, 1.6, 0)
+	bb.StudsOffset = Vector3.new(0, 2.0, 0)
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 22
 	bb.Parent = head
@@ -244,27 +327,46 @@ local function spawnVisitor(plotName: string, startPos: Vector3, targetPos: Vect
 	lbl.TextScaled = true
 	lbl.Parent = bb
 
-	local dist = (destPos - spawnPos).Magnitude
-	local duration = math.clamp(dist / 9, 2.5, 9)
-	local targetCF = CFrame.lookAt(destPos, destPos + (destPos - spawnPos).Unit)
+	-- Animação oficial de caminhada R15 do Roblox
+	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator")
+	animator.Parent = hum
+	local walkAnim = Instance.new("Animation")
+	walkAnim.AnimationId = R15_WALK_ANIM_ID
+	local walkTrack: AnimationTrack? = nil
+	local trackOk, loadedTrack = pcall(function()
+		return animator:LoadAnimation(walkAnim)
+	end)
+	if trackOk and loadedTrack then
+		walkTrack = loadedTrack
+		loadedTrack.Looped = true
+		loadedTrack:Play()
+	end
+	walkAnim:Destroy()
 
-	-- Anima o PrimaryPart via CFrameValue para mover todas as partes juntas
-	local cfVal = Instance.new("CFrameValue")
-	cfVal.Value = lookCF
-	cfVal.Parent = npc
-	local conn = cfVal.Changed:Connect(function(newCF)
-		if npc.Parent then
-			npc:PivotTo(newCF)
+	local dist = (Vector3.new(destPos.X, spawnPos.Y, destPos.Z) - spawnPos).Magnitude
+	local maxDuration = math.clamp(dist / hum.WalkSpeed + 1.5, 4, 12)
+
+	hum:MoveTo(destPos)
+
+	local moveConn: RBXScriptConnection? = nil
+	moveConn = hum.MoveToFinished:Connect(function()
+		if walkTrack and walkTrack.IsPlaying then
+			walkTrack:Stop(0.2)
+		end
+		if moveConn then
+			moveConn:Disconnect()
+			moveConn = nil
 		end
 	end)
 
-	local tween = TweenService:Create(cfVal, TweenInfo.new(duration, Enum.EasingStyle.Linear), {
-		Value = targetCF,
-	})
-	tween:Play()
-
-	task.delay(duration + 2.2, function()
-		conn:Disconnect()
+	task.delay(maxDuration + 2.0, function()
+		if moveConn then
+			moveConn:Disconnect()
+			moveConn = nil
+		end
+		if walkTrack and walkTrack.IsPlaying then
+			walkTrack:Stop(0.1)
+		end
 		if npc.Parent then
 			npc:Destroy()
 		end

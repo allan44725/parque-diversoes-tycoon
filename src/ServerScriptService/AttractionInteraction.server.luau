@@ -137,7 +137,7 @@ local function giveSnackTool(player: Player, toolKind: string)
 			k.Parent = tool
 			weldTo(handle, k, CFrame.new(off))
 		end
-		tool.Grip = CFrame.Angles(0, 0, math.rad(90))
+		tool.Grip = CFrame.new(-0.1, 0, 0) * CFrame.Angles(0, 0, math.rad(-90))
 	else
 		handle = makeToolPart("Handle", Vector3.new(1.5, 0.22, 0.22), Color3.fromRGB(252, 248, 240), Enum.PartType.Cylinder)
 		handle.Parent = tool
@@ -150,7 +150,7 @@ local function giveSnackTool(player: Player, toolKind: string)
 			fluff.Parent = tool
 			weldTo(handle, fluff, CFrame.new(cf[1]))
 		end
-		tool.Grip = CFrame.Angles(0, 0, math.rad(90))
+		tool.Grip = CFrame.new(-0.35, 0, 0) * CFrame.Angles(0, 0, math.rad(-90))
 	end
 
 	tool.Parent = backpack

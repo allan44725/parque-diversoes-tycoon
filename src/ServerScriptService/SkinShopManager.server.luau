@@ -63,6 +63,9 @@ BuySkinCash.OnServerInvoke = function(player: Player, skinId: string)
 	if data.UnlockedSkins[skinId] then
 		return false, "Você já possui este item!"
 	end
+	if skin.CashCost <= 0 then
+		return false, "Este item exclusivo só pode ser comprado com Robux!"
+	end
 	if data.Cash < skin.CashCost then
 		return false, "Você precisa de " .. NumberFormat.formatCash(skin.CashCost) .. "!"
 	end
@@ -82,6 +85,9 @@ BuySkinRobux.OnServerInvoke = function(player: Player, skinId: string)
 	local skin = TycoonConfig.CustomSkinsById[skinId]
 	if not skin then
 		return false, "Item customizável não encontrado."
+	end
+	if skin.RobuxPrice <= 0 then
+		return false, "Este item só pode ser comprado com dinheiro do jogo!"
 	end
 	local data = DataManager.getData(player)
 	if not data then

@@ -1195,8 +1195,8 @@ TycoonConfig.DevProducts = {
 }
 
 -- ==========================================
--- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - MAIORIA 100% DINHEIRO DO JOGO)
--- Apenas as 3 skins épicas oferecem atalho opcional em Robux com preço reduzido.
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES)
+-- 5 skins compráveis com dinheiro do jogo + 3 skins exclusivas em Robux (10, 15 e 25 Robux).
 -- ==========================================
 export type CustomSkin = {
 	Id: string,
@@ -1204,8 +1204,8 @@ export type CustomSkin = {
 	Name: string,
 	Description: string,
 	Icon: string,
-	CashCost: number,
-	RobuxPrice: number,
+	CashCost: number, -- 0 = exclusivo em Robux (não comprável com moeda do jogo)
+	RobuxPrice: number, -- 0 = apenas moeda do jogo
 	DevProductId: number, -- Cole aqui o ID do Developer Product do Roblox para venda em Robux
 	PrimaryColor: Color3,
 	SecondaryColor: Color3,
@@ -1219,8 +1219,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Roda-Gigante de Fogo",
 		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
 		Icon = "🔥",
-		CashCost = 45000,
-		RobuxPrice = 25,
+		CashCost = 0,
+		RobuxPrice = 10,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 85, 0),
 		SecondaryColor = Color3.fromRGB(255, 200, 0),
@@ -1232,8 +1232,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Montanha-Russa Foguete",
 		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
 		Icon = "🚀",
-		CashCost = 350000,
-		RobuxPrice = 45,
+		CashCost = 0,
+		RobuxPrice = 15,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(245, 248, 255),
 		SecondaryColor = Color3.fromRGB(231, 76, 60),
@@ -1258,8 +1258,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Castelo de Cristal Gelado",
 		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
 		Icon = "❄️",
-		CashCost = 750000,
-		RobuxPrice = 65,
+		CashCost = 0,
+		RobuxPrice = 25,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(130, 225, 255),
 		SecondaryColor = Color3.fromRGB(220, 248, 255),
@@ -6250,6 +6250,9 @@ BuySkinCash.OnServerInvoke = function(player: Player, skinId: string)
 	if data.UnlockedSkins[skinId] then
 		return false, "Você já possui este item!"
 	end
+	if skin.CashCost <= 0 then
+		return false, "Este item exclusivo só pode ser comprado com Robux!"
+	end
 	if data.Cash < skin.CashCost then
 		return false, "Você precisa de " .. NumberFormat.formatCash(skin.CashCost) .. "!"
 	end
@@ -6269,6 +6272,9 @@ BuySkinRobux.OnServerInvoke = function(player: Player, skinId: string)
 	local skin = TycoonConfig.CustomSkinsById[skinId]
 	if not skin then
 		return false, "Item customizável não encontrado."
+	end
+	if skin.RobuxPrice <= 0 then
+		return false, "Este item só pode ser comprado com dinheiro do jogo!"
 	end
 	local data = DataManager.getData(player)
 	if not data then
@@ -8672,6 +8678,8 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	d.ZIndex = 8
 	d.Parent = row
 
+	local isRobuxOnly = skin.CashCost <= 0 and skin.RobuxPrice > 0
+
 	local cashB = Instance.new("TextButton")
 	if skin.RobuxPrice <= 0 then
 		cashB.Size = UDim2.fromOffset(186, 36)
@@ -8685,18 +8693,27 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	cashB.TextColor3 = Color3.fromRGB(255, 255, 255)
 	cashB.TextScaled = true
 	cashB.Font = Enum.Font.FredokaOne
+	cashB.Visible = skin.CashCost > 0
 	cashB.ZIndex = 8
 	cashB.Parent = row
 	addCorner(cashB, 8)
 
 	local robuxB = Instance.new("TextButton")
-	robuxB.Size = UDim2.fromOffset(70, 34)
-	robuxB.Position = UDim2.new(1, -80, 0.5, -17)
-	robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
-	robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
-	robuxB.TextColor3 = Color3.fromRGB(250, 248, 240)
+	if isRobuxOnly then
+		robuxB.Size = UDim2.fromOffset(186, 36)
+		robuxB.Position = UDim2.new(1, -196, 0.5, -18)
+		robuxB.BackgroundColor3 = Color3.fromRGB(212, 162, 42)
+		robuxB.Text = "💎 " .. tostring(skin.RobuxPrice) .. " Robux"
+		robuxB.Font = Enum.Font.FredokaOne
+	else
+		robuxB.Size = UDim2.fromOffset(70, 34)
+		robuxB.Position = UDim2.new(1, -80, 0.5, -17)
+		robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
+		robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
+		robuxB.Font = Enum.Font.GothamBold
+	end
+	robuxB.TextColor3 = Color3.fromRGB(255, 252, 240)
 	robuxB.TextScaled = true
-	robuxB.Font = Enum.Font.GothamBold
 	robuxB.Visible = skin.RobuxPrice > 0
 	robuxB.ZIndex = 8
 	robuxB.Parent = row
@@ -9213,10 +9230,12 @@ local function refreshUI()
 				ref.EquipBtn.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
 			end
 		else
-			ref.CashBtn.Visible = true
+			ref.CashBtn.Visible = s.CashCost > 0
 			ref.RobuxBtn.Visible = s.RobuxPrice > 0
 			ref.EquipBtn.Visible = false
-			ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
+			if s.CashCost > 0 then
+				ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
+			end
 		end
 	end
 

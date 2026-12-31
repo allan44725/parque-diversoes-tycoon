@@ -619,6 +619,8 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	d.ZIndex = 8
 	d.Parent = row
 
+	local isRobuxOnly = skin.CashCost <= 0 and skin.RobuxPrice > 0
+
 	local cashB = Instance.new("TextButton")
 	if skin.RobuxPrice <= 0 then
 		cashB.Size = UDim2.fromOffset(186, 36)
@@ -632,18 +634,27 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	cashB.TextColor3 = Color3.fromRGB(255, 255, 255)
 	cashB.TextScaled = true
 	cashB.Font = Enum.Font.FredokaOne
+	cashB.Visible = skin.CashCost > 0
 	cashB.ZIndex = 8
 	cashB.Parent = row
 	addCorner(cashB, 8)
 
 	local robuxB = Instance.new("TextButton")
-	robuxB.Size = UDim2.fromOffset(70, 34)
-	robuxB.Position = UDim2.new(1, -80, 0.5, -17)
-	robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
-	robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
-	robuxB.TextColor3 = Color3.fromRGB(250, 248, 240)
+	if isRobuxOnly then
+		robuxB.Size = UDim2.fromOffset(186, 36)
+		robuxB.Position = UDim2.new(1, -196, 0.5, -18)
+		robuxB.BackgroundColor3 = Color3.fromRGB(212, 162, 42)
+		robuxB.Text = "💎 " .. tostring(skin.RobuxPrice) .. " Robux"
+		robuxB.Font = Enum.Font.FredokaOne
+	else
+		robuxB.Size = UDim2.fromOffset(70, 34)
+		robuxB.Position = UDim2.new(1, -80, 0.5, -17)
+		robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
+		robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
+		robuxB.Font = Enum.Font.GothamBold
+	end
+	robuxB.TextColor3 = Color3.fromRGB(255, 252, 240)
 	robuxB.TextScaled = true
-	robuxB.Font = Enum.Font.GothamBold
 	robuxB.Visible = skin.RobuxPrice > 0
 	robuxB.ZIndex = 8
 	robuxB.Parent = row
@@ -1160,10 +1171,12 @@ local function refreshUI()
 				ref.EquipBtn.BackgroundColor3 = Color3.fromRGB(155, 89, 182)
 			end
 		else
-			ref.CashBtn.Visible = true
+			ref.CashBtn.Visible = s.CashCost > 0
 			ref.RobuxBtn.Visible = s.RobuxPrice > 0
 			ref.EquipBtn.Visible = false
-			ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
+			if s.CashCost > 0 then
+				ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
+			end
 		end
 	end
 

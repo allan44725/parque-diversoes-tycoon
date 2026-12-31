@@ -344,8 +344,8 @@ TycoonConfig.DevProducts = {
 }
 
 -- ==========================================
--- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - MAIORIA 100% DINHEIRO DO JOGO)
--- Apenas as 3 skins épicas oferecem atalho opcional em Robux com preço reduzido.
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES)
+-- 5 skins compráveis com dinheiro do jogo + 3 skins exclusivas em Robux (10, 15 e 25 Robux).
 -- ==========================================
 export type CustomSkin = {
 	Id: string,
@@ -353,8 +353,8 @@ export type CustomSkin = {
 	Name: string,
 	Description: string,
 	Icon: string,
-	CashCost: number,
-	RobuxPrice: number,
+	CashCost: number, -- 0 = exclusivo em Robux (não comprável com moeda do jogo)
+	RobuxPrice: number, -- 0 = apenas moeda do jogo
 	DevProductId: number, -- Cole aqui o ID do Developer Product do Roblox para venda em Robux
 	PrimaryColor: Color3,
 	SecondaryColor: Color3,
@@ -368,8 +368,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Roda-Gigante de Fogo",
 		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
 		Icon = "🔥",
-		CashCost = 45000,
-		RobuxPrice = 25,
+		CashCost = 0,
+		RobuxPrice = 10,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 85, 0),
 		SecondaryColor = Color3.fromRGB(255, 200, 0),
@@ -381,8 +381,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Montanha-Russa Foguete",
 		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
 		Icon = "🚀",
-		CashCost = 350000,
-		RobuxPrice = 45,
+		CashCost = 0,
+		RobuxPrice = 15,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(245, 248, 255),
 		SecondaryColor = Color3.fromRGB(231, 76, 60),
@@ -407,8 +407,8 @@ TycoonConfig.CustomSkins = {
 		Name = "Castelo de Cristal Gelado",
 		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
 		Icon = "❄️",
-		CashCost = 750000,
-		RobuxPrice = 65,
+		CashCost = 0,
+		RobuxPrice = 25,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(130, 225, 255),
 		SecondaryColor = Color3.fromRGB(220, 248, 255),

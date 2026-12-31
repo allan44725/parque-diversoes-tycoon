@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
-OUT_FILE = ROOT / "ParqueDiversoesTycoon.rbxlx"
+OUT_FILE = ROOT / "NaoSaboteMeuParque.rbxlx"
 
 ref_counter = 0
 

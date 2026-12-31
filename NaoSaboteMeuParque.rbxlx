@@ -7184,7 +7184,7 @@ for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 	lbl.Size = UDim2.fromScale(0.94, 0.86)
 	lbl.Position = UDim2.fromScale(0.03, 0.07)
 	lbl.BackgroundTransparency = 1
-	lbl.Text = "🎢 PARQUE DE DIVERSÕES TYCOON 🎡"
+	lbl.Text = "🎢 NÃO SABOTE MEU PARQUE 🎡"
 	lbl.TextColor3 = Color3.fromRGB(255, 235, 110)
 	lbl.TextScaled = true
 	lbl.Font = Enum.Font.FredokaOne

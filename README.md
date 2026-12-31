@@ -1,6 +1,6 @@
-# 🎢 Parque de Diversões Tycoon (Roblox)
+# 🎢 Não sabote meu parque (Roblox)
 
-Um jogo completo de **Tycoon de Parque de Diversões** para Roblox, escrito em **Luau** com estrutura **Rojo** e arquivo `.rbxlx` pronto para abrir direto no **Roblox Studio**.
+Um jogo completo de **Tycoon de Parque de Diversões** para Roblox (**Não sabote meu parque**), escrito em **Luau** com estrutura **Rojo** e arquivo `.rbxlx` pronto para abrir direto no **Roblox Studio**.
 
 ## ✨ Funcionalidades incluídas
 - **Multiplayer até 4 jogadores**: 4 terrenos (plots) ao redor de uma Praça Central com fonte e calçadas.
@@ -12,7 +12,7 @@ Um jogo completo de **Tycoon de Parque de Diversões** para Roblox, escrito em *
 
 ## 🚀 Como abrir no Roblox Studio
 ### Opção 1 — Direto pelo arquivo `.rbxlx` (mais rápido)
-1. Baixe o arquivo `ParqueDiversoesTycoon.rbxlx`.
+1. Baixe o arquivo `NaoSaboteMeuParque.rbxlx`.
 2. Dê dois cliques para abrir no **Roblox Studio** e clique em **Play (F5)**!
 3. *(Opcional para testar o Save)*: em **Game Settings → Security**, ative **Enable Studio Access to API Services**.
 

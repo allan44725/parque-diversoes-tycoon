@@ -1,6 +1,6 @@
 --!strict
 -- PlotManager.luau
--- Constrói os 4 terrenos (plots), esteiras, coletores, botões e atrações 3D do Parque de Diversões
+-- Constrói os 4 terrenos (plots), esteiras, pads circulares, cofres físicos e delega atrações 3D ao AttractionBuilder
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local AttractionBuilder = require(script.Parent:WaitForChild("AttractionBuilder"))
 
 export type PlotInstance = {
 	Index: number,
@@ -22,6 +23,7 @@ export type PlotInstance = {
 	Conveyor: Part,
 	SignLabel: TextLabel,
 	VaultLabel: TextLabel,
+	VaultScreenLabel: TextLabel,
 	Owner: Player?,
 	VaultCash: number,
 	ConveyorSpeed: number,
@@ -64,27 +66,51 @@ local function makePart(props: {
 	return p
 end
 
-local function addBillboard(parent: BasePart, title: string, subtitle: string, titleColor: Color3, offsetY: number): (TextLabel, TextLabel)
+-- BillboardGui compacto em STUDS (nunca AlwaysOnTop) para manter a tela limpa
+local function addBillboard(
+	parent: BasePart,
+	title: string,
+	subtitle: string,
+	titleColor: Color3,
+	offsetY: number,
+	maxDist: number?,
+	studsW: number?,
+	studsH: number?
+): (TextLabel, TextLabel)
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(220, 75)
+	bb.Size = UDim2.fromScale(studsW or 5.5, studsH or 1.7)
 	bb.StudsOffset = Vector3.new(0, offsetY, 0)
-	bb.AlwaysOnTop = true
-	bb.MaxDistance = 90
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = maxDist or 38
+	bb.LightInfluence = 0.15
 	bb.Parent = parent
 
 	local bg = Instance.new("Frame")
 	bg.Size = UDim2.fromScale(1, 1)
-	bg.BackgroundColor3 = Color3.fromRGB(22, 26, 36)
-	bg.BackgroundTransparency = 0.2
+	bg.BackgroundColor3 = Color3.fromRGB(20, 24, 36)
+	bg.BackgroundTransparency = 0.15
+	bg.BorderSizePixel = 0
 	bg.Parent = bb
 
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
+	corner.CornerRadius = UDim.new(0.28, 0)
 	corner.Parent = bg
 
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = titleColor
+	stroke.Thickness = 2
+	stroke.Transparency = 0.25
+	stroke.Parent = bg
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0.08, 0)
+	pad.PaddingRight = UDim.new(0.08, 0)
+	pad.PaddingTop = UDim.new(0.08, 0)
+	pad.PaddingBottom = UDim.new(0.08, 0)
+	pad.Parent = bg
+
 	local t1 = Instance.new("TextLabel")
-	t1.Size = UDim2.new(1, -10, 0.55, 0)
-	t1.Position = UDim2.fromOffset(5, 2)
+	t1.Size = UDim2.fromScale(1, 0.54)
 	t1.BackgroundTransparency = 1
 	t1.Text = title
 	t1.TextColor3 = titleColor
@@ -93,16 +119,60 @@ local function addBillboard(parent: BasePart, title: string, subtitle: string, t
 	t1.Parent = bg
 
 	local t2 = Instance.new("TextLabel")
-	t2.Size = UDim2.new(1, -10, 0.42, 0)
-	t2.Position = UDim2.new(0, 5, 0.55, 0)
+	t2.Size = UDim2.fromScale(1, 0.44)
+	t2.Position = UDim2.fromScale(0, 0.56)
 	t2.BackgroundTransparency = 1
 	t2.Text = subtitle
-	t2.TextColor3 = Color3.fromRGB(245, 245, 245)
+	t2.TextColor3 = Color3.fromRGB(245, 248, 255)
 	t2.TextScaled = true
 	t2.Font = Enum.Font.GothamBold
 	t2.Parent = bg
 
 	return t1, t2
+end
+
+local function createCircularPad(
+	parent: Instance,
+	name: string,
+	cf: CFrame,
+	diameter: number,
+	ringColor: Color3,
+	centerColor: Color3
+): Part
+	-- Anel externo decorativo
+	makePart({
+		Name = name .. "_Ring",
+		Size = Vector3.new(0.45, diameter + 0.9, diameter + 0.9),
+		CFrame = cf * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(36, 42, 56),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	-- Disco interno luminoso (parte clicável/tocável)
+	local pad = makePart({
+		Name = name,
+		Size = Vector3.new(0.65, diameter, diameter),
+		CFrame = cf * CFrame.new(0, 0.12, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = centerColor,
+		Material = Enum.Material.Neon,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	-- Borda fina neon superior
+	local halo = makePart({
+		Name = name .. "_Halo",
+		Size = Vector3.new(0.2, diameter + 0.35, diameter + 0.35),
+		CFrame = cf * CFrame.new(0, 0.15, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = ringColor,
+		Material = Enum.Material.Neon,
+		Transparency = 0.45,
+		CanCollide = false,
+		Shape = Enum.PartType.Cylinder,
+		Parent = pad,
+	})
+	halo.Anchored = true
+	return pad
 end
 
 function PlotManager.createAllPlots(): { PlotInstance }
@@ -113,6 +183,9 @@ function PlotManager.createAllPlots(): { PlotInstance }
 
 		local model = Instance.new("Model")
 		model.Name = "Plot_" .. tostring(idx)
+		model:SetAttribute("OriginPosition", transform.Position)
+		model:SetAttribute("OriginRotationY", transform.RotationY)
+		model:SetAttribute("OwnerUserId", 0)
 		model.Parent = plotsFolder
 
 		local buildsFolder = Instance.new("Folder")
@@ -127,51 +200,92 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		dropsFolder.Name = "Drops"
 		dropsFolder.Parent = model
 
-		-- Base do terreno
+		-- Base gramada do terreno
 		makePart({
 			Name = "PlotBase",
 			Size = TycoonConfig.PlotSize,
 			CFrame = origin * CFrame.new(0, 0, 0),
-			Color = Color3.fromRGB(115, 198, 106),
+			Color = Color3.fromRGB(108, 192, 98),
 			Material = Enum.Material.Grass,
 			Parent = model,
 		})
 
-		-- Piso interno do parque
+		-- Piso interno em paralelepípedo
 		makePart({
 			Name = "ParkFloor",
-			Size = Vector3.new(82, 0.4, 102),
+			Size = Vector3.new(82, 0.45, 102),
 			CFrame = origin * CFrame.new(0, 1.1, 0),
-			Color = Color3.fromRGB(236, 230, 215),
+			Color = Color3.fromRGB(232, 226, 212),
 			Material = Enum.Material.Cobblestone,
 			Parent = model,
 		})
 
-		-- Arco de Entrada do Parque
+		-- Cerquinha baixa nas bordas laterais/traseiras
+		local fenceCol = Color3.fromRGB(245, 240, 232)
 		makePart({
-			Name = "ArchLeft",
-			Size = Vector3.new(2.5, 14, 2.5),
-			CFrame = origin * CFrame.new(-10, 8, 50),
-			Color = Color3.fromRGB(231, 76, 60),
+			Name = "FenceBack",
+			Size = Vector3.new(86, 2.2, 1.0),
+			CFrame = origin * CFrame.new(0, 2.1, -53),
+			Color = fenceCol,
 			Parent = model,
 		})
-		makePart({
-			Name = "ArchRight",
-			Size = Vector3.new(2.5, 14, 2.5),
-			CFrame = origin * CFrame.new(10, 8, 50),
-			Color = Color3.fromRGB(231, 76, 60),
-			Parent = model,
-		})
+		for _, sx in ipairs({ -43, 43 }) do
+			makePart({
+				Name = "FenceSide",
+				Size = Vector3.new(1.0, 2.2, 106),
+				CFrame = origin * CFrame.new(sx, 2.1, 0),
+				Color = fenceCol,
+				Parent = model,
+			})
+		end
+		-- Postes de entrada ao lado do arco
+		for _, fx in ipairs({ -27, 27 }) do
+			makePart({
+				Name = "FenceFront",
+				Size = Vector3.new(32, 2.2, 1.0),
+				CFrame = origin * CFrame.new(fx, 2.1, 52),
+				Color = fenceCol,
+				Parent = model,
+			})
+		end
+
+		-- Arco de Entrada Temático do Parque
+		for _, sx in ipairs({ -10.5, 10.5 }) do
+			makePart({
+				Name = "ArchPedestal",
+				Size = Vector3.new(3.4, 2.0, 3.4),
+				CFrame = origin * CFrame.new(sx, 2.0, 50),
+				Color = Color3.fromRGB(241, 196, 15),
+				Parent = model,
+			})
+			makePart({
+				Name = "ArchPillar",
+				Size = Vector3.new(2.4, 12.5, 2.4),
+				CFrame = origin * CFrame.new(sx, 9.2, 50),
+				Color = Color3.fromRGB(231, 76, 60),
+				Parent = model,
+			})
+			makePart({
+				Name = "ArchCap",
+				Size = Vector3.new(3.2, 3.2, 3.2),
+				CFrame = origin * CFrame.new(sx, 16.4, 50),
+				Color = Color3.fromRGB(255, 225, 100),
+				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Ball,
+				Parent = model,
+			})
+		end
 		local archTop = makePart({
 			Name = "ArchSign",
-			Size = Vector3.new(23, 4.5, 2.5),
-			CFrame = origin * CFrame.new(0, 15.5, 50),
-			Color = Color3.fromRGB(52, 152, 219),
+			Size = Vector3.new(24, 4.4, 2.4),
+			CFrame = origin * CFrame.new(0, 15.8, 50),
+			Color = Color3.fromRGB(41, 128, 185),
 			Parent = model,
 		})
 
 		local signGui = Instance.new("SurfaceGui")
 		signGui.Face = Enum.NormalId.Front
+		signGui.LightInfluence = 0.2
 		signGui.Parent = archTop
 
 		local signLabel = Instance.new("TextLabel")
@@ -183,75 +297,104 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		signLabel.Font = Enum.Font.FredokaOne
 		signLabel.Parent = signGui
 
-		-- Pad para Reivindicar o Terreno
-		local claimPad = makePart({
-			Name = "ClaimPad",
-			Size = Vector3.new(10, 0.8, 10),
-			CFrame = origin * CFrame.new(0, 1.5, 43),
-			Color = Color3.fromRGB(46, 204, 113),
-			Material = Enum.Material.Neon,
-			Parent = model,
-		})
-		addBillboard(claimPad, "🎟️ PARQUE LIVRE", "Pise aqui para começar!", Color3.fromRGB(46, 204, 113), 4)
+		-- Pad circular para Reivindicar o Terreno
+		local claimPad = createCircularPad(
+			model,
+			"ClaimPad",
+			origin * CFrame.new(0, 1.35, 43),
+			9.5,
+			Color3.fromRGB(120, 255, 175),
+			Color3.fromRGB(46, 204, 113)
+		)
+		addBillboard(claimPad, "🎟️ PARQUE LIVRE", "Pise para começar!", Color3.fromRGB(85, 239, 150), 3.4, 45, 7.0, 2.1)
 
-		-- Esteira Principal (leva fichas de Z = -20 até Z = +28)
+		-- Esteira Principal
 		local conveyor = makePart({
 			Name = "Conveyor",
-			Size = Vector3.new(6, 1.2, 54),
+			Size = Vector3.new(6, 1.1, 54),
 			CFrame = origin * CFrame.new(0, 1.8, 2),
-			Color = Color3.fromRGB(55, 62, 74),
+			Color = Color3.fromRGB(50, 58, 70),
 			Material = Enum.Material.DiamondPlate,
 			Parent = model,
 		})
 		conveyor.AssemblyLinearVelocity = conveyor.CFrame.LookVector * -14
 
 		-- Bordas laterais da esteira
-		makePart({
-			Name = "ConveyorRailL",
-			Size = Vector3.new(0.6, 2, 54),
-			CFrame = origin * CFrame.new(-3.3, 2.2, 2),
-			Color = Color3.fromRGB(241, 196, 15),
-			Parent = model,
-		})
-		makePart({
-			Name = "ConveyorRailR",
-			Size = Vector3.new(0.6, 2, 54),
-			CFrame = origin * CFrame.new(3.3, 2.2, 2),
-			Color = Color3.fromRGB(241, 196, 15),
-			Parent = model,
-		})
+		for _, sx in ipairs({ -3.3, 3.3 }) do
+			makePart({
+				Name = "ConveyorRail",
+				Size = Vector3.new(0.6, 1.9, 54),
+				CFrame = origin * CFrame.new(sx, 2.15, 2),
+				Color = Color3.fromRGB(241, 196, 15),
+				Material = Enum.Material.Metal,
+				Parent = model,
+			})
+		end
 
-		-- Sensor no final da esteira (onde as fichas entram no cofre)
+		-- Sensor no final da esteira
 		local collectorSensor = makePart({
 			Name = "CollectorSensor",
 			Size = Vector3.new(7, 4, 4),
 			CFrame = origin * CFrame.new(0, 3.2, 30),
 			Color = Color3.fromRGB(46, 204, 113),
 			Material = Enum.Material.Neon,
-			Transparency = 0.25,
+			Transparency = 0.35,
 			CanCollide = false,
 			Parent = model,
 		})
 
-		-- Estrutura da Cabine do Cofre
-		makePart({
+		-- Estrutura moderna do Cofre com tela digital física
+		local vaultBox = makePart({
 			Name = "VaultBox",
-			Size = Vector3.new(8, 6, 6),
-			CFrame = origin * CFrame.new(0, 4.2, 33),
-			Color = Color3.fromRGB(44, 62, 80),
+			Size = Vector3.new(8.2, 6.2, 6.2),
+			CFrame = origin * CFrame.new(0, 4.2, 33.2),
+			Color = Color3.fromRGB(34, 44, 62),
+			Material = Enum.Material.Metal,
 			Parent = model,
 		})
-
-		-- Pad de Coleta de Dinheiro
-		local collectPad = makePart({
-			Name = "CollectPad",
-			Size = Vector3.new(8, 0.8, 8),
-			CFrame = origin * CFrame.new(10, 1.5, 32),
+		makePart({
+			Name = "VaultTrim",
+			Size = Vector3.new(8.8, 0.8, 6.8),
+			CFrame = origin * CFrame.new(0, 7.5, 33.2),
 			Color = Color3.fromRGB(241, 196, 15),
 			Material = Enum.Material.Neon,
 			Parent = model,
 		})
-		local _, vaultLabel = addBillboard(collectPad, "💰 COFRE DO PARQUE", "$0", Color3.fromRGB(255, 221, 87), 4.5)
+		local vaultScreen = Instance.new("SurfaceGui")
+		vaultScreen.Face = Enum.NormalId.Front
+		vaultScreen.LightInfluence = 0.1
+		vaultScreen.Parent = vaultBox
+
+		local screenFrame = Instance.new("Frame")
+		screenFrame.Size = UDim2.fromScale(0.86, 0.65)
+		screenFrame.Position = UDim2.fromScale(0.07, 0.18)
+		screenFrame.BackgroundColor3 = Color3.fromRGB(16, 22, 34)
+		screenFrame.Parent = vaultScreen
+
+		local screenCorner = Instance.new("UICorner")
+		screenCorner.CornerRadius = UDim.new(0.18, 0)
+		screenCorner.Parent = screenFrame
+
+		local vaultScreenLabel = Instance.new("TextLabel")
+		vaultScreenLabel.Size = UDim2.fromScale(0.92, 0.84)
+		vaultScreenLabel.Position = UDim2.fromScale(0.04, 0.08)
+		vaultScreenLabel.BackgroundTransparency = 1
+		vaultScreenLabel.Text = "$0"
+		vaultScreenLabel.TextColor3 = Color3.fromRGB(255, 221, 87)
+		vaultScreenLabel.TextScaled = true
+		vaultScreenLabel.Font = Enum.Font.FredokaOne
+		vaultScreenLabel.Parent = screenFrame
+
+		-- Pad circular de Coleta de Dinheiro
+		local collectPad = createCircularPad(
+			model,
+			"CollectPad",
+			origin * CFrame.new(10, 1.35, 32),
+			7.8,
+			Color3.fromRGB(255, 238, 120),
+			Color3.fromRGB(241, 196, 15)
+		)
+		local _, vaultLabel = addBillboard(collectPad, "💰 COFRE", "$0", Color3.fromRGB(255, 221, 87), 3.2, 42, 5.2, 1.7)
 
 		local plot: PlotInstance = {
 			Index = idx,
@@ -266,6 +409,7 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			Conveyor = conveyor,
 			SignLabel = signLabel,
 			VaultLabel = vaultLabel,
+			VaultScreenLabel = vaultScreenLabel,
 			Owner = nil,
 			VaultCash = 0,
 			ConveyorSpeed = 14,
@@ -280,15 +424,28 @@ function PlotManager.createAllPlots(): { PlotInstance }
 end
 
 function PlotManager.updateVaultDisplay(plot: PlotInstance)
-	plot.VaultLabel.Text = NumberFormat.formatCash(plot.VaultCash)
+	local formatted = NumberFormat.formatCash(plot.VaultCash)
+	plot.VaultLabel.Text = formatted
+	plot.VaultScreenLabel.Text = formatted
 end
 
 function PlotManager.setOwnerVisuals(plot: PlotInstance, owner: Player?)
 	plot.Owner = owner
+	plot.Model:SetAttribute("OwnerUserId", if owner then owner.UserId else 0)
+	local claimRing = plot.Model:FindFirstChild("ClaimPad_Ring") :: BasePart?
+	local halo = plot.ClaimPad:FindFirstChild("ClaimPad_Halo") :: BasePart?
+
 	if owner then
 		plot.SignLabel.Text = "🎢 PARQUE DE " .. string.upper(owner.DisplayName) .. " 🎡"
 		plot.ClaimPad.Transparency = 1
 		plot.ClaimPad.CanCollide = false
+		if claimRing then
+			claimRing.Transparency = 1
+			claimRing.CanCollide = false
+		end
+		if halo then
+			halo.Transparency = 1
+		end
 		local bb = plot.ClaimPad:FindFirstChildOfClass("BillboardGui")
 		if bb then
 			bb.Enabled = false
@@ -297,6 +454,13 @@ function PlotManager.setOwnerVisuals(plot: PlotInstance, owner: Player?)
 		plot.SignLabel.Text = "TERRENO LIVRE - PISE PARA REIVINDICAR"
 		plot.ClaimPad.Transparency = 0
 		plot.ClaimPad.CanCollide = true
+		if claimRing then
+			claimRing.Transparency = 0
+			claimRing.CanCollide = true
+		end
+		if halo then
+			halo.Transparency = 0.45
+		end
 		local bb = plot.ClaimPad:FindFirstChildOfClass("BillboardGui")
 		if bb then
 			bb.Enabled = true
@@ -312,7 +476,7 @@ function PlotManager.clearPlot(plot: PlotInstance)
 	plot.VaultCash = 0
 	plot.ConveyorSpeed = 14
 	plot.HasMultiplierPortal = false
-	plot.Conveyor.Color = Color3.fromRGB(55, 62, 74)
+	plot.Conveyor.Color = Color3.fromRGB(50, 58, 70)
 	plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
 	PlotManager.updateVaultDisplay(plot)
 end
@@ -323,313 +487,94 @@ function PlotManager.createButton(plot: PlotInstance, item: TycoonConfig.TycoonI
 		return existing
 	end
 
-	local btn = makePart({
-		Name = item.Id,
-		Size = Vector3.new(6, 0.8, 6),
-		CFrame = plot.Origin * CFrame.new(item.ButtonOffset),
-		Color = if item.Cost == 0 then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(52, 152, 219),
-		Material = Enum.Material.Neon,
+	local padCF = plot.Origin * CFrame.new(item.ButtonOffset.X, 1.35, item.ButtonOffset.Z)
+	local baseColor = if item.Cost == 0 then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(52, 152, 219)
+
+	-- Anel base sob o botão circular
+	local ring = makePart({
+		Name = item.Id .. "_Ring",
+		Size = Vector3.new(0.4, 6.6, 6.6),
+		CFrame = padCF * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(36, 42, 56),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
 		Parent = plot.ButtonsFolder,
 	})
+	ring.CanCollide = false
+
+	local btn = makePart({
+		Name = item.Id,
+		Size = Vector3.new(0.65, 5.8, 5.8),
+		CFrame = padCF * CFrame.new(0, 0.12, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = baseColor,
+		Material = Enum.Material.Neon,
+		Shape = Enum.PartType.Cylinder,
+		Parent = plot.ButtonsFolder,
+	})
+	btn:SetAttribute("Cost", item.Cost)
+	btn:SetAttribute("ItemName", item.Name)
+	btn:SetAttribute("ItemId", item.Id)
+
+	-- Mantém o anel ligado ao botão para sumirem juntos no Destroy()
+	btn.Destroying:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
 
 	local priceText = if item.Cost == 0 then "GRÁTIS!" else NumberFormat.formatCash(item.Cost)
-	addBillboard(btn, item.Name, priceText, Color3.fromRGB(255, 235, 120), 4)
+	addBillboard(btn, item.Name, priceText, Color3.fromRGB(255, 235, 120), 2.8, 36, 5.4, 1.65)
 	return btn
 end
 
--- Constrói a versão 3D procedural de cada atração do Parque de Diversões
-function PlotManager.buildItem(plot: PlotInstance, item: TycoonConfig.TycoonItem): Vector3?
+-- Constrói a versão 3D detalhada de cada atração usando AttractionBuilder
+function PlotManager.buildItem(
+	plot: PlotInstance,
+	item: TycoonConfig.TycoonItem,
+	skin: TycoonConfig.CustomSkin?
+): Vector3?
 	if plot.BuildsFolder:FindFirstChild(item.Id) then
 		return nil
 	end
-
-	local model = Instance.new("Model")
-	model.Name = item.Id
-	model.Parent = plot.BuildsFolder
-
-	local baseCF = plot.Origin * CFrame.new(item.BuildOffset)
-	local spoutWorldPos: Vector3? = nil
 
 	if item.BuildType == "EsteiraTurbo" then
 		plot.ConveyorSpeed = 26
 		plot.Conveyor.Color = Color3.fromRGB(0, 180, 216)
 		plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
-		-- Arcos neon ao longo da esteira
-		for z = -15, 20, 12 do
-			makePart({
-				Name = "TurboArch",
-				Size = Vector3.new(7.5, 0.8, 0.8),
-				CFrame = plot.Origin * CFrame.new(0, 6, z),
-				Color = Color3.fromRGB(0, 245, 212),
-				Material = Enum.Material.Neon,
-				Parent = model,
-			})
-		end
-		return nil
 	elseif item.BuildType == "PortalMultiplicador" then
 		plot.HasMultiplierPortal = true
-		makePart({
-			Name = "PortalLeft",
-			Size = Vector3.new(1, 7, 1.5),
-			CFrame = baseCF * CFrame.new(-3.5, 3.5, 0),
-			Color = Color3.fromRGB(155, 89, 182),
-			Parent = model,
-		})
-		makePart({
-			Name = "PortalRight",
-			Size = Vector3.new(1, 7, 1.5),
-			CFrame = baseCF * CFrame.new(3.5, 3.5, 0),
-			Color = Color3.fromRGB(155, 89, 182),
-			Parent = model,
-		})
-		local beam = makePart({
-			Name = "PortalBeam",
-			Size = Vector3.new(6, 5.5, 0.5),
-			CFrame = baseCF * CFrame.new(0, 3.8, 0),
-			Color = Color3.fromRGB(190, 90, 255),
-			Material = Enum.Material.Neon,
-			Transparency = 0.45,
-			CanCollide = false,
-			Parent = model,
-		})
-		addBillboard(beam, "✨ PORTAL 1.5x ✨", "Multiplica fichas!", Color3.fromRGB(220, 160, 255), 4)
-		return nil
-	elseif item.BuildType == "Carrossel" then
-		makePart({
-			Name = "Base",
-			Size = Vector3.new(1.5, 16, 16),
-			CFrame = baseCF * CFrame.new(0, 0.8, 0) * CFrame.Angles(0, 0, math.rad(90)),
-			Color = Color3.fromRGB(236, 240, 241),
-			Shape = Enum.PartType.Cylinder,
-			Parent = model,
-		})
-		makePart({
-			Name = "Poste",
-			Size = Vector3.new(12, 2.5, 2.5),
-			CFrame = baseCF * CFrame.new(0, 6.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
-			Color = Color3.fromRGB(241, 196, 15),
-			Shape = Enum.PartType.Cylinder,
-			Parent = model,
-		})
-		makePart({
-			Name = "Teto",
-			Size = Vector3.new(3, 18, 18),
-			CFrame = baseCF * CFrame.new(0, 12.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
-			Color = item.AccentColor,
-			Shape = Enum.PartType.Cylinder,
-			Parent = model,
-		})
-		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, 10)).Position
-	elseif item.BuildType == "RodaGigante" then
-		makePart({
-			Name = "SuporteL",
-			Size = Vector3.new(2, 24, 2),
-			CFrame = baseCF * CFrame.new(-4, 12, 0),
-			Color = Color3.fromRGB(236, 240, 241),
-			Parent = model,
-		})
-		makePart({
-			Name = "SuporteR",
-			Size = Vector3.new(2, 24, 2),
-			CFrame = baseCF * CFrame.new(4, 12, 0),
-			Color = Color3.fromRGB(236, 240, 241),
-			Parent = model,
-		})
-		makePart({
-			Name = "Roda",
-			Size = Vector3.new(2, 24, 24),
-			CFrame = baseCF * CFrame.new(0, 18, 0),
-			Color = item.AccentColor,
-			Material = Enum.Material.Neon,
-			Shape = Enum.PartType.Cylinder,
-			Parent = model,
-		})
-		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, -18)).Position
-	elseif item.BuildType == "CasteloDoParque" then
-		makePart({
-			Name = "CorpoCastelo",
-			Size = Vector3.new(24, 16, 14),
-			CFrame = baseCF * CFrame.new(0, 8, 0),
-			Color = Color3.fromRGB(240, 244, 250),
-			Parent = model,
-		})
-		for _, xOff in ipairs({ -11, 0, 11 }) do
-			local h = if xOff == 0 then 26 else 20
-			makePart({
-				Name = "Torre",
-				Size = Vector3.new(h, 6, 6),
-				CFrame = baseCF * CFrame.new(xOff, h / 2, 0) * CFrame.Angles(0, 0, math.rad(90)),
-				Color = Color3.fromRGB(52, 172, 224),
-				Shape = Enum.PartType.Cylinder,
-				Parent = model,
-			})
-			makePart({
-				Name = "TopoOuro",
-				Size = Vector3.new(3, 3, 3),
-				CFrame = baseCF * CFrame.new(xOff, h + 1.5, 0),
-				Color = Color3.fromRGB(255, 215, 0),
-				Material = Enum.Material.Neon,
-				Shape = Enum.PartType.Ball,
-				Parent = model,
-			})
-		end
-		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, -22)).Position
-	else
-		-- Barracas, Bilheteria, Bate-Bate, Casa do Terror, Torre, Montanha-Russa
-		local h = if item.BuildType == "TorreQuedaLivre" then 26 elseif item.BuildType == "MontanhaRussa" then 14 else 9
-		local w = if item.BuildType == "MontanhaRussa" or item.BuildType == "BateBate" then 16 else 9
-		makePart({
-			Name = "Estrutura",
-			Size = Vector3.new(w, h, 9),
-			CFrame = baseCF * CFrame.new(0, h / 2, 0),
-			Color = item.AccentColor,
-			Parent = model,
-		})
-		makePart({
-			Name = "TetoDestaque",
-			Size = Vector3.new(w + 1.5, 1.8, 10.5),
-			CFrame = baseCF * CFrame.new(0, h + 0.9, 0),
-			Color = Color3.fromRGB(255, 255, 255),
-			Material = Enum.Material.Neon,
-			Parent = model,
-		})
-
-		-- Posição do dropper sobre a esteira
-		local dropZ = math.clamp(item.BuildOffset.Z, -22, 18)
-		spoutWorldPos = (plot.Origin * CFrame.new(0, 5.5, dropZ)).Position
 	end
 
-	-- Placa identificando a atração construída
-	local labelPart = model:FindFirstChildOfClass("Part")
-	if labelPart then
-		addBillboard(labelPart, item.Name, if item.DropValue then ("+" .. NumberFormat.formatCash(item.DropValue) .. "/ficha") else "Upgrade Ativo!", Color3.fromRGB(255, 255, 255), 7)
-	end
-
+	local model, spoutWorldPos = AttractionBuilder.build(plot.Origin, item, skin)
+	model.Parent = plot.BuildsFolder
 	return spoutWorldPos
 end
 
--- Aplica visualmente uma Skin Customizável em uma atração já construída no terreno
+-- Reconstroi a atração com a skin escolhida garantindo 100% de fidelidade 3D sem resíduos
 function PlotManager.applySkin(plotModel: Model, skin: TycoonConfig.CustomSkin)
 	local builds = plotModel:FindFirstChild("Builds")
 	if not builds then
 		return
 	end
-	local targetModel = builds:FindFirstChild(skin.TargetItemId)
-	if not targetModel or not targetModel:IsA("Model") then
+	local item = TycoonConfig.ItemsById[skin.TargetItemId]
+	if not item then
+		return
+	end
+	local existing = builds:FindFirstChild(skin.TargetItemId)
+	if not existing then
 		return
 	end
 
-	-- Remove decorações de skins anteriores
-	local oldDecor = targetModel:FindFirstChild("SkinDecor")
-	if oldDecor then
-		oldDecor:Destroy()
-	end
-	local decor = Instance.new("Folder")
-	decor.Name = "SkinDecor"
-	decor.Parent = targetModel
-
-	local parts: { BasePart } = {}
-	for _, child in ipairs(targetModel:GetChildren()) do
-		if child:IsA("BasePart") then
-			table.insert(parts, child)
-		end
-	end
-
-	local anchorPart = parts[1]
-	if not anchorPart then
+	local posAttr = plotModel:GetAttribute("OriginPosition")
+	local rotAttr = plotModel:GetAttribute("OriginRotationY")
+	if typeof(posAttr) ~= "Vector3" or type(rotAttr) ~= "number" then
 		return
 	end
+	local origin = CFrame.new(posAttr) * CFrame.Angles(0, math.rad(rotAttr), 0)
 
-	-- Recolore as peças base da atração
-	for i, part in ipairs(parts) do
-		part.Color = if i % 2 == 1 then skin.PrimaryColor else skin.SecondaryColor
-		if skin.EffectType == "Ice" then
-			part.Material = Enum.Material.Ice
-		elseif skin.EffectType == "Gold" then
-			part.Material = Enum.Material.Metal
-		elseif skin.EffectType == "Fire" or skin.EffectType == "Cyber" or skin.EffectType == "Space" then
-			part.Material = Enum.Material.Neon
-		end
-	end
-
-	-- Efeitos e detalhes 3D exclusivos de cada skin
-	if skin.EffectType == "Fire" then
-		for _, part in ipairs(parts) do
-			local f = Instance.new("Fire")
-			f.Size = 10
-			f.Heat = 12
-			f.Color = Color3.fromRGB(255, 95, 0)
-			f.SecondaryColor = Color3.fromRGB(255, 220, 40)
-			f.Parent = part
-		end
-	elseif skin.EffectType == "Rocket" then
-		local basePos = anchorPart.Position
-		makePart({
-			Name = "RocketBody",
-			Size = Vector3.new(18, 6, 6),
-			CFrame = CFrame.new(basePos + Vector3.new(0, 12, 0)) * CFrame.Angles(0, 0, math.rad(90)),
-			Color = Color3.fromRGB(245, 248, 255),
-			Shape = Enum.PartType.Cylinder,
-			Parent = decor,
-		})
-		local nose = makePart({
-			Name = "RocketNose",
-			Size = Vector3.new(5, 5, 5),
-			CFrame = CFrame.new(basePos + Vector3.new(0, 22, 0)),
-			Color = Color3.fromRGB(231, 76, 60),
-			Shape = Enum.PartType.Ball,
-			Parent = decor,
-		})
-		addBillboard(nose, "🚀 FOGUETE MEGA", "Skin Equipada!", Color3.fromRGB(255, 220, 100), 4)
-		local thruster = makePart({
-			Name = "RocketThruster",
-			Size = Vector3.new(5, 2, 5),
-			CFrame = CFrame.new(basePos + Vector3.new(0, 2.5, 0)),
-			Color = Color3.fromRGB(255, 120, 0),
-			Material = Enum.Material.Neon,
-			Parent = decor,
-		})
-		local fire = Instance.new("Fire")
-		fire.Size = 12
-		fire.Heat = 15
-		fire.Parent = thruster
-	elseif skin.EffectType == "Capybara" then
-		local basePos = anchorPart.Position
-		local offsets = {
-			Vector3.new(5, 3, 0),
-			Vector3.new(-5, 3, 0),
-			Vector3.new(0, 3, 5),
-			Vector3.new(0, 3, -5),
-		}
-		for idx, off in ipairs(offsets) do
-			local capy = makePart({
-				Name = "Capivara_" .. tostring(idx),
-				Size = Vector3.new(3.2, 2.2, 2),
-				CFrame = CFrame.new(basePos + off),
-				Color = Color3.fromRGB(165, 113, 78),
-				Parent = decor,
-			})
-			addBillboard(capy, "🦫", "Capivara VIP", Color3.fromRGB(255, 240, 180), 2.5)
-		end
-	elseif skin.EffectType == "UFO" then
-		local basePos = anchorPart.Position
-		for idx, xOff in ipairs({ -4, 4 }) do
-			makePart({
-				Name = "UFO_" .. tostring(idx),
-				Size = Vector3.new(1.2, 5, 5),
-				CFrame = CFrame.new(basePos + Vector3.new(xOff, 6, 0)) * CFrame.Angles(0, 0, math.rad(90)),
-				Color = Color3.fromRGB(46, 255, 130),
-				Material = Enum.Material.Neon,
-				Shape = Enum.PartType.Cylinder,
-				Parent = decor,
-			})
-		end
-	else
-		-- Ice, Cyber, Gold, Space recebem Sparkles brilhantes
-		local sp = Instance.new("Sparkles")
-		sp.SparkleColor = skin.SecondaryColor
-		sp.Parent = anchorPart
-	end
+	existing:Destroy()
+	local rebuilt = AttractionBuilder.build(origin, item, skin)
+	rebuilt.Parent = builds
 end
 
 return PlotManager

@@ -12,76 +12,21 @@ local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
 
 local DataManager = require(script.Parent:WaitForChild("DataManager"))
 local PlotManager = require(script.Parent:WaitForChild("PlotManager"))
+local StateSync = require(script.Parent:WaitForChild("StateSync"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
-local SyncState = Remotes:WaitForChild("SyncState") :: RemoteEvent
+local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
+local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade") :: RemoteFunction
 local RequestRebirth = Remotes:WaitForChild("RequestRebirth") :: RemoteFunction
 local GetPlayerState = Remotes:WaitForChild("GetPlayerState") :: RemoteFunction
 
+local MAX_DROPS_PER_PLOT = 35
+
 local plots = PlotManager.createAllPlots()
 local playerPlots: { [Player]: PlotManager.PlotInstance } = {}
 local touchDebounce: { [string]: number } = {}
-
-local function getCashMultiplier(data: DataManager.PlayerData): number
-	local mult = TycoonConfig.getRebirthMultiplier(data.Rebirths)
-	if data.EquippedPet then
-		local pet = TycoonConfig.PetsById[data.EquippedPet]
-		if pet then
-			mult += pet.BonusMultiplier
-		end
-	end
-	if data.Upgrades["DoubleCash"] then
-		mult *= 2
-	end
-	if data.Upgrades["VIPPass"] then
-		mult *= 1.5
-	end
-	if game:GetService("Workspace"):GetAttribute("RushHourActive") == true then
-		mult *= 2
-	end
-	return mult
-end
-
-local function updateLeaderstats(player: Player, data: DataManager.PlayerData)
-	local ls = player:FindFirstChild("leaderstats")
-	if not ls then
-		return
-	end
-	local cashVal = ls:FindFirstChild("Dinheiro") :: IntValue?
-	local rebVal = ls:FindFirstChild("Rebirths") :: IntValue?
-	if cashVal then
-		cashVal.Value = data.Cash
-	end
-	if rebVal then
-		rebVal.Value = data.Rebirths
-	end
-end
-
-local function syncClient(player: Player)
-	local data = DataManager.getData(player)
-	if not data then
-		return
-	end
-	updateLeaderstats(player, data)
-	SyncState:FireClient(player, {
-		Cash = data.Cash,
-		Rebirths = data.Rebirths,
-		Multiplier = getCashMultiplier(data),
-		Upgrades = data.Upgrades,
-		UnlockedCount = (function()
-			local c = 0
-			for _ in pairs(data.UnlockedItems) do
-				c += 1
-			end
-			return c
-		end)(),
-		TotalItems = #TycoonConfig.Items,
-		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= TycoonConfig.getRebirthCost(data.Rebirths),
-		RebirthCost = TycoonConfig.getRebirthCost(data.Rebirths),
-	})
-end
 
 local function applyCharacterUpgrades(player: Player, character: Model)
 	local data = DataManager.getData(player)
@@ -103,6 +48,14 @@ local function applyCharacterUpgrades(player: Player, character: Model)
 	end
 end
 
+local function getEquippedSkinForItem(data: DataManager.PlayerData, itemId: string): TycoonConfig.CustomSkin?
+	local skinId = data.EquippedSkins[itemId]
+	if skinId then
+		return TycoonConfig.CustomSkinsById[skinId]
+	end
+	return nil
+end
+
 local function startDropperLoop(plot: PlotManager.PlotInstance, item: TycoonConfig.TycoonItem, spoutPos: Vector3)
 	if not item.DropValue or not item.DropInterval then
 		return
@@ -114,17 +67,19 @@ local function startDropperLoop(plot: PlotManager.PlotInstance, item: TycoonConf
 
 	task.spawn(function()
 		while plot.Owner ~= nil and plot.ActiveDroppers[item.Id] do
-			local drop = Instance.new("Part")
-			drop.Name = "TicketDrop"
-			drop.Size = Vector3.new(1.5, 0.9, 1.5)
-			drop.Position = spoutPos
-			drop.Color = item.DropColor or Color3.fromRGB(255, 221, 87)
-			drop.Material = Enum.Material.Neon
-			drop.TopSurface = Enum.SurfaceType.Smooth
-			drop.BottomSurface = Enum.SurfaceType.Smooth
-			drop:SetAttribute("Value", item.DropValue)
-			drop.Parent = plot.DropsFolder
-			Debris:AddItem(drop, 12)
+			if #plot.DropsFolder:GetChildren() < MAX_DROPS_PER_PLOT then
+				local drop = Instance.new("Part")
+				drop.Name = "TicketDrop"
+				drop.Size = Vector3.new(1.8, 0.35, 1.1)
+				drop.Position = spoutPos
+				drop.Color = item.DropColor or Color3.fromRGB(255, 221, 87)
+				drop.Material = Enum.Material.Neon
+				drop.TopSurface = Enum.SurfaceType.Smooth
+				drop.BottomSurface = Enum.SurfaceType.Smooth
+				drop:SetAttribute("Value", item.DropValue)
+				drop.Parent = plot.DropsFolder
+				Debris:AddItem(drop, 10)
+			end
 
 			task.wait(item.DropInterval)
 		end
@@ -160,7 +115,7 @@ local function refreshButtons(plot: PlotManager.PlotInstance, data: DataManager.
 				end
 
 				if pData.Cash < item.Cost then
-					NotifyPlayer:FireClient(owner, "Você precisa de " .. NumberFormat.formatCash(item.Cost) .. " para " .. item.Name .. "!", "error")
+					NotifyPlayer:FireClient(owner, "Faltam " .. NumberFormat.formatCash(item.Cost - pData.Cash) .. " para " .. item.Name .. "!", "error")
 					return
 				end
 
@@ -168,14 +123,17 @@ local function refreshButtons(plot: PlotManager.PlotInstance, data: DataManager.
 				pData.UnlockedItems[item.Id] = true
 				btn:Destroy()
 
-				local spout = PlotManager.buildItem(plot, item)
+				local skin = getEquippedSkinForItem(pData, item.Id)
+				local spout = PlotManager.buildItem(plot, item, skin)
 				if spout then
 					startDropperLoop(plot, item, spout)
 				end
 
+				local worldBuildPos = (plot.Origin * CFrame.new(item.BuildOffset)).Position
+				BuildEffect:FireClient(owner, worldBuildPos + Vector3.new(0, 4, 0), item.AccentColor)
 				NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
 				refreshButtons(plot, pData)
-				syncClient(owner)
+				StateSync.sync(owner)
 			end)
 		end
 	end
@@ -191,13 +149,15 @@ local function claimPlot(player: Player, plot: PlotManager.PlotInstance)
 	end
 
 	playerPlots[player] = plot
+	StateSync.setOwnedPlot(player, plot.Model.Name)
 	PlotManager.setOwnerVisuals(plot, player)
 	PlotManager.clearPlot(plot)
 
-	-- Reconstrói itens já salvos no DataStore
+	-- Reconstrói itens salvos aplicando as skins equipadas imediatamente
 	for _, item in ipairs(TycoonConfig.Items) do
 		if data.UnlockedItems[item.Id] then
-			local spout = PlotManager.buildItem(plot, item)
+			local skin = getEquippedSkinForItem(data, item.Id)
+			local spout = PlotManager.buildItem(plot, item, skin)
 			if spout then
 				startDropperLoop(plot, item, spout)
 			end
@@ -205,8 +165,8 @@ local function claimPlot(player: Player, plot: PlotManager.PlotInstance)
 	end
 
 	refreshButtons(plot, data)
-	NotifyPlayer:FireClient(player, "Bem-vindo ao seu Parque de Diversões! Pise no botão verde para começar.", "info")
-	syncClient(player)
+	NotifyPlayer:FireClient(player, "Parque reivindicado! Siga o guia luminoso para construir.", "info")
+	StateSync.sync(player)
 end
 
 -- Configura eventos de toque em cada um dos 4 plots
@@ -248,7 +208,7 @@ for _, plot in ipairs(plots) do
 		end
 
 		local portalMult = if plot.HasMultiplierPortal then 1.5 else 1
-		local earned = math.floor(value * portalMult * getCashMultiplier(data))
+		local earned = math.floor(value * portalMult * StateSync.getCashMultiplier(data))
 		plot.VaultCash += earned
 		PlotManager.updateVaultDisplay(plot)
 	end)
@@ -277,8 +237,8 @@ for _, plot in ipairs(plots) do
 		plot.VaultCash = 0
 		data.Cash += collected
 		PlotManager.updateVaultDisplay(plot)
-		NotifyPlayer:FireClient(owner, "+" .. NumberFormat.formatCash(collected) .. " coletados!", "cash")
-		syncClient(owner)
+		CashFeedback:FireClient(owner, collected, plot.CollectPad.Position)
+		StateSync.sync(owner)
 	end)
 end
 
@@ -293,7 +253,8 @@ task.spawn(function()
 				plot.VaultCash = 0
 				data.Cash += collected
 				PlotManager.updateVaultDisplay(plot)
-				syncClient(player)
+				CashFeedback:FireClient(player, collected, plot.CollectPad.Position)
+				StateSync.sync(player)
 			end
 		end
 	end
@@ -301,18 +262,7 @@ end)
 
 -- RemoteFunction: Estado inicial do jogador
 GetPlayerState.OnServerInvoke = function(player: Player)
-	local data = DataManager.getData(player)
-	if not data then
-		return nil
-	end
-	return {
-		Cash = data.Cash,
-		Rebirths = data.Rebirths,
-		Multiplier = getCashMultiplier(data),
-		Upgrades = data.Upgrades,
-		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= TycoonConfig.getRebirthCost(data.Rebirths),
-		RebirthCost = TycoonConfig.getRebirthCost(data.Rebirths),
-	}
+	return StateSync.buildPayload(player)
 end
 
 -- RemoteFunction: Comprar Upgrade na Loja
@@ -340,7 +290,7 @@ BuyUpgrade.OnServerInvoke = function(player: Player, upgradeId: string)
 	if player.Character then
 		applyCharacterUpgrades(player, player.Character)
 	end
-	syncClient(player)
+	StateSync.sync(player)
 	NotifyPlayer:FireClient(player, "Upgrade desbloqueado: " .. upg.Name .. "!", "success")
 	return true, "Comprado com sucesso!"
 end
@@ -355,7 +305,7 @@ RequestRebirth.OnServerInvoke = function(player: Player)
 	local cost = TycoonConfig.getRebirthCost(data.Rebirths)
 	local hasCastle = data.UnlockedItems["CasteloDoParque"] == true
 	if not hasCastle and data.Cash < cost then
-		return false, "Construa o Castelo do Parque ou junte " .. NumberFormat.formatCash(cost) .. " para dar Rebirth!"
+		return false, "Construa o Castelo ou junte " .. NumberFormat.formatCash(cost) .. " para dar Rebirth!"
 	end
 
 	data.Rebirths += 1
@@ -366,16 +316,22 @@ RequestRebirth.OnServerInvoke = function(player: Player)
 	if plot then
 		PlotManager.clearPlot(plot)
 		refreshButtons(plot, data)
+		BuildEffect:FireClient(player, (plot.Origin * CFrame.new(0, 5, 32)).Position, Color3.fromRGB(255, 190, 60))
 	end
 
-	syncClient(player)
-	NotifyPlayer:FireClient(player, "🔥 REBIRTH #" .. tostring(data.Rebirths) .. "! Multiplicador agora: " .. string.format("%.1fx", getCashMultiplier(data)), "success")
+	StateSync.sync(player)
+	NotifyPlayer:FireClient(
+		player,
+		"🔥 REBIRTH #" .. tostring(data.Rebirths) .. "! Multiplicador: " .. string.format("%.1fx", StateSync.getCashMultiplier(data)),
+		"success"
+	)
 	return true, "Rebirth realizado!"
 end
 
 -- Entrada e saída de jogadores
 Players.PlayerAdded:Connect(function(player: Player)
 	local data = DataManager.loadPlayer(player)
+	StateSync.initPlayer(player)
 
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
@@ -395,7 +351,7 @@ Players.PlayerAdded:Connect(function(player: Player)
 		applyCharacterUpgrades(player, character)
 	end)
 
-	syncClient(player)
+	StateSync.sync(player)
 end)
 
 Players.PlayerRemoving:Connect(function(player: Player)
@@ -405,5 +361,6 @@ Players.PlayerRemoving:Connect(function(player: Player)
 		PlotManager.setOwnerVisuals(plot, nil)
 		playerPlots[player] = nil
 	end
+	StateSync.cleanupPlayer(player)
 	DataManager.releasePlayer(player)
 end)

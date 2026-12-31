@@ -22,6 +22,8 @@ end
 -- Eventos Servidor -> Cliente
 ensureRemote("RemoteEvent", "NotifyPlayer")
 ensureRemote("RemoteEvent", "SyncState")
+ensureRemote("RemoteEvent", "CashFeedback")
+ensureRemote("RemoteEvent", "BuildEffect")
 
 -- Ações Cliente -> Servidor
 ensureRemote("RemoteFunction", "BuyUpgrade")

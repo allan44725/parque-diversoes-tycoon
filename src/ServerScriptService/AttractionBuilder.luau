@@ -253,6 +253,7 @@ local function addFacadeSign(
 	pad.Parent = bg
 
 	local t1 = Instance.new("TextLabel")
+	t1.Name = "TitleLabel"
 	t1.Size = if subtitle then UDim2.fromScale(1, 0.58) else UDim2.fromScale(1, 1)
 	t1.BackgroundTransparency = 1
 	t1.Text = title
@@ -263,6 +264,7 @@ local function addFacadeSign(
 
 	if subtitle then
 		local t2 = Instance.new("TextLabel")
+		t2.Name = "SubtitleLabel"
 		t2.Size = UDim2.fromScale(1, 0.4)
 		t2.Position = UDim2.fromScale(0, 0.6)
 		t2.BackgroundTransparency = 1
@@ -991,12 +993,53 @@ function AttractionBuilder.build(
 			Parent = model,
 		})
 		local pe = Instance.new("ParticleEmitter")
+		pe.Name = "PortalParticles"
 		pe.Color = ColorSequence.new(Color3.fromRGB(220, 140, 255), Color3.fromRGB(120, 230, 255))
 		pe.Size = NumberSequence.new(0.45, 0)
 		pe.Lifetime = NumberRange.new(0.8, 1.4)
 		pe.Rate = 18
 		pe.Speed = NumberRange.new(2, 5)
 		pe.Parent = beam
+
+		-- Totem de reativação do Portal 1.5x ($10K por +1 min) ao lado da esteira
+		local ctrlCF = baseCF * CFrame.new(-6.2, 0, 0)
+		makePart({
+			Name = "PortalControlBase",
+			Size = Vector3.new(0.55, 2.0, 2.0),
+			CFrame = ctrlCF * CFrame.new(0, 0.28, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(52, 38, 86),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		makePart({
+			Name = "PortalControlPole",
+			Size = Vector3.new(3.0, 0.48, 0.48),
+			CFrame = ctrlCF * CFrame.new(0, 1.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(185, 165, 235),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		local ctrlOrb = makePart({
+			Name = "PortalControlOrb",
+			Size = Vector3.new(1.25, 1.25, 1.25),
+			CFrame = ctrlCF * CFrame.new(0, 3.45, 0),
+			Color = Color3.fromRGB(220, 130, 255),
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Ball,
+			CanCollide = false,
+			Parent = model,
+		})
+		local reactivatePrompt = Instance.new("ProximityPrompt")
+		reactivatePrompt.Name = "PortalReactivatePrompt"
+		reactivatePrompt.ActionText = "Ativar 1.5x ($10K / 1 min)"
+		reactivatePrompt.ObjectText = "Portal Mágico 1.5x"
+		reactivatePrompt.MaxActivationDistance = 14
+		reactivatePrompt.HoldDuration = 0
+		reactivatePrompt.RequiresLineOfSight = false
+		reactivatePrompt.Enabled = false
+		reactivatePrompt.Parent = ctrlOrb
 
 	-- ------------------------------------------
 	-- 6. CARROSSEL (Cavalinhos arredondados / Capivaras 3D + Ride!)

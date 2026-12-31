@@ -962,10 +962,10 @@ TycoonConfig.Items = {
 	{
 		Id = "Carrossel",
 		Name = "Carrossel Clássico",
-		Description = "Brinquedo giratório que gera $85 por ficha.",
+		Description = "Brinquedo giratório que gera $51 por ficha.",
 		Cost = 1200,
 		Dependency = "MelhoriaEsteira",
-		DropValue = 85,
+		DropValue = 51,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(84, 160, 255),
 		ButtonOffset = Vector3.new(16, 1.5, 28),
@@ -976,10 +976,10 @@ TycoonConfig.Items = {
 	{
 		Id = "BateBate",
 		Name = "Pista Bate-Bate",
-		Description = "Carrinhos elétricos que geram $180 por ficha.",
+		Description = "Carrinhos elétricos que geram $108 por ficha.",
 		Cost = 3000,
 		Dependency = "Carrossel",
-		DropValue = 180,
+		DropValue = 108,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
 		ButtonOffset = Vector3.new(16, 1.5, 0),
@@ -990,7 +990,7 @@ TycoonConfig.Items = {
 	{
 		Id = "PortalMultiplicador",
 		Name = "Portal Mágico (1.5x)",
-		Description = "Multiplica em 1.5x todas as fichas que passam pela esteira!",
+		Description = "Ativa 1.5x na esteira por 1 min! Depois, reative por $10K para +1 min.",
 		Cost = 6500,
 		Dependency = "BateBate",
 		DropValue = nil,
@@ -1004,10 +1004,10 @@ TycoonConfig.Items = {
 	{
 		Id = "RodaGigante",
 		Name = "Roda-Gigante Panorâmica",
-		Description = "Atração gigante que gera $420 por ficha.",
+		Description = "Atração gigante que gera $252 por ficha.",
 		Cost = 15000,
 		Dependency = "PortalMultiplicador",
-		DropValue = 420,
+		DropValue = 252,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(46, 204, 113),
 		ButtonOffset = Vector3.new(-22, 1.5, -18),
@@ -1018,10 +1018,10 @@ TycoonConfig.Items = {
 	{
 		Id = "CasaDoTerror",
 		Name = "Casa do Terror",
-		Description = "Mansão assombrada que gera $950 por ficha.",
+		Description = "Mansão assombrada que gera $570 por ficha.",
 		Cost = 35000,
 		Dependency = "RodaGigante",
-		DropValue = 950,
+		DropValue = 570,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(142, 68, 173),
 		ButtonOffset = Vector3.new(24, 1.5, -24),
@@ -1032,10 +1032,10 @@ TycoonConfig.Items = {
 	{
 		Id = "TorreQuedaLivre",
 		Name = "Torre Queda Livre",
-		Description = "Adrenalina pura! Gera $2.2K por ficha.",
+		Description = "Adrenalina pura! Gera $1.32K por ficha.",
 		Cost = 80000,
 		Dependency = "CasaDoTerror",
-		DropValue = 2200,
+		DropValue = 1320,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(255, 159, 67),
 		ButtonOffset = Vector3.new(-32, 1.5, 26),
@@ -1046,10 +1046,10 @@ TycoonConfig.Items = {
 	{
 		Id = "MontanhaRussa",
 		Name = "Mega Montanha-Russa",
-		Description = "A estrela do parque! Gera $5.5K por ficha.",
+		Description = "A estrela do parque! Gera $3.3K por ficha.",
 		Cost = 200000,
 		Dependency = "TorreQuedaLivre",
-		DropValue = 5500,
+		DropValue = 3300,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(238, 82, 83),
 		ButtonOffset = Vector3.new(-14, 1.5, -36),
@@ -1060,10 +1060,10 @@ TycoonConfig.Items = {
 	{
 		Id = "CasteloDoParque",
 		Name = "Castelo Mágico do Parque",
-		Description = "O marco final do parque! Libera o Rebirth.",
+		Description = "O marco final do parque! Gera $7.2K por ficha e libera o Rebirth.",
 		Cost = 500000,
 		Dependency = "MontanhaRussa",
-		DropValue = 12000,
+		DropValue = 7200,
 		DropInterval = 1.4,
 		DropColor = Color3.fromRGB(255, 215, 0),
 		ButtonOffset = Vector3.new(14, 1.5, -34),
@@ -1072,6 +1072,9 @@ TycoonConfig.Items = {
 		AccentColor = Color3.fromRGB(52, 172, 224),
 	},
 }
+
+TycoonConfig.PortalMultiplierDuration = 60
+TycoonConfig.PortalReactivateCost = 10000
 
 TycoonConfig.ItemsById = {} :: { [string]: TycoonItem }
 for _, item in ipairs(TycoonConfig.Items) do
@@ -1592,6 +1595,7 @@ local function addFacadeSign(
 	pad.Parent = bg
 
 	local t1 = Instance.new("TextLabel")
+	t1.Name = "TitleLabel"
 	t1.Size = if subtitle then UDim2.fromScale(1, 0.58) else UDim2.fromScale(1, 1)
 	t1.BackgroundTransparency = 1
 	t1.Text = title
@@ -1602,6 +1606,7 @@ local function addFacadeSign(
 
 	if subtitle then
 		local t2 = Instance.new("TextLabel")
+		t2.Name = "SubtitleLabel"
 		t2.Size = UDim2.fromScale(1, 0.4)
 		t2.Position = UDim2.fromScale(0, 0.6)
 		t2.BackgroundTransparency = 1
@@ -2330,12 +2335,53 @@ function AttractionBuilder.build(
 			Parent = model,
 		})
 		local pe = Instance.new("ParticleEmitter")
+		pe.Name = "PortalParticles"
 		pe.Color = ColorSequence.new(Color3.fromRGB(220, 140, 255), Color3.fromRGB(120, 230, 255))
 		pe.Size = NumberSequence.new(0.45, 0)
 		pe.Lifetime = NumberRange.new(0.8, 1.4)
 		pe.Rate = 18
 		pe.Speed = NumberRange.new(2, 5)
 		pe.Parent = beam
+
+		-- Totem de reativação do Portal 1.5x ($10K por +1 min) ao lado da esteira
+		local ctrlCF = baseCF * CFrame.new(-6.2, 0, 0)
+		makePart({
+			Name = "PortalControlBase",
+			Size = Vector3.new(0.55, 2.0, 2.0),
+			CFrame = ctrlCF * CFrame.new(0, 0.28, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(52, 38, 86),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		makePart({
+			Name = "PortalControlPole",
+			Size = Vector3.new(3.0, 0.48, 0.48),
+			CFrame = ctrlCF * CFrame.new(0, 1.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(185, 165, 235),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		local ctrlOrb = makePart({
+			Name = "PortalControlOrb",
+			Size = Vector3.new(1.25, 1.25, 1.25),
+			CFrame = ctrlCF * CFrame.new(0, 3.45, 0),
+			Color = Color3.fromRGB(220, 130, 255),
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Ball,
+			CanCollide = false,
+			Parent = model,
+		})
+		local reactivatePrompt = Instance.new("ProximityPrompt")
+		reactivatePrompt.Name = "PortalReactivatePrompt"
+		reactivatePrompt.ActionText = "Ativar 1.5x ($10K / 1 min)"
+		reactivatePrompt.ObjectText = "Portal Mágico 1.5x"
+		reactivatePrompt.MaxActivationDistance = 14
+		reactivatePrompt.HoldDuration = 0
+		reactivatePrompt.RequiresLineOfSight = false
+		reactivatePrompt.Enabled = false
+		reactivatePrompt.Parent = ctrlOrb
 
 	-- ------------------------------------------
 	-- 6. CARROSSEL (Cavalinhos arredondados / Capivaras 3D + Ride!)
@@ -5123,6 +5169,8 @@ export type PlotInstance = {
 	VaultCash: number,
 	ConveyorSpeed: number,
 	HasMultiplierPortal: boolean,
+	MultiplierActiveUntil: number,
+	PortalNotifiedExpired: boolean,
 	ActiveDroppers: { [string]: boolean },
 }
 
@@ -5509,6 +5557,8 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			VaultCash = 0,
 			ConveyorSpeed = 14,
 			HasMultiplierPortal = false,
+			MultiplierActiveUntil = 0,
+			PortalNotifiedExpired = true,
 			ActiveDroppers = {},
 		}
 
@@ -5571,9 +5621,76 @@ function PlotManager.clearPlot(plot: PlotInstance)
 	plot.VaultCash = 0
 	plot.ConveyorSpeed = 14
 	plot.HasMultiplierPortal = false
+	plot.MultiplierActiveUntil = 0
+	plot.PortalNotifiedExpired = true
 	plot.Conveyor.Color = Color3.fromRGB(50, 58, 70)
 	plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
 	PlotManager.updateVaultDisplay(plot)
+end
+
+function PlotManager.isMultiplierActive(plot: PlotInstance): boolean
+	return plot.HasMultiplierPortal and plot.MultiplierActiveUntil > os.clock()
+end
+
+function PlotManager.updatePortalVisuals(plot: PlotInstance)
+	local portalModel = plot.BuildsFolder:FindFirstChild("PortalMultiplicador")
+	if not portalModel or not portalModel:IsA("Model") then
+		return
+	end
+	local rem = math.max(0, math.ceil(plot.MultiplierActiveUntil - os.clock()))
+	local active = plot.HasMultiplierPortal and rem > 0
+
+	local beam = portalModel:FindFirstChild("PortalBeam")
+	if beam and beam:IsA("BasePart") then
+		beam.Transparency = if active then 0.48 else 0.92
+		beam.Color = if active then Color3.fromRGB(195, 95, 255) else Color3.fromRGB(70, 62, 85)
+		local pe = beam:FindFirstChildOfClass("ParticleEmitter")
+		if pe then
+			pe.Enabled = active
+		end
+	end
+
+	for _, child in ipairs(portalModel:GetChildren()) do
+		if child:IsA("BasePart") and child.Name == "Orb" then
+			child.Color = if active then Color3.fromRGB(220, 130, 255) else Color3.fromRGB(85, 78, 105)
+		end
+	end
+
+	local crown = portalModel:FindFirstChild("PortalCrown")
+	if crown then
+		for _, sg in ipairs(crown:GetChildren()) do
+			if sg:IsA("SurfaceGui") then
+				local bg = sg:FindFirstChildOfClass("Frame")
+				if bg then
+					local t1 = bg:FindFirstChild("TitleLabel")
+					local t2 = bg:FindFirstChild("SubtitleLabel")
+					if t1 and t1:IsA("TextLabel") then
+						t1.Text = if active then "✨ 1.5x ATIVO ✨" else "💤 1.5x INATIVO"
+						t1.TextColor3 = if active then Color3.fromRGB(255, 230, 110) else Color3.fromRGB(205, 195, 220)
+					end
+					if t2 and t2:IsA("TextLabel") then
+						t2.Text = if active then ("Restam " .. tostring(rem) .. "s") else "Reative: $10K (+1m)"
+					end
+				end
+			end
+		end
+	end
+
+	local ctrlOrb = portalModel:FindFirstChild("PortalControlOrb")
+	if ctrlOrb and ctrlOrb:IsA("BasePart") then
+		ctrlOrb.Color = if active then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(255, 195, 65)
+		local prompt = ctrlOrb:FindFirstChild("PortalReactivatePrompt")
+		if prompt and prompt:IsA("ProximityPrompt") then
+			prompt.Enabled = not active
+		end
+	end
+end
+
+function PlotManager.activateMultiplierPortal(plot: PlotInstance, durationSec: number)
+	plot.HasMultiplierPortal = true
+	plot.MultiplierActiveUntil = os.clock() + durationSec
+	plot.PortalNotifiedExpired = false
+	PlotManager.updatePortalVisuals(plot)
 end
 
 function PlotManager.createButton(plot: PlotInstance, item: TycoonConfig.TycoonItem): Part
@@ -5626,7 +5743,8 @@ end
 function PlotManager.buildItem(
 	plot: PlotInstance,
 	item: TycoonConfig.TycoonItem,
-	skin: TycoonConfig.CustomSkin?
+	skin: TycoonConfig.CustomSkin?,
+	activatePortalNow: boolean?
 ): Vector3?
 	if plot.BuildsFolder:FindFirstChild(item.Id) then
 		return nil
@@ -5638,10 +5756,20 @@ function PlotManager.buildItem(
 		plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
 	elseif item.BuildType == "PortalMultiplicador" then
 		plot.HasMultiplierPortal = true
+		if activatePortalNow == true then
+			plot.MultiplierActiveUntil = os.clock() + TycoonConfig.PortalMultiplierDuration
+			plot.PortalNotifiedExpired = false
+		else
+			plot.MultiplierActiveUntil = 0
+			plot.PortalNotifiedExpired = true
+		end
 	end
 
 	local model, spoutWorldPos = AttractionBuilder.build(plot.Origin, item, skin)
 	model.Parent = plot.BuildsFolder
+	if item.BuildType == "PortalMultiplicador" then
+		PlotManager.updatePortalVisuals(plot)
+	end
 	return spoutWorldPos
 end
 
@@ -6486,6 +6614,7 @@ return StateSync
 -- Controlador principal do Parque de Diversões Tycoon (Plots, Droppers, Coletor, Loja e Rebirth)
 
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
 
@@ -6609,14 +6738,18 @@ local function refreshButtons(plot: PlotManager.PlotInstance, data: DataManager.
 				btn:Destroy()
 
 				local skin = getEquippedSkinForItem(pData, item.Id)
-				local spout = PlotManager.buildItem(plot, item, skin)
+				local spout = PlotManager.buildItem(plot, item, skin, item.BuildType == "PortalMultiplicador")
 				if spout then
 					startDropperLoop(plot, item, spout)
 				end
 
 				local worldBuildPos = (plot.Origin * CFrame.new(item.BuildOffset)).Position
 				BuildEffect:FireClient(owner, worldBuildPos + Vector3.new(0, 4, 0), item.AccentColor)
-				NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
+				if item.BuildType == "PortalMultiplicador" then
+					NotifyPlayer:FireClient(owner, "✨ Portal 1.5x ativo por 1 min! Depois, reative por $10K.", "success")
+				else
+					NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
+				end
 				refreshButtons(plot, pData)
 				StateSync.sync(owner)
 			end)
@@ -6642,7 +6775,7 @@ local function claimPlot(player: Player, plot: PlotManager.PlotInstance)
 	for _, item in ipairs(TycoonConfig.Items) do
 		if data.UnlockedItems[item.Id] then
 			local skin = getEquippedSkinForItem(data, item.Id)
-			local spout = PlotManager.buildItem(plot, item, skin)
+			local spout = PlotManager.buildItem(plot, item, skin, false)
 			if spout then
 				startDropperLoop(plot, item, spout)
 			end
@@ -6692,7 +6825,7 @@ for _, plot in ipairs(plots) do
 			return
 		end
 
-		local portalMult = if plot.HasMultiplierPortal then 1.5 else 1
+		local portalMult = if PlotManager.isMultiplierActive(plot) then 1.5 else 1
 		local earned = math.floor(value * portalMult * StateSync.getCashMultiplier(data))
 		plot.VaultCash += earned
 		PlotManager.updateVaultDisplay(plot)
@@ -6726,6 +6859,67 @@ for _, plot in ipairs(plots) do
 		StateSync.sync(owner)
 	end)
 end
+
+-- Reativação do Portal 1.5x por $10K (+1 minuto)
+ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
+	if prompt.Name ~= "PortalReactivatePrompt" then
+		return
+	end
+	local plot = playerPlots[player]
+	if not plot or not prompt:IsDescendantOf(plot.Model) then
+		NotifyPlayer:FireClient(player, "Apenas o dono deste parque pode ativar o Portal 1.5x!", "error")
+		return
+	end
+	if PlotManager.isMultiplierActive(plot) then
+		local rem = math.max(1, math.ceil(plot.MultiplierActiveUntil - os.clock()))
+		NotifyPlayer:FireClient(player, "O Portal 1.5x já está ativo (" .. tostring(rem) .. "s restantes)!", "info")
+		return
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	local cost = TycoonConfig.PortalReactivateCost
+	if data.Cash < cost then
+		NotifyPlayer:FireClient(
+			player,
+			"Faltam " .. NumberFormat.formatCash(cost - data.Cash) .. " para ativar o Portal 1.5x por 1 min!",
+			"error"
+		)
+		return
+	end
+
+	data.Cash -= cost
+	PlotManager.activateMultiplierPortal(plot, TycoonConfig.PortalMultiplierDuration)
+	local parentPart = prompt.Parent
+	if parentPart and parentPart:IsA("BasePart") then
+		BuildEffect:FireClient(player, parentPart.Position + Vector3.new(0, 2, 0), Color3.fromRGB(195, 95, 255))
+	end
+	StateSync.sync(player)
+	NotifyPlayer:FireClient(player, "✨ Portal 1.5x reativado por 1 minuto!", "success")
+end)
+
+-- Atualiza contagem regressiva e desativação automática do Portal 1.5x a cada 1s
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _, plot in ipairs(plots) do
+			if plot.HasMultiplierPortal then
+				PlotManager.updatePortalVisuals(plot)
+				if not PlotManager.isMultiplierActive(plot) and not plot.PortalNotifiedExpired then
+					plot.PortalNotifiedExpired = true
+					if plot.Owner then
+						NotifyPlayer:FireClient(
+							plot.Owner,
+							"⏱️ O Portal 1.5x desativou! Reative no totem ao lado por $10K (+1 min).",
+							"info"
+						)
+					end
+				end
+			end
+		end
+	end
+end)
 
 -- Loop do Upgrade AutoCollector (coleta a cada 3 segundos)
 task.spawn(function()

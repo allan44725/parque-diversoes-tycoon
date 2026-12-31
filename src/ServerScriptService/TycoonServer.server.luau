@@ -3,6 +3,7 @@
 -- Controlador principal do Parque de Diversões Tycoon (Plots, Droppers, Coletor, Loja e Rebirth)
 
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
 
@@ -126,14 +127,18 @@ local function refreshButtons(plot: PlotManager.PlotInstance, data: DataManager.
 				btn:Destroy()
 
 				local skin = getEquippedSkinForItem(pData, item.Id)
-				local spout = PlotManager.buildItem(plot, item, skin)
+				local spout = PlotManager.buildItem(plot, item, skin, item.BuildType == "PortalMultiplicador")
 				if spout then
 					startDropperLoop(plot, item, spout)
 				end
 
 				local worldBuildPos = (plot.Origin * CFrame.new(item.BuildOffset)).Position
 				BuildEffect:FireClient(owner, worldBuildPos + Vector3.new(0, 4, 0), item.AccentColor)
-				NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
+				if item.BuildType == "PortalMultiplicador" then
+					NotifyPlayer:FireClient(owner, "✨ Portal 1.5x ativo por 1 min! Depois, reative por $10K.", "success")
+				else
+					NotifyPlayer:FireClient(owner, "Construído: " .. item.Name .. "!", "success")
+				end
 				refreshButtons(plot, pData)
 				StateSync.sync(owner)
 			end)
@@ -159,7 +164,7 @@ local function claimPlot(player: Player, plot: PlotManager.PlotInstance)
 	for _, item in ipairs(TycoonConfig.Items) do
 		if data.UnlockedItems[item.Id] then
 			local skin = getEquippedSkinForItem(data, item.Id)
-			local spout = PlotManager.buildItem(plot, item, skin)
+			local spout = PlotManager.buildItem(plot, item, skin, false)
 			if spout then
 				startDropperLoop(plot, item, spout)
 			end
@@ -209,7 +214,7 @@ for _, plot in ipairs(plots) do
 			return
 		end
 
-		local portalMult = if plot.HasMultiplierPortal then 1.5 else 1
+		local portalMult = if PlotManager.isMultiplierActive(plot) then 1.5 else 1
 		local earned = math.floor(value * portalMult * StateSync.getCashMultiplier(data))
 		plot.VaultCash += earned
 		PlotManager.updateVaultDisplay(plot)
@@ -243,6 +248,67 @@ for _, plot in ipairs(plots) do
 		StateSync.sync(owner)
 	end)
 end
+
+-- Reativação do Portal 1.5x por $10K (+1 minuto)
+ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
+	if prompt.Name ~= "PortalReactivatePrompt" then
+		return
+	end
+	local plot = playerPlots[player]
+	if not plot or not prompt:IsDescendantOf(plot.Model) then
+		NotifyPlayer:FireClient(player, "Apenas o dono deste parque pode ativar o Portal 1.5x!", "error")
+		return
+	end
+	if PlotManager.isMultiplierActive(plot) then
+		local rem = math.max(1, math.ceil(plot.MultiplierActiveUntil - os.clock()))
+		NotifyPlayer:FireClient(player, "O Portal 1.5x já está ativo (" .. tostring(rem) .. "s restantes)!", "info")
+		return
+	end
+	local data = DataManager.getData(player)
+	if not data then
+		return
+	end
+	local cost = TycoonConfig.PortalReactivateCost
+	if data.Cash < cost then
+		NotifyPlayer:FireClient(
+			player,
+			"Faltam " .. NumberFormat.formatCash(cost - data.Cash) .. " para ativar o Portal 1.5x por 1 min!",
+			"error"
+		)
+		return
+	end
+
+	data.Cash -= cost
+	PlotManager.activateMultiplierPortal(plot, TycoonConfig.PortalMultiplierDuration)
+	local parentPart = prompt.Parent
+	if parentPart and parentPart:IsA("BasePart") then
+		BuildEffect:FireClient(player, parentPart.Position + Vector3.new(0, 2, 0), Color3.fromRGB(195, 95, 255))
+	end
+	StateSync.sync(player)
+	NotifyPlayer:FireClient(player, "✨ Portal 1.5x reativado por 1 minuto!", "success")
+end)
+
+-- Atualiza contagem regressiva e desativação automática do Portal 1.5x a cada 1s
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _, plot in ipairs(plots) do
+			if plot.HasMultiplierPortal then
+				PlotManager.updatePortalVisuals(plot)
+				if not PlotManager.isMultiplierActive(plot) and not plot.PortalNotifiedExpired then
+					plot.PortalNotifiedExpired = true
+					if plot.Owner then
+						NotifyPlayer:FireClient(
+							plot.Owner,
+							"⏱️ O Portal 1.5x desativou! Reative no totem ao lado por $10K (+1 min).",
+							"info"
+						)
+					end
+				end
+			end
+		end
+	end
+end)
 
 -- Loop do Upgrade AutoCollector (coleta a cada 3 segundos)
 task.spawn(function()

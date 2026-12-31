@@ -111,10 +111,10 @@ TycoonConfig.Items = {
 	{
 		Id = "Carrossel",
 		Name = "Carrossel Clássico",
-		Description = "Brinquedo giratório que gera $85 por ficha.",
+		Description = "Brinquedo giratório que gera $51 por ficha.",
 		Cost = 1200,
 		Dependency = "MelhoriaEsteira",
-		DropValue = 85,
+		DropValue = 51,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(84, 160, 255),
 		ButtonOffset = Vector3.new(16, 1.5, 28),
@@ -125,10 +125,10 @@ TycoonConfig.Items = {
 	{
 		Id = "BateBate",
 		Name = "Pista Bate-Bate",
-		Description = "Carrinhos elétricos que geram $180 por ficha.",
+		Description = "Carrinhos elétricos que geram $108 por ficha.",
 		Cost = 3000,
 		Dependency = "Carrossel",
-		DropValue = 180,
+		DropValue = 108,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
 		ButtonOffset = Vector3.new(16, 1.5, 0),
@@ -139,7 +139,7 @@ TycoonConfig.Items = {
 	{
 		Id = "PortalMultiplicador",
 		Name = "Portal Mágico (1.5x)",
-		Description = "Multiplica em 1.5x todas as fichas que passam pela esteira!",
+		Description = "Ativa 1.5x na esteira por 1 min! Depois, reative por $10K para +1 min.",
 		Cost = 6500,
 		Dependency = "BateBate",
 		DropValue = nil,
@@ -153,10 +153,10 @@ TycoonConfig.Items = {
 	{
 		Id = "RodaGigante",
 		Name = "Roda-Gigante Panorâmica",
-		Description = "Atração gigante que gera $420 por ficha.",
+		Description = "Atração gigante que gera $252 por ficha.",
 		Cost = 15000,
 		Dependency = "PortalMultiplicador",
-		DropValue = 420,
+		DropValue = 252,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(46, 204, 113),
 		ButtonOffset = Vector3.new(-22, 1.5, -18),
@@ -167,10 +167,10 @@ TycoonConfig.Items = {
 	{
 		Id = "CasaDoTerror",
 		Name = "Casa do Terror",
-		Description = "Mansão assombrada que gera $950 por ficha.",
+		Description = "Mansão assombrada que gera $570 por ficha.",
 		Cost = 35000,
 		Dependency = "RodaGigante",
-		DropValue = 950,
+		DropValue = 570,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(142, 68, 173),
 		ButtonOffset = Vector3.new(24, 1.5, -24),
@@ -181,10 +181,10 @@ TycoonConfig.Items = {
 	{
 		Id = "TorreQuedaLivre",
 		Name = "Torre Queda Livre",
-		Description = "Adrenalina pura! Gera $2.2K por ficha.",
+		Description = "Adrenalina pura! Gera $1.32K por ficha.",
 		Cost = 80000,
 		Dependency = "CasaDoTerror",
-		DropValue = 2200,
+		DropValue = 1320,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(255, 159, 67),
 		ButtonOffset = Vector3.new(-32, 1.5, 26),
@@ -195,10 +195,10 @@ TycoonConfig.Items = {
 	{
 		Id = "MontanhaRussa",
 		Name = "Mega Montanha-Russa",
-		Description = "A estrela do parque! Gera $5.5K por ficha.",
+		Description = "A estrela do parque! Gera $3.3K por ficha.",
 		Cost = 200000,
 		Dependency = "TorreQuedaLivre",
-		DropValue = 5500,
+		DropValue = 3300,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(238, 82, 83),
 		ButtonOffset = Vector3.new(-14, 1.5, -36),
@@ -209,10 +209,10 @@ TycoonConfig.Items = {
 	{
 		Id = "CasteloDoParque",
 		Name = "Castelo Mágico do Parque",
-		Description = "O marco final do parque! Libera o Rebirth.",
+		Description = "O marco final do parque! Gera $7.2K por ficha e libera o Rebirth.",
 		Cost = 500000,
 		Dependency = "MontanhaRussa",
-		DropValue = 12000,
+		DropValue = 7200,
 		DropInterval = 1.4,
 		DropColor = Color3.fromRGB(255, 215, 0),
 		ButtonOffset = Vector3.new(14, 1.5, -34),
@@ -221,6 +221,9 @@ TycoonConfig.Items = {
 		AccentColor = Color3.fromRGB(52, 172, 224),
 	},
 }
+
+TycoonConfig.PortalMultiplierDuration = 60
+TycoonConfig.PortalReactivateCost = 10000
 
 TycoonConfig.ItemsById = {} :: { [string]: TycoonItem }
 for _, item in ipairs(TycoonConfig.Items) do

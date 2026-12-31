@@ -28,6 +28,8 @@ export type PlotInstance = {
 	VaultCash: number,
 	ConveyorSpeed: number,
 	HasMultiplierPortal: boolean,
+	MultiplierActiveUntil: number,
+	PortalNotifiedExpired: boolean,
 	ActiveDroppers: { [string]: boolean },
 }
 
@@ -414,6 +416,8 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			VaultCash = 0,
 			ConveyorSpeed = 14,
 			HasMultiplierPortal = false,
+			MultiplierActiveUntil = 0,
+			PortalNotifiedExpired = true,
 			ActiveDroppers = {},
 		}
 
@@ -476,9 +480,76 @@ function PlotManager.clearPlot(plot: PlotInstance)
 	plot.VaultCash = 0
 	plot.ConveyorSpeed = 14
 	plot.HasMultiplierPortal = false
+	plot.MultiplierActiveUntil = 0
+	plot.PortalNotifiedExpired = true
 	plot.Conveyor.Color = Color3.fromRGB(50, 58, 70)
 	plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
 	PlotManager.updateVaultDisplay(plot)
+end
+
+function PlotManager.isMultiplierActive(plot: PlotInstance): boolean
+	return plot.HasMultiplierPortal and plot.MultiplierActiveUntil > os.clock()
+end
+
+function PlotManager.updatePortalVisuals(plot: PlotInstance)
+	local portalModel = plot.BuildsFolder:FindFirstChild("PortalMultiplicador")
+	if not portalModel or not portalModel:IsA("Model") then
+		return
+	end
+	local rem = math.max(0, math.ceil(plot.MultiplierActiveUntil - os.clock()))
+	local active = plot.HasMultiplierPortal and rem > 0
+
+	local beam = portalModel:FindFirstChild("PortalBeam")
+	if beam and beam:IsA("BasePart") then
+		beam.Transparency = if active then 0.48 else 0.92
+		beam.Color = if active then Color3.fromRGB(195, 95, 255) else Color3.fromRGB(70, 62, 85)
+		local pe = beam:FindFirstChildOfClass("ParticleEmitter")
+		if pe then
+			pe.Enabled = active
+		end
+	end
+
+	for _, child in ipairs(portalModel:GetChildren()) do
+		if child:IsA("BasePart") and child.Name == "Orb" then
+			child.Color = if active then Color3.fromRGB(220, 130, 255) else Color3.fromRGB(85, 78, 105)
+		end
+	end
+
+	local crown = portalModel:FindFirstChild("PortalCrown")
+	if crown then
+		for _, sg in ipairs(crown:GetChildren()) do
+			if sg:IsA("SurfaceGui") then
+				local bg = sg:FindFirstChildOfClass("Frame")
+				if bg then
+					local t1 = bg:FindFirstChild("TitleLabel")
+					local t2 = bg:FindFirstChild("SubtitleLabel")
+					if t1 and t1:IsA("TextLabel") then
+						t1.Text = if active then "✨ 1.5x ATIVO ✨" else "💤 1.5x INATIVO"
+						t1.TextColor3 = if active then Color3.fromRGB(255, 230, 110) else Color3.fromRGB(205, 195, 220)
+					end
+					if t2 and t2:IsA("TextLabel") then
+						t2.Text = if active then ("Restam " .. tostring(rem) .. "s") else "Reative: $10K (+1m)"
+					end
+				end
+			end
+		end
+	end
+
+	local ctrlOrb = portalModel:FindFirstChild("PortalControlOrb")
+	if ctrlOrb and ctrlOrb:IsA("BasePart") then
+		ctrlOrb.Color = if active then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(255, 195, 65)
+		local prompt = ctrlOrb:FindFirstChild("PortalReactivatePrompt")
+		if prompt and prompt:IsA("ProximityPrompt") then
+			prompt.Enabled = not active
+		end
+	end
+end
+
+function PlotManager.activateMultiplierPortal(plot: PlotInstance, durationSec: number)
+	plot.HasMultiplierPortal = true
+	plot.MultiplierActiveUntil = os.clock() + durationSec
+	plot.PortalNotifiedExpired = false
+	PlotManager.updatePortalVisuals(plot)
 end
 
 function PlotManager.createButton(plot: PlotInstance, item: TycoonConfig.TycoonItem): Part
@@ -531,7 +602,8 @@ end
 function PlotManager.buildItem(
 	plot: PlotInstance,
 	item: TycoonConfig.TycoonItem,
-	skin: TycoonConfig.CustomSkin?
+	skin: TycoonConfig.CustomSkin?,
+	activatePortalNow: boolean?
 ): Vector3?
 	if plot.BuildsFolder:FindFirstChild(item.Id) then
 		return nil
@@ -543,10 +615,20 @@ function PlotManager.buildItem(
 		plot.Conveyor.AssemblyLinearVelocity = plot.Conveyor.CFrame.LookVector * -plot.ConveyorSpeed
 	elseif item.BuildType == "PortalMultiplicador" then
 		plot.HasMultiplierPortal = true
+		if activatePortalNow == true then
+			plot.MultiplierActiveUntil = os.clock() + TycoonConfig.PortalMultiplierDuration
+			plot.PortalNotifiedExpired = false
+		else
+			plot.MultiplierActiveUntil = 0
+			plot.PortalNotifiedExpired = true
+		end
 	end
 
 	local model, spoutWorldPos = AttractionBuilder.build(plot.Origin, item, skin)
 	model.Parent = plot.BuildsFolder
+	if item.BuildType == "PortalMultiplicador" then
+		PlotManager.updatePortalVisuals(plot)
+	end
 	return spoutWorldPos
 end
 

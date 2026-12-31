@@ -132,7 +132,7 @@ TycoonConfig.Items = {
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
 		ButtonOffset = Vector3.new(16, 1.5, 0),
-		BuildOffset = Vector3.new(38, 1, -2),
+		BuildOffset = Vector3.new(41, 1, 2),
 		BuildType = "BateBate",
 		AccentColor = Color3.fromRGB(230, 126, 34),
 	},

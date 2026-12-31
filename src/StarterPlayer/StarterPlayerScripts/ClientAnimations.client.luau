@@ -170,6 +170,8 @@ type CoasterCache = {
 }
 type BumperCache = {
 	Origin: CFrame,
+	Rx: number,
+	Rz: number,
 	Cars: { { Model: Model, Phase: number, IsUFO: boolean } },
 }
 
@@ -393,7 +395,12 @@ local function registerBumper(inst: Instance)
 	if not pivot or not carsFolder or not inst.Parent then
 		return
 	end
-	local cache: BumperCache = { Origin = pivot.CFrame, Cars = {} }
+	local cache: BumperCache = {
+		Origin = pivot.CFrame,
+		Rx = (inst:GetAttribute("TrackRx") :: number?) or 10.6,
+		Rz = (inst:GetAttribute("TrackRz") :: number?) or 6.8,
+		Cars = {},
+	}
 	bumpers[inst] = cache
 
 	for i = 1, 4 do
@@ -402,11 +409,11 @@ local function registerBumper(inst: Instance)
 			if not car or not inst.Parent or bumpers[inst] ~= cache then
 				return
 			end
+			local core = car:WaitForChild("Core", 10) :: BasePart?
 			car:WaitForChild("RideSeat", 10)
 			waitForStableChildren(car, 0.8)
-			local primary = (car:FindFirstChild("Disc") or car:FindFirstChild("Bumper") or car.PrimaryPart) :: BasePart?
-			if primary and not car.PrimaryPart then
-				car.PrimaryPart = primary
+			if core and not car.PrimaryPart then
+				car.PrimaryPart = core
 			end
 			if car.PrimaryPart and bumpers[inst] == cache then
 				table.insert(cache.Cars, {
@@ -606,14 +613,13 @@ RunService.RenderStepped:Connect(function()
 		end
 		for _, car in ipairs(cache.Cars) do
 			if car.Model.Parent and car.Model.PrimaryPart then
-				local a = t * 0.95 + car.Phase
+				local a = t * 0.88 + car.Phase
 				local aNext = a + 0.08
-				local yOff = if car.IsUFO then (0.55 + math.sin(t * 3 + car.Phase) * 0.25) else -0.35
-				local pos = cache.Origin * Vector3.new(math.cos(a) * 6.5, yOff, math.sin(a * 2) * 3.8)
-				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * 6.5, yOff, math.sin(aNext * 2) * 3.8)
+				local yOff = if car.IsUFO then (0.3 + math.sin(t * 3 + car.Phase) * 0.25) else 0
+				local pos = cache.Origin * Vector3.new(math.cos(a) * cache.Rx, yOff, math.sin(a * 2) * cache.Rz)
+				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * cache.Rx, yOff, math.sin(aNext * 2) * cache.Rz)
 				local look = CFrame.lookAt(pos, nxt)
-				-- Ambos os modelos (Bate-Bate e OVNI) usam Cylinder horizontal como PrimaryPart
-				car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
+				car.Model:PivotTo(look)
 			end
 		end
 	end

@@ -983,7 +983,7 @@ TycoonConfig.Items = {
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
 		ButtonOffset = Vector3.new(16, 1.5, 0),
-		BuildOffset = Vector3.new(38, 1, -2),
+		BuildOffset = Vector3.new(41, 1, 2),
 		BuildType = "BateBate",
 		AccentColor = Color3.fromRGB(230, 126, 34),
 	},
@@ -2524,39 +2524,57 @@ function AttractionBuilder.build(
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, roofA)
 
 	-- ------------------------------------------
-	-- 7. PISTA BATE-BATE (Arena arredondada + Carrinhos esculpidos / OVNIs + Ride!)
+	-- 7. PISTA BATE-BATE (Ringue amplo elevado 30x22 + Carros Esportivos 3D / OVNIs + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "BateBate" then
 		local isUFO = effect == "UFO"
 		local accent = if isUFO then Color3.fromRGB(46, 255, 130) else item.AccentColor
-		local roofCol = if isUFO then Color3.fromRGB(58, 28, 120) else Color3.fromRGB(42, 48, 66)
+		local roofCol = if isUFO then Color3.fromRGB(58, 28, 120) else Color3.fromRGB(36, 42, 58)
+		local floorTopY = 1.75 -- Bem acima do ParkFloor (world Y = 2.75 vs 1.325)
 
-		-- Arena oval/arredondada
+		-- Base elevada com moldura + degrau de entrada (nunca abaixo do solo!)
+		makePart({
+			Name = "ArenaPlinth",
+			Size = Vector3.new(31.2, 0.9, 23.2),
+			CFrame = baseCF * CFrame.new(0, 0.75, 0),
+			Color = Color3.fromRGB(56, 62, 76),
+			Material = Enum.Material.Concrete,
+			Parent = model,
+		})
+		makePart({
+			Name = "EntryStep",
+			Size = Vector3.new(1.6, 0.55, 7.0),
+			CFrame = baseCF * CFrame.new(-16.1, 0.55, 0),
+			Color = Color3.fromRGB(92, 100, 118),
+			Material = Enum.Material.Concrete,
+			Parent = model,
+		})
+		-- Piso metálico da pista (30 x 22)
 		makePart({
 			Name = "ArenaFloor",
-			Size = Vector3.new(15.6, 0.8, 13.6),
-			CFrame = baseCF * CFrame.new(0, 0.4, 0),
-			Color = if isUFO then Color3.fromRGB(22, 20, 42) else Color3.fromRGB(46, 52, 62),
+			Size = Vector3.new(29.8, 0.55, 21.8),
+			CFrame = baseCF * CFrame.new(0, floorTopY - 0.275, 0),
+			Color = if isUFO then Color3.fromRGB(22, 20, 42) else Color3.fromRGB(54, 62, 74),
 			Material = Enum.Material.DiamondPlate,
 			Parent = model,
 		})
-		for _, sx in ipairs({ -6.8, 6.8 }) do
-			makePart({
-				Name = "ArenaEnd",
-				Size = Vector3.new(0.8, 13.6, 13.6),
-				CFrame = baseCF * CFrame.new(sx, 0.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
-				Color = if isUFO then Color3.fromRGB(22, 20, 42) else Color3.fromRGB(46, 52, 62),
-				Material = Enum.Material.DiamondPlate,
-				Shape = Enum.PartType.Cylinder,
-				Parent = model,
-			})
-		end
-		-- Muretas acolchoadas arredondadas nas extremidades
+		-- Faixa decorativa central neon na pista
+		makePart({
+			Name = "TrackLineOuter",
+			Size = Vector3.new(25.0, 0.08, 17.0),
+			CFrame = baseCF * CFrame.new(0, floorTopY + 0.02, 0),
+			Color = if isUFO then Color3.fromRGB(140, 82, 255) else Color3.fromRGB(255, 220, 80),
+			Material = Enum.Material.Neon,
+			Transparency = 0.65,
+			CanCollide = false,
+			Parent = model,
+		})
+		-- Muretas acolchoadas ao redor de todo o ringue (30 x 22)
 		for i, w in ipairs({
-			{ Vector3.new(14.5, 1.5, 1.0), Vector3.new(0, 1.2, 6.9) },
-			{ Vector3.new(14.5, 1.5, 1.0), Vector3.new(0, 1.2, -6.9) },
-			{ Vector3.new(1.0, 1.5, 12.6), Vector3.new(-10.2, 1.2, 0) },
-			{ Vector3.new(1.0, 1.5, 12.6), Vector3.new(10.2, 1.2, 0) },
+			{ Vector3.new(30.4, 1.35, 1.0), Vector3.new(0, floorTopY + 0.68, 11.0) },
+			{ Vector3.new(30.4, 1.35, 1.0), Vector3.new(0, floorTopY + 0.68, -11.0) },
+			{ Vector3.new(1.0, 1.35, 21.0), Vector3.new(-15.0, floorTopY + 0.68, 0) },
+			{ Vector3.new(1.0, 1.35, 21.0), Vector3.new(15.0, floorTopY + 0.68, 0) },
 		}) do
 			makePart({
 				Name = "Wall_" .. tostring(i),
@@ -2567,39 +2585,40 @@ function AttractionBuilder.build(
 				Parent = model,
 			})
 		end
-		for _, sx in ipairs({ -9.4, 9.4 }) do
-			for _, sz in ipairs({ -6.4, 6.4 }) do
+		-- 6 pilares metálicos (3 de cada lado)
+		for _, sx in ipairs({ -14.4, 0, 14.4 }) do
+			for _, sz in ipairs({ -10.6, 10.6 }) do
 				makePart({
 					Name = "Pillar",
-					Size = Vector3.new(8.8, 0.9, 0.9),
-					CFrame = baseCF * CFrame.new(sx, 5.0, sz) * CFrame.Angles(0, 0, math.rad(90)),
-					Color = Color3.fromRGB(195, 205, 220),
+					Size = Vector3.new(10.0, 0.95, 0.95),
+					CFrame = baseCF * CFrame.new(sx, floorTopY + 5.0, sz) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(205, 214, 228),
 					Material = Enum.Material.Metal,
 					Shape = Enum.PartType.Cylinder,
 					Parent = model,
 				})
 			end
 		end
-		-- Cobertura inclinada (telhado chanfrado em WedgeParts em vez de laje quadrada)
+		-- Cobertura ampla inclinada (31.6 x 23.6) com friso neon
 		makeWedge({
 			Name = "CanopyF",
-			Size = Vector3.new(21.4, 2.2, 7.8),
-			CFrame = baseCF * CFrame.new(0, 10.4, 3.9) * CFrame.Angles(0, math.rad(180), 0),
+			Size = Vector3.new(31.6, 2.5, 11.8),
+			CFrame = baseCF * CFrame.new(0, floorTopY + 11.2, 5.9) * CFrame.Angles(0, math.rad(180), 0),
 			Color = roofCol,
 			Parent = model,
 		})
 		makeWedge({
 			Name = "CanopyB",
-			Size = Vector3.new(21.4, 2.2, 7.8),
-			CFrame = baseCF * CFrame.new(0, 10.4, -3.9),
+			Size = Vector3.new(31.6, 2.5, 11.8),
+			CFrame = baseCF * CFrame.new(0, floorTopY + 11.2, -5.9),
 			Color = roofCol,
 			Parent = model,
 		})
-		for _, sz in ipairs({ -7.9, 7.9 }) do
+		for _, sz in ipairs({ -11.9, 11.9 }) do
 			makePart({
 				Name = "NeonTrim",
-				Size = Vector3.new(21.6, 0.5, 0.45),
-				CFrame = baseCF * CFrame.new(0, 9.4, sz),
+				Size = Vector3.new(31.8, 0.55, 0.5),
+				CFrame = baseCF * CFrame.new(0, floorTopY + 10.1, sz),
 				Color = if isUFO then Color3.fromRGB(140, 82, 255) else Color3.fromRGB(255, 220, 80),
 				Material = Enum.Material.Neon,
 				Parent = model,
@@ -2607,44 +2626,51 @@ function AttractionBuilder.build(
 		end
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.6, 1.9, 0.4),
-			CFrame = baseCF * CFrame.new(-10.8, 10.5, 0) * CFrame.Angles(0, math.rad(-90), 0),
+			Size = Vector3.new(12.8, 2.1, 0.45),
+			CFrame = baseCF * CFrame.new(-15.9, floorTopY + 11.2, 0) * CFrame.Angles(0, math.rad(-90), 0),
 			Color = accent,
 			Parent = model,
 		})
-		addFacadeSign(sign, Enum.NormalId.Front, if isUFO then "OVNI ARENA" else "BATE-BATE", subText, roofCol, accent)
+		addFacadeSign(sign, Enum.NormalId.Front, if isUFO then "OVNI ARENA" else "BATE-BATE GT", subText, roofCol, accent)
 
-		makePivot(model, "Pivot", baseCF * CFrame.new(0, 1.6, 0))
+		-- Pivot exatamente na superfície do piso da pista!
+		makePivot(model, "Pivot", baseCF * CFrame.new(0, floorTopY, 0))
+		model:SetAttribute("TrackRx", 10.6)
+		model:SetAttribute("TrackRz", 6.8)
+
 		local carsFolder = Instance.new("Folder")
 		carsFolder.Name = "CarsFolder"
 		carsFolder.Parent = model
 
-		local carColors = {
-			Color3.fromRGB(231, 76, 60),
-			Color3.fromRGB(52, 152, 219),
-			Color3.fromRGB(241, 196, 15),
-			Color3.fromRGB(155, 89, 182),
+		local carPalettes = {
+			{ Body = Color3.fromRGB(230, 42, 42), Stripe = Color3.fromRGB(255, 255, 255) }, -- Vermelho Ferrari
+			{ Body = Color3.fromRGB(32, 138, 245), Stripe = Color3.fromRGB(255, 230, 90) }, -- Azul Turbo
+			{ Body = Color3.fromRGB(255, 200, 22), Stripe = Color3.fromRGB(28, 30, 38) }, -- Amarelo GT
+			{ Body = Color3.fromRGB(38, 215, 115), Stripe = Color3.fromRGB(255, 255, 255) }, -- Verde Neon
 		}
 		for i = 1, 4 do
 			local car = Instance.new("Model")
 			car.Name = "Car_" .. tostring(i)
 			car.Parent = carsFolder
 
+			local carBaseCF = baseCF * CFrame.new(0, floorTopY, 0)
+			local core = makePivot(car, "Core", carBaseCF)
+			car.PrimaryPart = core
+
 			if isUFO then
-				local disc = makePart({
+				makePart({
 					Name = "Disc",
-					Size = Vector3.new(0.85, 3.8, 3.8),
-					CFrame = baseCF * CFrame.new(0, 2.0, 0) * CFrame.Angles(0, 0, math.rad(90)),
+					Size = Vector3.new(0.85, 4.4, 4.4),
+					CFrame = carBaseCF * CFrame.new(0, 1.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = Color3.fromRGB(46, 255, 130),
 					Material = Enum.Material.Neon,
 					Shape = Enum.PartType.Cylinder,
 					Parent = car,
 				})
-				car.PrimaryPart = disc
 				makePart({
 					Name = "Dome",
-					Size = Vector3.new(2.1, 1.85, 2.1),
-					CFrame = baseCF * CFrame.new(0, 2.6, 0),
+					Size = Vector3.new(2.3, 1.9, 2.3),
+					CFrame = carBaseCF * CFrame.new(0, 1.95, 0),
 					Color = Color3.fromRGB(185, 130, 255),
 					Material = Enum.Material.Glass,
 					Transparency = 0.35,
@@ -2654,79 +2680,161 @@ function AttractionBuilder.build(
 				makeSeat({
 					Name = "RideSeat",
 					Size = Vector3.new(1.5, 0.35, 1.5),
-					CFrame = baseCF * CFrame.new(0, 2.4, 0),
+					CFrame = carBaseCF * CFrame.new(0, 1.65, 0),
 					Color = Color3.fromRGB(245, 245, 245),
 					Parent = car,
 				})
 			else
-				local bumper = makePart({
-					Name = "Bumper",
-					Size = Vector3.new(0.75, 3.1, 3.1),
-					CFrame = baseCF * CFrame.new(0, 1.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
-					Color = Color3.fromRGB(32, 36, 44),
-					Material = Enum.Material.Slate,
-					Shape = Enum.PartType.Cylinder,
-					Parent = car,
-				})
-				car.PrimaryPart = bumper
+				local pal = carPalettes[i]
+				-- Para-choque emborrachado esportivo (base do bate-bate, acima do piso!)
 				makePart({
-					Name = "Body",
-					Size = Vector3.new(2.2, 1.05, 2.6),
-					CFrame = baseCF * CFrame.new(0, 1.75, 0),
-					Color = carColors[i],
-					Shape = Enum.PartType.Ball,
+					Name = "BumperRing",
+					Size = Vector3.new(3.15, 0.55, 5.25),
+					CFrame = carBaseCF * CFrame.new(0, 0.55, 0),
+					Color = Color3.fromRGB(26, 30, 38),
+					Material = Enum.Material.Slate,
 					Parent = car,
 				})
+				-- 4 rodas esportivas apoiadas exatamente sobre o piso (raio 0.45 -> centro Y = 0.45)
+				for _, wx in ipairs({ -1.48, 1.48 }) do
+					for _, wz in ipairs({ -1.45, 1.45 }) do
+						makePart({
+							Name = "Wheel",
+							Size = Vector3.new(0.45, 0.9, 0.9),
+							CFrame = carBaseCF * CFrame.new(wx, 0.45, wz),
+							Color = Color3.fromRGB(22, 24, 30),
+							Material = Enum.Material.Slate,
+							Shape = Enum.PartType.Cylinder,
+							Parent = car,
+						})
+						makePart({
+							Name = "Rim",
+							Size = Vector3.new(0.48, 0.52, 0.52),
+							CFrame = carBaseCF * CFrame.new(wx, 0.45, wz),
+							Color = Color3.fromRGB(225, 232, 242),
+							Material = Enum.Material.Metal,
+							Shape = Enum.PartType.Cylinder,
+							Parent = car,
+						})
+					end
+				end
+				-- Carroceria esportiva baixa e larga
+				makePart({
+					Name = "Chassis",
+					Size = Vector3.new(2.75, 0.85, 3.6),
+					CFrame = carBaseCF * CFrame.new(0, 1.05, 0.45),
+					Color = pal.Body,
+					Material = Enum.Material.SmoothPlastic,
+					Parent = car,
+				})
+				-- Capô aerodinâmico inclinado (-Z é a frente!)
+				makeWedge({
+					Name = "AeroHood",
+					Size = Vector3.new(2.65, 0.78, 1.85),
+					CFrame = carBaseCF * CFrame.new(0, 1.05, -2.1),
+					Color = pal.Body,
+					Parent = car,
+				})
+				-- Faixa de corrida central
+				makePart({
+					Name = "RacingStripe",
+					Size = Vector3.new(0.55, 0.08, 3.55),
+					CFrame = carBaseCF * CFrame.new(0, 1.5, 0.42),
+					Color = pal.Stripe,
+					CanCollide = false,
+					Parent = car,
+				})
+				-- Para-brisa esportivo inclinado
 				makeWedge({
 					Name = "Windshield",
-					Size = Vector3.new(1.5, 0.65, 0.7),
-					CFrame = baseCF * CFrame.new(0, 2.32, -0.55),
-					Color = Color3.fromRGB(180, 235, 255),
+					Size = Vector3.new(2.35, 0.72, 1.05),
+					CFrame = carBaseCF * CFrame.new(0, 1.82, -0.75),
+					Color = Color3.fromRGB(165, 230, 255),
 					Material = Enum.Material.Glass,
-					Transparency = 0.35,
+					Transparency = 0.3,
 					Parent = car,
 				})
-				for _, hx in ipairs({ -0.65, 0.65 }) do
-					makePart({
-						Name = "Headlight",
-						Size = Vector3.new(0.35, 0.35, 0.35),
-						CFrame = baseCF * CFrame.new(hx, 1.8, -1.25),
-						Color = Color3.fromRGB(255, 245, 165),
-						Material = Enum.Material.Neon,
-						Shape = Enum.PartType.Ball,
-						Parent = car,
-					})
-				end
+				-- Volante + Assento do piloto
 				makePart({
-					Name = "SparkPole",
-					Size = Vector3.new(7.4, 0.16, 0.16),
-					CFrame = baseCF * CFrame.new(0, 5.4, 1.15) * CFrame.Angles(0, 0, math.rad(90)),
-					Color = Color3.fromRGB(220, 225, 235),
-					Material = Enum.Material.Metal,
+					Name = "SteeringWheel",
+					Size = Vector3.new(0.18, 0.65, 0.65),
+					CFrame = carBaseCF * CFrame.new(0, 1.55, -0.35) * CFrame.Angles(0, math.rad(90), 0),
+					Color = Color3.fromRGB(34, 38, 46),
 					Shape = Enum.PartType.Cylinder,
+					CanCollide = false,
 					Parent = car,
 				})
 				makeSeat({
 					Name = "RideSeat",
-					Size = Vector3.new(1.4, 0.35, 1.4),
-					CFrame = baseCF * CFrame.new(0, 2.0, 0.15),
-					Color = Color3.fromRGB(245, 245, 245),
+					Size = Vector3.new(1.65, 0.35, 1.6),
+					CFrame = carBaseCF * CFrame.new(0, 1.38, 0.45),
+					Color = Color3.fromRGB(36, 40, 50),
+					Parent = car,
+				})
+				-- Faróis dianteiros LED + lanternas traseiras vermelhas
+				for _, hx in ipairs({ -0.88, 0.88 }) do
+					makePart({
+						Name = "Headlight",
+						Size = Vector3.new(0.52, 0.24, 0.24),
+						CFrame = carBaseCF * CFrame.new(hx, 0.92, -2.85),
+						Color = Color3.fromRGB(255, 250, 185),
+						Material = Enum.Material.Neon,
+						CanCollide = false,
+						Parent = car,
+					})
+					makePart({
+						Name = "Taillight",
+						Size = Vector3.new(0.62, 0.24, 0.2),
+						CFrame = carBaseCF * CFrame.new(hx, 1.12, 2.3),
+						Color = Color3.fromRGB(255, 45, 55),
+						Material = Enum.Material.Neon,
+						CanCollide = false,
+						Parent = car,
+					})
+				end
+				-- Aerofólio traseiro GT com suportes duplos
+				for _, sx in ipairs({ -0.95, 0.95 }) do
+					makePart({
+						Name = "SpoilerStrut",
+						Size = Vector3.new(0.18, 0.85, 0.35),
+						CFrame = carBaseCF * CFrame.new(sx, 1.75, 2.05),
+						Color = Color3.fromRGB(30, 34, 42),
+						Material = Enum.Material.Metal,
+						Parent = car,
+					})
+				end
+				makePart({
+					Name = "SpoilerWing",
+					Size = Vector3.new(2.85, 0.18, 0.78),
+					CFrame = carBaseCF * CFrame.new(0, 2.18, 2.15),
+					Color = pal.Body,
+					Parent = car,
+				})
+				-- Haste elétrica cromada até o teto
+				makePart({
+					Name = "SparkPole",
+					Size = Vector3.new(7.8, 0.16, 0.16),
+					CFrame = carBaseCF * CFrame.new(0, 5.2, 2.25) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(220, 226, 238),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					CanCollide = false,
 					Parent = car,
 				})
 			end
 		end
 
-		local rideTitle = if isUFO then "Arena OVNI" else "Pista Bate-Bate"
+		local rideTitle = if isUFO then "Arena OVNI" else "Pista Bate-Bate GT"
 		addInteractionPost(
 			model,
-			baseCF * CFrame.new(-11.4, 0, 0),
+			baseCF * CFrame.new(-16.8, 0, 0),
 			accent,
-			if isUFO then "Pilotar OVNI" else "Dirigir Bate-Bate",
+			if isUFO then "Pilotar OVNI" else "Dirigir Carro Esportivo",
 			rideTitle,
 			"Ride",
 			item.Id,
 			{ RideTitle = rideTitle },
-			Vector3.new(0, 0, 2.4)
+			Vector3.new(0, 0, 2.8)
 		)
 
 		CollectionService:AddTag(model, "Anim_BumperCars")
@@ -7688,6 +7796,8 @@ type CoasterCache = {
 }
 type BumperCache = {
 	Origin: CFrame,
+	Rx: number,
+	Rz: number,
 	Cars: { { Model: Model, Phase: number, IsUFO: boolean } },
 }
 
@@ -7911,7 +8021,12 @@ local function registerBumper(inst: Instance)
 	if not pivot or not carsFolder or not inst.Parent then
 		return
 	end
-	local cache: BumperCache = { Origin = pivot.CFrame, Cars = {} }
+	local cache: BumperCache = {
+		Origin = pivot.CFrame,
+		Rx = (inst:GetAttribute("TrackRx") :: number?) or 10.6,
+		Rz = (inst:GetAttribute("TrackRz") :: number?) or 6.8,
+		Cars = {},
+	}
 	bumpers[inst] = cache
 
 	for i = 1, 4 do
@@ -7920,11 +8035,11 @@ local function registerBumper(inst: Instance)
 			if not car or not inst.Parent or bumpers[inst] ~= cache then
 				return
 			end
+			local core = car:WaitForChild("Core", 10) :: BasePart?
 			car:WaitForChild("RideSeat", 10)
 			waitForStableChildren(car, 0.8)
-			local primary = (car:FindFirstChild("Disc") or car:FindFirstChild("Bumper") or car.PrimaryPart) :: BasePart?
-			if primary and not car.PrimaryPart then
-				car.PrimaryPart = primary
+			if core and not car.PrimaryPart then
+				car.PrimaryPart = core
 			end
 			if car.PrimaryPart and bumpers[inst] == cache then
 				table.insert(cache.Cars, {
@@ -8124,14 +8239,13 @@ RunService.RenderStepped:Connect(function()
 		end
 		for _, car in ipairs(cache.Cars) do
 			if car.Model.Parent and car.Model.PrimaryPart then
-				local a = t * 0.95 + car.Phase
+				local a = t * 0.88 + car.Phase
 				local aNext = a + 0.08
-				local yOff = if car.IsUFO then (0.55 + math.sin(t * 3 + car.Phase) * 0.25) else -0.35
-				local pos = cache.Origin * Vector3.new(math.cos(a) * 6.5, yOff, math.sin(a * 2) * 3.8)
-				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * 6.5, yOff, math.sin(aNext * 2) * 3.8)
+				local yOff = if car.IsUFO then (0.3 + math.sin(t * 3 + car.Phase) * 0.25) else 0
+				local pos = cache.Origin * Vector3.new(math.cos(a) * cache.Rx, yOff, math.sin(a * 2) * cache.Rz)
+				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * cache.Rx, yOff, math.sin(aNext * 2) * cache.Rz)
 				local look = CFrame.lookAt(pos, nxt)
-				-- Ambos os modelos (Bate-Bate e OVNI) usam Cylinder horizontal como PrimaryPart
-				car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
+				car.Model:PivotTo(look)
 			end
 		end
 	end

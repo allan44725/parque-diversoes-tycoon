@@ -67,7 +67,9 @@ local function startDropperLoop(plot: PlotManager.PlotInstance, item: TycoonConf
 
 	task.spawn(function()
 		while plot.Owner ~= nil and plot.ActiveDroppers[item.Id] do
-			if #plot.DropsFolder:GetChildren() < MAX_DROPS_PER_PLOT then
+			local built = plot.BuildsFolder:FindFirstChild(item.Id)
+			local inMaint = built ~= nil and built:GetAttribute("InMaintenance") == true
+			if not inMaint and #plot.DropsFolder:GetChildren() < MAX_DROPS_PER_PLOT then
 				local drop = Instance.new("Part")
 				drop.Name = "TicketDrop"
 				drop.Size = Vector3.new(1.8, 0.35, 1.1)

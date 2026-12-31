@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local CoasterTrack = require(Shared:WaitForChild("CoasterTrack"))
 
 local AttractionBuilder = {}
 
@@ -117,6 +118,48 @@ local function makePivot(parent: Instance, name: string, cf: CFrame): Part
 	})
 end
 
+-- Painel elétrico compacto ao lado da entrada para sabotar atrações de OUTROS jogadores
+local function addSabotagePanel(parent: Model, cf: CFrame, attractionId: string, attractionName: string)
+	makePart({
+		Name = "SabotagePost",
+		Size = Vector3.new(2.2, 0.35, 0.35),
+		CFrame = cf * CFrame.new(0, 1.1, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(40, 44, 54),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	local box = makePart({
+		Name = "SabotagePanel",
+		Size = Vector3.new(1.15, 1.35, 0.65),
+		CFrame = cf * CFrame.new(0, 2.35, 0),
+		Color = Color3.fromRGB(46, 50, 62),
+		Material = Enum.Material.Metal,
+		Parent = parent,
+	})
+	makePart({
+		Name = "SabotageStrip",
+		Size = Vector3.new(1.2, 0.28, 0.7),
+		CFrame = cf * CFrame.new(0, 3.05, 0),
+		Color = Color3.fromRGB(255, 140, 0),
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		Parent = parent,
+	})
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "SabotagePrompt"
+	prompt.ActionText = "Sabotar (Manutenção 30s)"
+	prompt.ObjectText = attractionName
+	prompt.HoldDuration = 1.5
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt:SetAttribute("ActionType", "Sabotage")
+	prompt:SetAttribute("AttractionId", attractionId)
+	prompt:SetAttribute("AttractionName", attractionName)
+	prompt.Parent = box
+end
+
 -- Poste discreto com ProximityPrompt acessível a pé na entrada da atração
 local function addInteractionPost(
 	parent: Model,
@@ -126,7 +169,8 @@ local function addInteractionPost(
 	objectText: string,
 	actionType: string,
 	attractionId: string,
-	extraAttrs: { [string]: any }?
+	extraAttrs: { [string]: any }?,
+	sabotageOffset: Vector3?
 ): Part
 	makePart({
 		Name = "InteractBase",
@@ -171,6 +215,10 @@ local function addInteractionPost(
 		end
 	end
 	prompt.Parent = post
+
+	local itemDef = TycoonConfig.ItemsById[attractionId]
+	local panelName = if itemDef then itemDef.Name else objectText
+	addSabotagePanel(parent, cf * CFrame.new(sabotageOffset or Vector3.new(2.4, 0, 0)), attractionId, panelName)
 
 	return post
 end
@@ -508,13 +556,7 @@ local function buildDropperNozzle(model: Model, plotOrigin: CFrame, dropZ: numbe
 	return (spoutCF * CFrame.new(0, -1.05, 0)).Position
 end
 
--- Função paramétrica compartilhada entre AttractionBuilder e ClientAnimations
-local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
-	local x = math.cos(t) * rx
-	local z = math.sin(t) * rz
-	local y = baseH + math.max(0, math.sin(t * 2)) * hillH + (math.cos(t) * 0.5 + 0.5) * 3.0
-	return Vector3.new(x, y, z)
-end
+-- Curva 3D da Montanha-Russa é fornecida pelo módulo compartilhado CoasterTrack
 
 -- ==========================================
 -- CONSTRUTOR PRINCIPAL
@@ -1087,10 +1129,12 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		model:SetAttribute("Radius", radius)
+		model:SetAttribute("ExpectedMounts", 6)
 		CollectionService:AddTag(model, "Anim_Carousel")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, roofA)
 
@@ -1296,7 +1340,8 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		CollectionService:AddTag(model, "Anim_BumperCars")
@@ -1508,6 +1553,7 @@ function AttractionBuilder.build(
 		)
 
 		model:SetAttribute("Radius", radius)
+		model:SetAttribute("ExpectedGondolas", 8)
 		CollectionService:AddTag(model, "Anim_FerrisWheel")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, rimCol)
 
@@ -1817,7 +1863,8 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		model:SetAttribute("MinY", 3.2)
@@ -1826,32 +1873,35 @@ function AttractionBuilder.build(
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, accent)
 
 	-- ------------------------------------------
-	-- 11. MEGA MONTANHA-RUSSA (Trilhos duplos + dormentes + Trem aerodinâmico / Foguete + Ride!)
+	-- 11. MEGA MONTANHA-RUSSA (Percorre o parque todo + Carrinho compacto do tamanho do Foguete!)
 	-- ------------------------------------------
 	elseif item.BuildType == "MontanhaRussa" then
 		local isRocket = effect == "Rocket"
 		local railCol = if isRocket then Color3.fromRGB(255, 100, 50) else Color3.fromRGB(238, 82, 83)
 		local pillarCol = Color3.fromRGB(205, 212, 224)
 
-		local rx, rz, hillH, baseH = 22, 11, 12.0, 4.5
-		local trackOrigin = baseCF
+		-- Origem no centro do terreno para o trilho contornar TODO o parque (140x160)
+		local trackOrigin = plotOrigin * CFrame.new(0, 1, 0)
 		makePivot(model, "Pivot", trackOrigin)
 
-		-- Estação de embarque com 4 pilares reais
+		local stationPos = CoasterTrack.getStationLocalPos()
+		local stationCenter = Vector3.new(stationPos.X + 2.5, 0, stationPos.Z + 8.2)
+
+		-- Estação de embarque ao lado do trilho baixo (sem ficar dentro da pista)
 		makePart({
 			Name = "Station",
-			Size = Vector3.new(10.5, 1.1, 6.2),
-			CFrame = trackOrigin * CFrame.new(0, 0.55, rz + 1.5),
+			Size = Vector3.new(11.0, 1.1, 6.4),
+			CFrame = trackOrigin * CFrame.new(stationCenter.X, 0.55, stationCenter.Z),
 			Color = Color3.fromRGB(68, 76, 92),
 			Material = Enum.Material.Concrete,
 			Parent = model,
 		})
-		for _, sx in ipairs({ -4.6, 4.6 }) do
-			for _, sz in ipairs({ rz - 1.0, rz + 4.0 }) do
+		for _, sx in ipairs({ -4.8, 4.8 }) do
+			for _, sz in ipairs({ -2.5, 2.5 }) do
 				makePart({
 					Name = "StationCol",
 					Size = Vector3.new(6.2, 0.5, 0.5),
-					CFrame = trackOrigin * CFrame.new(sx, 4.1, sz) * CFrame.Angles(0, 0, math.rad(90)),
+					CFrame = trackOrigin * CFrame.new(stationCenter.X + sx, 4.1, stationCenter.Z + sz) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = Color3.fromRGB(240, 244, 248),
 					Material = Enum.Material.Metal,
 					Shape = Enum.PartType.Cylinder,
@@ -1859,30 +1909,30 @@ function AttractionBuilder.build(
 				})
 			end
 		end
-		buildConeRoof(model, trackOrigin * CFrame.new(0, 7.2, rz + 1.5), 6.2, 2.5, 10, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
+		buildConeRoof(model, trackOrigin * CFrame.new(stationCenter.X, 7.2, stationCenter.Z), 6.5, 2.6, 10, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.6, 1.85, 0.4),
-			CFrame = trackOrigin * CFrame.new(0, 6.2, rz + 4.8),
+			Size = Vector3.new(9.8, 1.85, 0.4),
+			CFrame = trackOrigin * CFrame.new(stationCenter.X, 6.2, stationCenter.Z + 3.4),
 			Color = railCol,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isRocket then "COASTER FOGUETE" else "MONTANHA-RUSSA", subText, Color3.fromRGB(35, 32, 46), Color3.fromRGB(255, 230, 110))
 
-		-- Trilhos DUPLOS paralelos + dormentes
-		local segs = 28
+		-- Trilhos DUPLOS paralelos em superelipse dando a volta inteira no parque (72 segmentos)
+		local segs = CoasterTrack.Segments
 		for i = 1, segs do
 			local t1 = ((i - 1) / segs) * math.pi * 2
 			local t2 = (i / segs) * math.pi * 2
-			local p1 = trackOrigin * sampleCoasterLocal(t1, rx, rz, hillH, baseH)
-			local p2 = trackOrigin * sampleCoasterLocal(t2, rx, rz, hillH, baseH)
+			local p1 = trackOrigin * CoasterTrack.sample(t1)
+			local p2 = trackOrigin * CoasterTrack.sample(t2)
 			local mid = p1:Lerp(p2, 0.5)
 			local segCF = CFrame.lookAt(mid, p2)
 			local dist = (p2 - p1).Magnitude
 			for _, sideX in ipairs({ -1.05, 1.05 }) do
 				makePart({
 					Name = "Rail_" .. tostring(i),
-					Size = Vector3.new(0.38, 0.42, dist + 0.35),
+					Size = Vector3.new(0.38, 0.42, dist + 0.4),
 					CFrame = segCF * CFrame.new(sideX, 0, 0),
 					Color = railCol,
 					Material = if isRocket then Enum.Material.Neon else Enum.Material.Metal,
@@ -1897,7 +1947,7 @@ function AttractionBuilder.build(
 				Material = Enum.Material.Metal,
 				Parent = model,
 			})
-			if i % 2 == 1 then
+			if i % 3 == 1 then
 				local groundY = trackOrigin.Position.Y
 				local h = math.max(1, p1.Y - groundY)
 				makePart({
@@ -1912,42 +1962,45 @@ function AttractionBuilder.build(
 			end
 		end
 
+		-- Carrinho compacto único (mesmo porte do Foguete) com PrimaryPart invisível "Core"
 		local train = Instance.new("Model")
 		train.Name = "CoasterTrain"
 		train.Parent = model
 
-		local startP = trackOrigin * sampleCoasterLocal(0, rx, rz, hillH, baseH)
-		local nextP = trackOrigin * sampleCoasterLocal(0.1, rx, rz, hillH, baseH)
-		local startCF = CFrame.lookAt(startP + Vector3.new(0, 1.6, 0), nextP + Vector3.new(0, 1.6, 0))
+		local startT = CoasterTrack.StationT
+		local startP = trackOrigin * CoasterTrack.sample(startT)
+		local nextP = trackOrigin * CoasterTrack.sample(startT + 0.02)
+		local startCF = CFrame.lookAt(startP + Vector3.new(0, 1.5, 0), nextP + Vector3.new(0, 1.5, 0))
+
+		local core = makePivot(train, "Core", startCF)
+		train.PrimaryPart = core
 
 		if isRocket then
-			local body = makePart({
+			makePart({
 				Name = "RocketBody",
-				Size = Vector3.new(6.8, 2.7, 2.7),
+				Size = Vector3.new(5.4, 2.6, 2.6),
 				CFrame = startCF * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(248, 250, 255),
 				Shape = Enum.PartType.Cylinder,
 				Parent = train,
 			})
-			train.PrimaryPart = body
-			-- Bico cônico apontando para a frente (-Z)
 			makeWedge({
 				Name = "NoseTop",
-				Size = Vector3.new(2.2, 1.35, 3.2),
-				CFrame = startCF * CFrame.new(0, 0.65, -4.8),
+				Size = Vector3.new(2.2, 1.3, 2.6),
+				CFrame = startCF * CFrame.new(0, 0.65, -3.9),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makeWedge({
 				Name = "NoseBot",
-				Size = Vector3.new(2.2, 1.35, 3.2),
-				CFrame = startCF * CFrame.new(0, -0.65, -4.8) * CFrame.Angles(0, 0, math.rad(180)),
+				Size = Vector3.new(2.2, 1.3, 2.6),
+				CFrame = startCF * CFrame.new(0, -0.65, -3.9) * CFrame.Angles(0, 0, math.rad(180)),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makePart({
 				Name = "Window",
-				Size = Vector3.new(1.3, 1.3, 1.3),
+				Size = Vector3.new(1.25, 1.25, 1.25),
 				CFrame = startCF * CFrame.new(0, 1.05, -0.9),
 				Color = Color3.fromRGB(100, 220, 255),
 				Material = Enum.Material.Neon,
@@ -1957,16 +2010,16 @@ function AttractionBuilder.build(
 			for _, sx in ipairs({ -1.5, 1.5 }) do
 				makeWedge({
 					Name = "Fin",
-					Size = Vector3.new(0.35, 2.0, 1.8),
-					CFrame = startCF * CFrame.new(sx, 0, 2.4) * CFrame.Angles(0, math.rad(90), 0),
+					Size = Vector3.new(0.35, 1.9, 1.6),
+					CFrame = startCF * CFrame.new(sx, 0, 2.0) * CFrame.Angles(0, math.rad(90), 0),
 					Color = Color3.fromRGB(231, 76, 60),
 					Parent = train,
 				})
 			end
 			local thruster = makePart({
 				Name = "Thruster",
-				Size = Vector3.new(1.6, 1.9, 1.9),
-				CFrame = startCF * CFrame.new(0, 0, 3.9) * CFrame.Angles(0, math.rad(90), 0),
+				Size = Vector3.new(1.4, 1.85, 1.85),
+				CFrame = startCF * CFrame.new(0, 0, 3.2) * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(255, 150, 0),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Cylinder,
@@ -1975,60 +2028,112 @@ function AttractionBuilder.build(
 			makeSeat({
 				Name = "RideSeat",
 				Size = Vector3.new(1.8, 0.35, 1.8),
-				CFrame = startCF * CFrame.new(0, 1.2, 0.4),
+				CFrame = startCF * CFrame.new(0, 1.1, 0.3),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			local f = Instance.new("Fire")
-			f.Size = 7
-			f.Heat = 12
+			f.Size = 6
+			f.Heat = 11
 			f.Parent = thruster
 		else
-			local lead = makePart({
-				Name = "LeadCar",
-				Size = Vector3.new(2.4, 1.45, 3.2),
-				CFrame = startCF,
+			-- Carrinho único aerodinâmico do tamanho exato do Foguete (~6.4 studs, zero vagões extras!)
+			makePart({
+				Name = "Body",
+				Size = Vector3.new(2.4, 1.2, 4.4),
+				CFrame = startCF * CFrame.new(0, 0.05, 0.3),
 				Color = Color3.fromRGB(241, 196, 15),
 				Parent = train,
 			})
-			train.PrimaryPart = lead
 			makeWedge({
 				Name = "AeroNose",
-				Size = Vector3.new(2.4, 1.2, 2.0),
-				CFrame = startCF * CFrame.new(0, -0.1, -2.5),
+				Size = Vector3.new(2.4, 1.1, 2.0),
+				CFrame = startCF * CFrame.new(0, -0.05, -2.8),
+				Color = Color3.fromRGB(231, 76, 60),
+				Parent = train,
+			})
+			makeWedge({
+				Name = "Windshield",
+				Size = Vector3.new(2.1, 0.65, 0.85),
+				CFrame = startCF * CFrame.new(0, 0.85, -1.2),
+				Color = Color3.fromRGB(170, 232, 255),
+				Material = Enum.Material.Glass,
+				Transparency = 0.35,
+				Parent = train,
+			})
+			for _, hx in ipairs({ -0.8, 0.8 }) do
+				makePart({
+					Name = "Headlight",
+					Size = Vector3.new(0.4, 0.4, 0.4),
+					CFrame = startCF * CFrame.new(hx, 0.05, -3.5),
+					Color = Color3.fromRGB(255, 245, 165),
+					Material = Enum.Material.Neon,
+					Shape = Enum.PartType.Ball,
+					Parent = train,
+				})
+			end
+			makePart({
+				Name = "LapBar",
+				Size = Vector3.new(2.1, 0.22, 0.22),
+				CFrame = startCF * CFrame.new(0, 1.15, -0.4),
+				Color = Color3.fromRGB(45, 52, 68),
+				Material = Enum.Material.Metal,
+				Shape = Enum.PartType.Cylinder,
+				Parent = train,
+			})
+			for _, az in ipairs({ -1.4, 1.4 }) do
+				makePart({
+					Name = "Axle",
+					Size = Vector3.new(2.9, 0.28, 0.28),
+					CFrame = startCF * CFrame.new(0, -0.6, az),
+					Color = Color3.fromRGB(52, 58, 72),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = train,
+				})
+				for _, wx in ipairs({ -1.3, 1.3 }) do
+					makePart({
+						Name = "Wheel",
+						Size = Vector3.new(0.32, 0.85, 0.85),
+						CFrame = startCF * CFrame.new(wx, -0.6, az),
+						Color = Color3.fromRGB(30, 34, 42),
+						Material = Enum.Material.Metal,
+						Shape = Enum.PartType.Cylinder,
+						Parent = train,
+					})
+				end
+			end
+			-- Aerofólio traseiro esportivo
+			for _, sx in ipairs({ -0.8, 0.8 }) do
+				makePart({
+					Name = "SpoilerStrut",
+					Size = Vector3.new(0.22, 0.8, 0.35),
+					CFrame = startCF * CFrame.new(sx, 0.72, 2.3),
+					Color = Color3.fromRGB(45, 52, 68),
+					Material = Enum.Material.Metal,
+					Parent = train,
+				})
+			end
+			makePart({
+				Name = "SpoilerWing",
+				Size = Vector3.new(2.6, 0.2, 0.9),
+				CFrame = startCF * CFrame.new(0, 1.15, 2.35),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makeSeat({
 				Name = "RideSeat",
 				Size = Vector3.new(1.8, 0.35, 1.8),
-				CFrame = startCF * CFrame.new(0, 0.85, 0),
+				CFrame = startCF * CFrame.new(0, 0.72, 0.3),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
-			for cIdx, zOff in ipairs({ 3.8, 7.4 }) do
-				makePart({
-					Name = "Car_" .. tostring(cIdx),
-					Size = Vector3.new(2.4, 1.4, 3.0),
-					CFrame = startCF * CFrame.new(0, 0, zOff),
-					Color = if cIdx == 1 then Color3.fromRGB(52, 152, 219) else Color3.fromRGB(231, 76, 60),
-					Parent = train,
-				})
-				makePart({
-					Name = "Bumper_" .. tostring(cIdx),
-					Size = Vector3.new(0.4, 2.2, 2.2),
-					CFrame = startCF * CFrame.new(0, 0, zOff + 1.55) * CFrame.Angles(0, math.rad(90), 0),
-					Color = Color3.fromRGB(45, 52, 68),
-					Shape = Enum.PartType.Cylinder,
-					Parent = train,
-				})
-			end
 		end
 
 		local rideTitle = if isRocket then "Montanha-Russa Foguete" else "Mega Montanha-Russa"
 		addInteractionPost(
 			model,
-			trackOrigin * CFrame.new(0, 0, rz + 5.2),
+			trackOrigin * CFrame.new(stationCenter.X, 0, stationCenter.Z + 3.8),
 			railCol,
 			if isRocket then "Decolar no Foguete" else "Embarcar na Montanha-Russa",
 			rideTitle,
@@ -2037,10 +2142,6 @@ function AttractionBuilder.build(
 			{ RideTitle = rideTitle }
 		)
 
-		model:SetAttribute("TrackRx", rx)
-		model:SetAttribute("TrackRz", rz)
-		model:SetAttribute("TrackHillH", hillH)
-		model:SetAttribute("TrackBaseH", baseH)
 		CollectionService:AddTag(model, "Anim_RollerCoaster")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, railCol)
 

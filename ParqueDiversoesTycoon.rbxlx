@@ -1,16 +1,16 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External>
   <External>nil</External>
-  <Item class="Workspace" referent="RBX000054">
+  <Item class="Workspace" referent="RBX000055">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="FilteringEnabled">true</bool>
     </Properties>
-    <Item class="Folder" referent="RBX000053">
+    <Item class="Folder" referent="RBX000054">
       <Properties>
         <string name="Name">EditorPreview</string>
       </Properties>
-        <Item class="Part" referent="RBX000018">
+        <Item class="Part" referent="RBX000019">
           <Properties>
             <string name="Name">Ground</string>
             <bool name="Anchored">true</bool>
@@ -31,7 +31,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000019">
+        <Item class="Part" referent="RBX000020">
           <Properties>
             <string name="Name">PlazaCurb</string>
             <bool name="Anchored">true</bool>
@@ -52,7 +52,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000020">
+        <Item class="Part" referent="RBX000021">
           <Properties>
             <string name="Name">CentralPlaza</string>
             <bool name="Anchored">true</bool>
@@ -73,7 +73,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000021">
+        <Item class="Part" referent="RBX000022">
           <Properties>
             <string name="Name">PathNorthSouth</string>
             <bool name="Anchored">true</bool>
@@ -94,7 +94,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000022">
+        <Item class="Part" referent="RBX000023">
           <Properties>
             <string name="Name">PathEastWest</string>
             <bool name="Anchored">true</bool>
@@ -115,7 +115,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000023">
+        <Item class="Part" referent="RBX000024">
           <Properties>
             <string name="Name">Boulevard_-58</string>
             <bool name="Anchored">true</bool>
@@ -136,7 +136,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000024">
+        <Item class="Part" referent="RBX000025">
           <Properties>
             <string name="Name">Boulevard_58</string>
             <bool name="Anchored">true</bool>
@@ -157,7 +157,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000025">
+        <Item class="Part" referent="RBX000026">
           <Properties>
             <string name="Name">FountainBasin</string>
             <bool name="Anchored">true</bool>
@@ -178,7 +178,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000026">
+        <Item class="Part" referent="RBX000027">
           <Properties>
             <string name="Name">FountainWater</string>
             <bool name="Anchored">true</bool>
@@ -199,7 +199,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000027">
+        <Item class="Part" referent="RBX000028">
           <Properties>
             <string name="Name">FountainColumn</string>
             <bool name="Anchored">true</bool>
@@ -220,7 +220,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000028">
+        <Item class="Part" referent="RBX000029">
           <Properties>
             <string name="Name">PlotBase_1</string>
             <bool name="Anchored">true</bool>
@@ -241,7 +241,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000029">
+        <Item class="Part" referent="RBX000030">
           <Properties>
             <string name="Name">ParkFloor_1</string>
             <bool name="Anchored">true</bool>
@@ -262,7 +262,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000030">
+        <Item class="Part" referent="RBX000031">
           <Properties>
             <string name="Name">ArchSign_1</string>
             <bool name="Anchored">true</bool>
@@ -283,7 +283,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000031">
+        <Item class="Part" referent="RBX000032">
           <Properties>
             <string name="Name">ArchPillarL_1</string>
             <bool name="Anchored">true</bool>
@@ -304,7 +304,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000032">
+        <Item class="Part" referent="RBX000033">
           <Properties>
             <string name="Name">ArchPillarR_1</string>
             <bool name="Anchored">true</bool>
@@ -325,7 +325,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000033">
+        <Item class="Part" referent="RBX000034">
           <Properties>
             <string name="Name">Conveyor_1</string>
             <bool name="Anchored">true</bool>
@@ -346,7 +346,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000034">
+        <Item class="Part" referent="RBX000035">
           <Properties>
             <string name="Name">PlotBase_2</string>
             <bool name="Anchored">true</bool>
@@ -367,7 +367,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000035">
+        <Item class="Part" referent="RBX000036">
           <Properties>
             <string name="Name">ParkFloor_2</string>
             <bool name="Anchored">true</bool>
@@ -388,7 +388,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000036">
+        <Item class="Part" referent="RBX000037">
           <Properties>
             <string name="Name">ArchSign_2</string>
             <bool name="Anchored">true</bool>
@@ -409,7 +409,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000037">
+        <Item class="Part" referent="RBX000038">
           <Properties>
             <string name="Name">ArchPillarL_2</string>
             <bool name="Anchored">true</bool>
@@ -430,7 +430,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000038">
+        <Item class="Part" referent="RBX000039">
           <Properties>
             <string name="Name">ArchPillarR_2</string>
             <bool name="Anchored">true</bool>
@@ -451,7 +451,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000039">
+        <Item class="Part" referent="RBX000040">
           <Properties>
             <string name="Name">Conveyor_2</string>
             <bool name="Anchored">true</bool>
@@ -472,7 +472,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000040">
+        <Item class="Part" referent="RBX000041">
           <Properties>
             <string name="Name">PlotBase_3</string>
             <bool name="Anchored">true</bool>
@@ -493,7 +493,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000041">
+        <Item class="Part" referent="RBX000042">
           <Properties>
             <string name="Name">ParkFloor_3</string>
             <bool name="Anchored">true</bool>
@@ -514,7 +514,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000042">
+        <Item class="Part" referent="RBX000043">
           <Properties>
             <string name="Name">ArchSign_3</string>
             <bool name="Anchored">true</bool>
@@ -535,7 +535,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000043">
+        <Item class="Part" referent="RBX000044">
           <Properties>
             <string name="Name">ArchPillarL_3</string>
             <bool name="Anchored">true</bool>
@@ -556,7 +556,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000044">
+        <Item class="Part" referent="RBX000045">
           <Properties>
             <string name="Name">ArchPillarR_3</string>
             <bool name="Anchored">true</bool>
@@ -577,7 +577,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000045">
+        <Item class="Part" referent="RBX000046">
           <Properties>
             <string name="Name">Conveyor_3</string>
             <bool name="Anchored">true</bool>
@@ -598,7 +598,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000046">
+        <Item class="Part" referent="RBX000047">
           <Properties>
             <string name="Name">PlotBase_4</string>
             <bool name="Anchored">true</bool>
@@ -619,7 +619,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000047">
+        <Item class="Part" referent="RBX000048">
           <Properties>
             <string name="Name">ParkFloor_4</string>
             <bool name="Anchored">true</bool>
@@ -640,7 +640,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000048">
+        <Item class="Part" referent="RBX000049">
           <Properties>
             <string name="Name">ArchSign_4</string>
             <bool name="Anchored">true</bool>
@@ -661,7 +661,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000049">
+        <Item class="Part" referent="RBX000050">
           <Properties>
             <string name="Name">ArchPillarL_4</string>
             <bool name="Anchored">true</bool>
@@ -682,7 +682,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000050">
+        <Item class="Part" referent="RBX000051">
           <Properties>
             <string name="Name">ArchPillarR_4</string>
             <bool name="Anchored">true</bool>
@@ -703,7 +703,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000051">
+        <Item class="Part" referent="RBX000052">
           <Properties>
             <string name="Name">Conveyor_4</string>
             <bool name="Anchored">true</bool>
@@ -725,7 +725,7 @@
           </Properties>
         </Item>
     </Item>
-    <Item class="SpawnLocation" referent="RBX000052">
+    <Item class="SpawnLocation" referent="RBX000053">
       <Properties>
         <string name="Name">SpawnLocation</string>
         <bool name="Anchored">true</bool>
@@ -749,7 +749,7 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="Lighting" referent="RBX000055">
+  <Item class="Lighting" referent="RBX000056">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="Brightness">2.4</float>
@@ -757,15 +757,57 @@
       <bool name="GlobalShadows">true</bool>
     </Properties>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX000056">
+  <Item class="ReplicatedStorage" referent="RBX000057">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
-    <Item class="Folder" referent="RBX000003">
+    <Item class="Folder" referent="RBX000004">
       <Properties>
         <string name="Name">Shared</string>
       </Properties>
       <Item class="ModuleScript" referent="RBX000001">
+        <Properties>
+          <string name="Name">CoasterTrack</string>
+          <ProtectedString name="Source"><![CDATA[--!strict
+-- CoasterTrack.luau
+-- Curva 3D compartilhada entre servidor (AttractionBuilder) e cliente (ClientAnimations)
+-- Traçado em superelipse que percorre todo o perímetro do parque (140 x 160).
+
+local CoasterTrack = {}
+
+CoasterTrack.Segments = 72
+CoasterTrack.Rx = 64
+CoasterTrack.Rz = 72
+CoasterTrack.Exponent = 0.62
+CoasterTrack.StationT = 1.38 * math.pi
+
+function CoasterTrack.sample(t: number): Vector3
+	local c = math.cos(t)
+	local s = math.sin(t)
+	local x = (if c >= 0 then 1 else -1) * (math.abs(c) ^ CoasterTrack.Exponent) * CoasterTrack.Rx
+	local z = (if s >= 0 then 1 else -1) * (math.abs(s) ^ CoasterTrack.Exponent) * CoasterTrack.Rz
+
+	local dStation = math.atan2(math.sin(t - CoasterTrack.StationT), math.cos(t - CoasterTrack.StationT))
+	local stationDip = math.exp(-(dStation * dStation) / 0.12)
+
+	local dGate = math.atan2(math.sin(t - math.pi * 0.5), math.cos(t - math.pi * 0.5))
+	local gateLift = math.exp(-(dGate * dGate) / 0.25)
+
+	local hills = 19.5 + 8.5 * math.sin(t * 2 + 0.5) + 4.5 * math.cos(t * 3) + 9.5 * gateLift
+	local y = hills * (1 - stationDip) + 5.0 * stationDip
+
+	return Vector3.new(x, y, z)
+end
+
+function CoasterTrack.getStationLocalPos(): Vector3
+	return CoasterTrack.sample(CoasterTrack.StationT)
+end
+
+return CoasterTrack
+]]></ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX000002">
         <Properties>
           <string name="Name">NumberFormat</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -804,7 +846,7 @@ return NumberFormat
 ]]></ProtectedString>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="RBX000002">
+      <Item class="ModuleScript" referent="RBX000003">
         <Properties>
           <string name="Name">TycoonConfig</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -968,8 +1010,8 @@ TycoonConfig.Items = {
 		DropValue = 420,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(46, 204, 113),
-		ButtonOffset = Vector3.new(-26, 1.5, -18),
-		BuildOffset = Vector3.new(-48, 1, -18),
+		ButtonOffset = Vector3.new(-22, 1.5, -18),
+		BuildOffset = Vector3.new(-40, 1, -18),
 		BuildType = "RodaGigante",
 		AccentColor = Color3.fromRGB(46, 204, 113),
 	},
@@ -996,8 +1038,8 @@ TycoonConfig.Items = {
 		DropValue = 2200,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(255, 159, 67),
-		ButtonOffset = Vector3.new(-36, 1.5, 26),
-		BuildOffset = Vector3.new(-50, 1, 26),
+		ButtonOffset = Vector3.new(-32, 1.5, 26),
+		BuildOffset = Vector3.new(-46, 1, 26),
 		BuildType = "TorreQuedaLivre",
 		AccentColor = Color3.fromRGB(255, 159, 67),
 	},
@@ -1010,8 +1052,8 @@ TycoonConfig.Items = {
 		DropValue = 5500,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(238, 82, 83),
-		ButtonOffset = Vector3.new(-14, 1.5, -34),
-		BuildOffset = Vector3.new(-26, 1, -56),
+		ButtonOffset = Vector3.new(-14, 1.5, -36),
+		BuildOffset = Vector3.new(-30, 1, -66),
 		BuildType = "MontanhaRussa",
 		AccentColor = Color3.fromRGB(238, 82, 83),
 	},
@@ -1024,8 +1066,8 @@ TycoonConfig.Items = {
 		DropValue = 12000,
 		DropInterval = 1.4,
 		DropColor = Color3.fromRGB(255, 215, 0),
-		ButtonOffset = Vector3.new(16, 1.5, -42),
-		BuildOffset = Vector3.new(32, 1, -58),
+		ButtonOffset = Vector3.new(14, 1.5, -34),
+		BuildOffset = Vector3.new(24, 1, -52),
 		BuildType = "CasteloDoParque",
 		AccentColor = Color3.fromRGB(52, 172, 224),
 	},
@@ -1288,11 +1330,11 @@ return TycoonConfig
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX000057">
+  <Item class="ServerScriptService" referent="RBX000058">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="ModuleScript" referent="RBX000004">
+    <Item class="ModuleScript" referent="RBX000005">
       <Properties>
         <string name="Name">AttractionBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -1307,6 +1349,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local CoasterTrack = require(Shared:WaitForChild("CoasterTrack"))
 
 local AttractionBuilder = {}
 
@@ -1414,6 +1457,48 @@ local function makePivot(parent: Instance, name: string, cf: CFrame): Part
 	})
 end
 
+-- Painel elétrico compacto ao lado da entrada para sabotar atrações de OUTROS jogadores
+local function addSabotagePanel(parent: Model, cf: CFrame, attractionId: string, attractionName: string)
+	makePart({
+		Name = "SabotagePost",
+		Size = Vector3.new(2.2, 0.35, 0.35),
+		CFrame = cf * CFrame.new(0, 1.1, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(40, 44, 54),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	local box = makePart({
+		Name = "SabotagePanel",
+		Size = Vector3.new(1.15, 1.35, 0.65),
+		CFrame = cf * CFrame.new(0, 2.35, 0),
+		Color = Color3.fromRGB(46, 50, 62),
+		Material = Enum.Material.Metal,
+		Parent = parent,
+	})
+	makePart({
+		Name = "SabotageStrip",
+		Size = Vector3.new(1.2, 0.28, 0.7),
+		CFrame = cf * CFrame.new(0, 3.05, 0),
+		Color = Color3.fromRGB(255, 140, 0),
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		Parent = parent,
+	})
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "SabotagePrompt"
+	prompt.ActionText = "Sabotar (Manutenção 30s)"
+	prompt.ObjectText = attractionName
+	prompt.HoldDuration = 1.5
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt:SetAttribute("ActionType", "Sabotage")
+	prompt:SetAttribute("AttractionId", attractionId)
+	prompt:SetAttribute("AttractionName", attractionName)
+	prompt.Parent = box
+end
+
 -- Poste discreto com ProximityPrompt acessível a pé na entrada da atração
 local function addInteractionPost(
 	parent: Model,
@@ -1423,7 +1508,8 @@ local function addInteractionPost(
 	objectText: string,
 	actionType: string,
 	attractionId: string,
-	extraAttrs: { [string]: any }?
+	extraAttrs: { [string]: any }?,
+	sabotageOffset: Vector3?
 ): Part
 	makePart({
 		Name = "InteractBase",
@@ -1468,6 +1554,10 @@ local function addInteractionPost(
 		end
 	end
 	prompt.Parent = post
+
+	local itemDef = TycoonConfig.ItemsById[attractionId]
+	local panelName = if itemDef then itemDef.Name else objectText
+	addSabotagePanel(parent, cf * CFrame.new(sabotageOffset or Vector3.new(2.4, 0, 0)), attractionId, panelName)
 
 	return post
 end
@@ -1805,13 +1895,7 @@ local function buildDropperNozzle(model: Model, plotOrigin: CFrame, dropZ: numbe
 	return (spoutCF * CFrame.new(0, -1.05, 0)).Position
 end
 
--- Função paramétrica compartilhada entre AttractionBuilder e ClientAnimations
-local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
-	local x = math.cos(t) * rx
-	local z = math.sin(t) * rz
-	local y = baseH + math.max(0, math.sin(t * 2)) * hillH + (math.cos(t) * 0.5 + 0.5) * 3.0
-	return Vector3.new(x, y, z)
-end
+-- Curva 3D da Montanha-Russa é fornecida pelo módulo compartilhado CoasterTrack
 
 -- ==========================================
 -- CONSTRUTOR PRINCIPAL
@@ -2384,10 +2468,12 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		model:SetAttribute("Radius", radius)
+		model:SetAttribute("ExpectedMounts", 6)
 		CollectionService:AddTag(model, "Anim_Carousel")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, roofA)
 
@@ -2593,7 +2679,8 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		CollectionService:AddTag(model, "Anim_BumperCars")
@@ -2805,6 +2892,7 @@ function AttractionBuilder.build(
 		)
 
 		model:SetAttribute("Radius", radius)
+		model:SetAttribute("ExpectedGondolas", 8)
 		CollectionService:AddTag(model, "Anim_FerrisWheel")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, rimCol)
 
@@ -3114,7 +3202,8 @@ function AttractionBuilder.build(
 			rideTitle,
 			"Ride",
 			item.Id,
-			{ RideTitle = rideTitle }
+			{ RideTitle = rideTitle },
+			Vector3.new(0, 0, 2.4)
 		)
 
 		model:SetAttribute("MinY", 3.2)
@@ -3123,32 +3212,35 @@ function AttractionBuilder.build(
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, accent)
 
 	-- ------------------------------------------
-	-- 11. MEGA MONTANHA-RUSSA (Trilhos duplos + dormentes + Trem aerodinâmico / Foguete + Ride!)
+	-- 11. MEGA MONTANHA-RUSSA (Percorre o parque todo + Carrinho compacto do tamanho do Foguete!)
 	-- ------------------------------------------
 	elseif item.BuildType == "MontanhaRussa" then
 		local isRocket = effect == "Rocket"
 		local railCol = if isRocket then Color3.fromRGB(255, 100, 50) else Color3.fromRGB(238, 82, 83)
 		local pillarCol = Color3.fromRGB(205, 212, 224)
 
-		local rx, rz, hillH, baseH = 22, 11, 12.0, 4.5
-		local trackOrigin = baseCF
+		-- Origem no centro do terreno para o trilho contornar TODO o parque (140x160)
+		local trackOrigin = plotOrigin * CFrame.new(0, 1, 0)
 		makePivot(model, "Pivot", trackOrigin)
 
-		-- Estação de embarque com 4 pilares reais
+		local stationPos = CoasterTrack.getStationLocalPos()
+		local stationCenter = Vector3.new(stationPos.X + 2.5, 0, stationPos.Z + 8.2)
+
+		-- Estação de embarque ao lado do trilho baixo (sem ficar dentro da pista)
 		makePart({
 			Name = "Station",
-			Size = Vector3.new(10.5, 1.1, 6.2),
-			CFrame = trackOrigin * CFrame.new(0, 0.55, rz + 1.5),
+			Size = Vector3.new(11.0, 1.1, 6.4),
+			CFrame = trackOrigin * CFrame.new(stationCenter.X, 0.55, stationCenter.Z),
 			Color = Color3.fromRGB(68, 76, 92),
 			Material = Enum.Material.Concrete,
 			Parent = model,
 		})
-		for _, sx in ipairs({ -4.6, 4.6 }) do
-			for _, sz in ipairs({ rz - 1.0, rz + 4.0 }) do
+		for _, sx in ipairs({ -4.8, 4.8 }) do
+			for _, sz in ipairs({ -2.5, 2.5 }) do
 				makePart({
 					Name = "StationCol",
 					Size = Vector3.new(6.2, 0.5, 0.5),
-					CFrame = trackOrigin * CFrame.new(sx, 4.1, sz) * CFrame.Angles(0, 0, math.rad(90)),
+					CFrame = trackOrigin * CFrame.new(stationCenter.X + sx, 4.1, stationCenter.Z + sz) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = Color3.fromRGB(240, 244, 248),
 					Material = Enum.Material.Metal,
 					Shape = Enum.PartType.Cylinder,
@@ -3156,30 +3248,30 @@ function AttractionBuilder.build(
 				})
 			end
 		end
-		buildConeRoof(model, trackOrigin * CFrame.new(0, 7.2, rz + 1.5), 6.2, 2.5, 10, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
+		buildConeRoof(model, trackOrigin * CFrame.new(stationCenter.X, 7.2, stationCenter.Z), 6.5, 2.6, 10, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.6, 1.85, 0.4),
-			CFrame = trackOrigin * CFrame.new(0, 6.2, rz + 4.8),
+			Size = Vector3.new(9.8, 1.85, 0.4),
+			CFrame = trackOrigin * CFrame.new(stationCenter.X, 6.2, stationCenter.Z + 3.4),
 			Color = railCol,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isRocket then "COASTER FOGUETE" else "MONTANHA-RUSSA", subText, Color3.fromRGB(35, 32, 46), Color3.fromRGB(255, 230, 110))
 
-		-- Trilhos DUPLOS paralelos + dormentes
-		local segs = 28
+		-- Trilhos DUPLOS paralelos em superelipse dando a volta inteira no parque (72 segmentos)
+		local segs = CoasterTrack.Segments
 		for i = 1, segs do
 			local t1 = ((i - 1) / segs) * math.pi * 2
 			local t2 = (i / segs) * math.pi * 2
-			local p1 = trackOrigin * sampleCoasterLocal(t1, rx, rz, hillH, baseH)
-			local p2 = trackOrigin * sampleCoasterLocal(t2, rx, rz, hillH, baseH)
+			local p1 = trackOrigin * CoasterTrack.sample(t1)
+			local p2 = trackOrigin * CoasterTrack.sample(t2)
 			local mid = p1:Lerp(p2, 0.5)
 			local segCF = CFrame.lookAt(mid, p2)
 			local dist = (p2 - p1).Magnitude
 			for _, sideX in ipairs({ -1.05, 1.05 }) do
 				makePart({
 					Name = "Rail_" .. tostring(i),
-					Size = Vector3.new(0.38, 0.42, dist + 0.35),
+					Size = Vector3.new(0.38, 0.42, dist + 0.4),
 					CFrame = segCF * CFrame.new(sideX, 0, 0),
 					Color = railCol,
 					Material = if isRocket then Enum.Material.Neon else Enum.Material.Metal,
@@ -3194,7 +3286,7 @@ function AttractionBuilder.build(
 				Material = Enum.Material.Metal,
 				Parent = model,
 			})
-			if i % 2 == 1 then
+			if i % 3 == 1 then
 				local groundY = trackOrigin.Position.Y
 				local h = math.max(1, p1.Y - groundY)
 				makePart({
@@ -3209,42 +3301,45 @@ function AttractionBuilder.build(
 			end
 		end
 
+		-- Carrinho compacto único (mesmo porte do Foguete) com PrimaryPart invisível "Core"
 		local train = Instance.new("Model")
 		train.Name = "CoasterTrain"
 		train.Parent = model
 
-		local startP = trackOrigin * sampleCoasterLocal(0, rx, rz, hillH, baseH)
-		local nextP = trackOrigin * sampleCoasterLocal(0.1, rx, rz, hillH, baseH)
-		local startCF = CFrame.lookAt(startP + Vector3.new(0, 1.6, 0), nextP + Vector3.new(0, 1.6, 0))
+		local startT = CoasterTrack.StationT
+		local startP = trackOrigin * CoasterTrack.sample(startT)
+		local nextP = trackOrigin * CoasterTrack.sample(startT + 0.02)
+		local startCF = CFrame.lookAt(startP + Vector3.new(0, 1.5, 0), nextP + Vector3.new(0, 1.5, 0))
+
+		local core = makePivot(train, "Core", startCF)
+		train.PrimaryPart = core
 
 		if isRocket then
-			local body = makePart({
+			makePart({
 				Name = "RocketBody",
-				Size = Vector3.new(6.8, 2.7, 2.7),
+				Size = Vector3.new(5.4, 2.6, 2.6),
 				CFrame = startCF * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(248, 250, 255),
 				Shape = Enum.PartType.Cylinder,
 				Parent = train,
 			})
-			train.PrimaryPart = body
-			-- Bico cônico apontando para a frente (-Z)
 			makeWedge({
 				Name = "NoseTop",
-				Size = Vector3.new(2.2, 1.35, 3.2),
-				CFrame = startCF * CFrame.new(0, 0.65, -4.8),
+				Size = Vector3.new(2.2, 1.3, 2.6),
+				CFrame = startCF * CFrame.new(0, 0.65, -3.9),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makeWedge({
 				Name = "NoseBot",
-				Size = Vector3.new(2.2, 1.35, 3.2),
-				CFrame = startCF * CFrame.new(0, -0.65, -4.8) * CFrame.Angles(0, 0, math.rad(180)),
+				Size = Vector3.new(2.2, 1.3, 2.6),
+				CFrame = startCF * CFrame.new(0, -0.65, -3.9) * CFrame.Angles(0, 0, math.rad(180)),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makePart({
 				Name = "Window",
-				Size = Vector3.new(1.3, 1.3, 1.3),
+				Size = Vector3.new(1.25, 1.25, 1.25),
 				CFrame = startCF * CFrame.new(0, 1.05, -0.9),
 				Color = Color3.fromRGB(100, 220, 255),
 				Material = Enum.Material.Neon,
@@ -3254,16 +3349,16 @@ function AttractionBuilder.build(
 			for _, sx in ipairs({ -1.5, 1.5 }) do
 				makeWedge({
 					Name = "Fin",
-					Size = Vector3.new(0.35, 2.0, 1.8),
-					CFrame = startCF * CFrame.new(sx, 0, 2.4) * CFrame.Angles(0, math.rad(90), 0),
+					Size = Vector3.new(0.35, 1.9, 1.6),
+					CFrame = startCF * CFrame.new(sx, 0, 2.0) * CFrame.Angles(0, math.rad(90), 0),
 					Color = Color3.fromRGB(231, 76, 60),
 					Parent = train,
 				})
 			end
 			local thruster = makePart({
 				Name = "Thruster",
-				Size = Vector3.new(1.6, 1.9, 1.9),
-				CFrame = startCF * CFrame.new(0, 0, 3.9) * CFrame.Angles(0, math.rad(90), 0),
+				Size = Vector3.new(1.4, 1.85, 1.85),
+				CFrame = startCF * CFrame.new(0, 0, 3.2) * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(255, 150, 0),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Cylinder,
@@ -3272,60 +3367,112 @@ function AttractionBuilder.build(
 			makeSeat({
 				Name = "RideSeat",
 				Size = Vector3.new(1.8, 0.35, 1.8),
-				CFrame = startCF * CFrame.new(0, 1.2, 0.4),
+				CFrame = startCF * CFrame.new(0, 1.1, 0.3),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			local f = Instance.new("Fire")
-			f.Size = 7
-			f.Heat = 12
+			f.Size = 6
+			f.Heat = 11
 			f.Parent = thruster
 		else
-			local lead = makePart({
-				Name = "LeadCar",
-				Size = Vector3.new(2.4, 1.45, 3.2),
-				CFrame = startCF,
+			-- Carrinho único aerodinâmico do tamanho exato do Foguete (~6.4 studs, zero vagões extras!)
+			makePart({
+				Name = "Body",
+				Size = Vector3.new(2.4, 1.2, 4.4),
+				CFrame = startCF * CFrame.new(0, 0.05, 0.3),
 				Color = Color3.fromRGB(241, 196, 15),
 				Parent = train,
 			})
-			train.PrimaryPart = lead
 			makeWedge({
 				Name = "AeroNose",
-				Size = Vector3.new(2.4, 1.2, 2.0),
-				CFrame = startCF * CFrame.new(0, -0.1, -2.5),
+				Size = Vector3.new(2.4, 1.1, 2.0),
+				CFrame = startCF * CFrame.new(0, -0.05, -2.8),
+				Color = Color3.fromRGB(231, 76, 60),
+				Parent = train,
+			})
+			makeWedge({
+				Name = "Windshield",
+				Size = Vector3.new(2.1, 0.65, 0.85),
+				CFrame = startCF * CFrame.new(0, 0.85, -1.2),
+				Color = Color3.fromRGB(170, 232, 255),
+				Material = Enum.Material.Glass,
+				Transparency = 0.35,
+				Parent = train,
+			})
+			for _, hx in ipairs({ -0.8, 0.8 }) do
+				makePart({
+					Name = "Headlight",
+					Size = Vector3.new(0.4, 0.4, 0.4),
+					CFrame = startCF * CFrame.new(hx, 0.05, -3.5),
+					Color = Color3.fromRGB(255, 245, 165),
+					Material = Enum.Material.Neon,
+					Shape = Enum.PartType.Ball,
+					Parent = train,
+				})
+			end
+			makePart({
+				Name = "LapBar",
+				Size = Vector3.new(2.1, 0.22, 0.22),
+				CFrame = startCF * CFrame.new(0, 1.15, -0.4),
+				Color = Color3.fromRGB(45, 52, 68),
+				Material = Enum.Material.Metal,
+				Shape = Enum.PartType.Cylinder,
+				Parent = train,
+			})
+			for _, az in ipairs({ -1.4, 1.4 }) do
+				makePart({
+					Name = "Axle",
+					Size = Vector3.new(2.9, 0.28, 0.28),
+					CFrame = startCF * CFrame.new(0, -0.6, az),
+					Color = Color3.fromRGB(52, 58, 72),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = train,
+				})
+				for _, wx in ipairs({ -1.3, 1.3 }) do
+					makePart({
+						Name = "Wheel",
+						Size = Vector3.new(0.32, 0.85, 0.85),
+						CFrame = startCF * CFrame.new(wx, -0.6, az),
+						Color = Color3.fromRGB(30, 34, 42),
+						Material = Enum.Material.Metal,
+						Shape = Enum.PartType.Cylinder,
+						Parent = train,
+					})
+				end
+			end
+			-- Aerofólio traseiro esportivo
+			for _, sx in ipairs({ -0.8, 0.8 }) do
+				makePart({
+					Name = "SpoilerStrut",
+					Size = Vector3.new(0.22, 0.8, 0.35),
+					CFrame = startCF * CFrame.new(sx, 0.72, 2.3),
+					Color = Color3.fromRGB(45, 52, 68),
+					Material = Enum.Material.Metal,
+					Parent = train,
+				})
+			end
+			makePart({
+				Name = "SpoilerWing",
+				Size = Vector3.new(2.6, 0.2, 0.9),
+				CFrame = startCF * CFrame.new(0, 1.15, 2.35),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makeSeat({
 				Name = "RideSeat",
 				Size = Vector3.new(1.8, 0.35, 1.8),
-				CFrame = startCF * CFrame.new(0, 0.85, 0),
+				CFrame = startCF * CFrame.new(0, 0.72, 0.3),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
-			for cIdx, zOff in ipairs({ 3.8, 7.4 }) do
-				makePart({
-					Name = "Car_" .. tostring(cIdx),
-					Size = Vector3.new(2.4, 1.4, 3.0),
-					CFrame = startCF * CFrame.new(0, 0, zOff),
-					Color = if cIdx == 1 then Color3.fromRGB(52, 152, 219) else Color3.fromRGB(231, 76, 60),
-					Parent = train,
-				})
-				makePart({
-					Name = "Bumper_" .. tostring(cIdx),
-					Size = Vector3.new(0.4, 2.2, 2.2),
-					CFrame = startCF * CFrame.new(0, 0, zOff + 1.55) * CFrame.Angles(0, math.rad(90), 0),
-					Color = Color3.fromRGB(45, 52, 68),
-					Shape = Enum.PartType.Cylinder,
-					Parent = train,
-				})
-			end
 		end
 
 		local rideTitle = if isRocket then "Montanha-Russa Foguete" else "Mega Montanha-Russa"
 		addInteractionPost(
 			model,
-			trackOrigin * CFrame.new(0, 0, rz + 5.2),
+			trackOrigin * CFrame.new(stationCenter.X, 0, stationCenter.Z + 3.8),
 			railCol,
 			if isRocket then "Decolar no Foguete" else "Embarcar na Montanha-Russa",
 			rideTitle,
@@ -3334,10 +3481,6 @@ function AttractionBuilder.build(
 			{ RideTitle = rideTitle }
 		)
 
-		model:SetAttribute("TrackRx", rx)
-		model:SetAttribute("TrackRz", rz)
-		model:SetAttribute("TrackHillH", hillH)
-		model:SetAttribute("TrackBaseH", baseH)
 		CollectionService:AddTag(model, "Anim_RollerCoaster")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, railCol)
 
@@ -3494,18 +3637,21 @@ return AttractionBuilder
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000005">
+    <Item class="Script" referent="RBX000006">
       <Properties>
         <string name="Name">AttractionInteraction</string>
         <ProtectedString name="Source"><![CDATA[--!strict
 -- AttractionInteraction.server.luau
 -- Gerencia todas as interações via ProximityPrompt nas atrações:
--- Ride (andar nos brinquedos), Tool (Pipoca / Algodão-Doce), BonusTicket, HauntedScare e CastleFireworks.
+-- Ride (andar nos brinquedos), Tool (Pipoca / Algodão-Doce), BonusTicket,
+-- HauntedScare (susto + fantasmas e zumbis saindo da casa), CastleFireworks (fogos altos)
+-- e Sabotage (coloca atração de outro jogador em manutenção por 30s).
 
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -3521,6 +3667,7 @@ local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
 local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
 local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+local HauntedFX = Remotes:WaitForChild("HauntedFX") :: RemoteEvent
 
 local cooldowns: { [string]: number } = {}
 local seatRoundRobin: { [Instance]: number } = {}
@@ -3535,6 +3682,46 @@ local function checkCooldown(player: Player, key: string, seconds: number): (boo
 	end
 	cooldowns[fullKey] = now
 	return true, 0
+end
+
+local function getPlotModel(inst: Instance): Model?
+	local cur: Instance? = inst.Parent
+	while cur do
+		if cur:IsA("Model") and cur.Parent and cur.Parent.Name == "TycoonPlots" then
+			return cur
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+
+local function makeFXPart(
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	parent: Instance,
+	shape: Enum.PartType?,
+	material: Enum.Material?,
+	transparency: number?
+): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	if shape then
+		p.Shape = shape
+	end
+	p.Transparency = transparency or 0
+	p.Anchored = true
+	p.CanCollide = false
+	p.CastShadow = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
 end
 
 local function makeToolPart(name: string, size: Vector3, color: Color3, shape: Enum.PartType?, material: Enum.Material?): Part
@@ -3635,6 +3822,7 @@ local function giveSnackTool(player: Player, toolKind: string)
 	end
 end
 
+-- Show de fogos de artifício de grande altitude sobre o Castelo Mágico (Y = 95..125)
 local function launchCastleFireworks(originPos: Vector3)
 	local colors = {
 		Color3.fromRGB(255, 85, 85),
@@ -3642,16 +3830,24 @@ local function launchCastleFireworks(originPos: Vector3)
 		Color3.fromRGB(255, 220, 75),
 		Color3.fromRGB(190, 105, 255),
 		Color3.fromRGB(95, 255, 155),
+		Color3.fromRGB(255, 130, 210),
+		Color3.fromRGB(255, 160, 50),
+		Color3.fromRGB(120, 195, 255),
 	}
-	for i = 1, 5 do
-		task.delay((i - 1) * 0.32, function()
+	for i = 1, 8 do
+		task.delay((i - 1) * 0.28, function()
 			local col = colors[i]
-			local startPos = originPos + Vector3.new(math.random(-12, 12), 18, math.random(-6, 6))
-			local endPos = startPos + Vector3.new(math.random(-4, 4), math.random(24, 34), math.random(-4, 4))
+			local startPos = originPos + Vector3.new(math.random(-14, 14), 37, math.random(-8, 8))
+			local targetY = math.random(95, 125)
+			local endPos = Vector3.new(
+				startPos.X + math.random(-10, 10),
+				originPos.Y + targetY - 1,
+				startPos.Z + math.random(-10, 10)
+			)
 
 			local rocket = Instance.new("Part")
 			rocket.Name = "FireworkRocket"
-			rocket.Size = Vector3.new(0.8, 0.8, 0.8)
+			rocket.Size = Vector3.new(1.0, 1.0, 1.0)
 			rocket.Shape = Enum.PartType.Ball
 			rocket.Material = Enum.Material.Neon
 			rocket.Color = col
@@ -3660,28 +3856,429 @@ local function launchCastleFireworks(originPos: Vector3)
 			rocket.CanCollide = false
 			rocket.Parent = Workspace
 
-			local tw = TweenService:Create(rocket, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			-- Trilha de faíscas na subida
+			local trail = Instance.new("ParticleEmitter")
+			trail.Color = ColorSequence.new(Color3.fromRGB(255, 240, 165), col)
+			trail.Size = NumberSequence.new(0.7, 0)
+			trail.Transparency = NumberSequence.new(0.1, 1)
+			trail.Lifetime = NumberRange.new(0.25, 0.5)
+			trail.Speed = NumberRange.new(2, 6)
+			trail.Rate = 45
+			trail.Parent = rocket
+
+			local tw = TweenService:Create(rocket, TweenInfo.new(1.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Position = endPos,
 			})
 			tw:Play()
 			tw.Completed:Wait()
 
+			trail.Enabled = false
+
+			-- Estouro sonoro 3D
+			local boom = Instance.new("Sound")
+			boom.SoundId = "rbxassetid://12222084"
+			boom.Volume = 0.75
+			boom.PlaybackSpeed = 0.85 + math.random() * 0.3
+			boom.RollOffMaxDistance = 160
+			boom.Parent = rocket
+			boom:Play()
+
+			-- Clarão luminoso no céu
+			local flash = Instance.new("PointLight")
+			flash.Color = col
+			flash.Range = 50
+			flash.Brightness = 4.5
+			flash.Parent = rocket
+			TweenService:Create(flash, TweenInfo.new(0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Brightness = 0,
+			}):Play()
+
+			-- Explosão gigante de partículas
 			local pe = Instance.new("ParticleEmitter")
 			pe.Color = ColorSequence.new(col, Color3.fromRGB(255, 255, 255))
-			pe.Size = NumberSequence.new(1.3, 0)
+			pe.Size = NumberSequence.new(2.0, 0)
 			pe.Transparency = NumberSequence.new(0, 1)
-			pe.Lifetime = NumberRange.new(0.8, 1.4)
-			pe.Speed = NumberRange.new(14, 28)
+			pe.Lifetime = NumberRange.new(1.1, 1.8)
+			pe.Speed = NumberRange.new(24, 48)
 			pe.SpreadAngle = Vector2.new(180, 180)
-			pe.Acceleration = Vector3.new(0, -14, 0)
+			pe.Acceleration = Vector3.new(0, -16, 0)
 			pe.Rate = 0
 			pe.Parent = rocket
 			rocket.Transparency = 1
-			pe:Emit(45)
+			pe:Emit(85)
 
-			Debris:AddItem(rocket, 1.8)
+			Debris:AddItem(rocket, 2.5)
 		end)
 	end
+end
+
+-- Spawna um fantasma 3D translúcido saindo da porta da Casa do Terror
+local function spawnHauntedGhost(doorCF: CFrame, index: number, fxParent: Instance)
+	local ghost = Instance.new("Model")
+	ghost.Name = "Ghost_" .. tostring(index)
+	ghost.Parent = fxParent
+
+	local xStart = (index - 2) * 1.4
+	local startCF = doorCF * CFrame.new(xStart, 0.2, 0.4) * CFrame.Angles(0, math.pi, 0)
+	local ghostCol = if index == 2 then Color3.fromRGB(165, 255, 240) else Color3.fromRGB(220, 200, 255)
+
+	local body = makeFXPart(
+		"Body",
+		Vector3.new(2.4, 2.1, 2.1),
+		startCF * CFrame.Angles(0, 0, math.rad(90)),
+		ghostCol,
+		ghost,
+		Enum.PartType.Cylinder,
+		Enum.Material.ForceField,
+		0.22
+	)
+	ghost.PrimaryPart = body
+
+	makeFXPart(
+		"Head",
+		Vector3.new(2.15, 2.15, 2.15),
+		startCF * CFrame.new(0, 1.2, 0),
+		ghostCol,
+		ghost,
+		Enum.PartType.Ball,
+		Enum.Material.Neon,
+		0.32
+	)
+	makeFXPart(
+		"Skirt",
+		Vector3.new(0.75, 2.55, 2.55),
+		startCF * CFrame.new(0, -1.0, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		ghostCol,
+		ghost,
+		Enum.PartType.Cylinder,
+		Enum.Material.Neon,
+		0.45
+	)
+	for _, ex in ipairs({ -0.45, 0.45 }) do
+		makeFXPart(
+			"Eye",
+			Vector3.new(0.36, 0.42, 0.28),
+			startCF * CFrame.new(ex, 1.28, -0.95),
+			Color3.fromRGB(20, 10, 35),
+			ghost,
+			Enum.PartType.Ball,
+			Enum.Material.Neon,
+			0.05
+		)
+	end
+	makeFXPart(
+		"Mouth",
+		Vector3.new(0.55, 0.72, 0.26),
+		startCF * CFrame.new(0, 0.78, -0.96),
+		Color3.fromRGB(30, 12, 50),
+		ghost,
+		Enum.PartType.Ball,
+		Enum.Material.SmoothPlastic,
+		0.1
+	)
+	local gl = Instance.new("PointLight")
+	gl.Color = ghostCol
+	gl.Range = 14
+	gl.Brightness = 1.6
+	gl.Parent = body
+
+	Debris:AddItem(ghost, 8.8)
+
+	task.spawn(function()
+		local spreadX = (index - 2) * 5.2
+		local dur = 8.0
+		local elapsed = 0
+		while elapsed < dur and ghost.Parent do
+			local dt = RunService.Heartbeat:Wait()
+			elapsed += dt
+			local p = math.clamp(elapsed / dur, 0, 1)
+			local distZ = 0.4 + p * 18.0
+			local swayX = xStart + (spreadX - xStart) * math.min(p * 1.4, 1) + math.sin(elapsed * 2.8 + index * 2.0) * 2.4
+			local hoverY = 0.2 + math.sin(elapsed * 3.6 + index) * 0.85 + p * 4.5
+			local targetPos = (doorCF * CFrame.new(swayX, hoverY, distZ)).Position
+			local nextPos = (doorCF * CFrame.new(
+				xStart + (spreadX - xStart) * math.min((p + 0.03) * 1.4, 1) + math.sin((elapsed + 0.2) * 2.8 + index * 2.0) * 2.4,
+				hoverY,
+				distZ + 0.8
+			)).Position
+			ghost:PivotTo(CFrame.lookAt(targetPos, nextPos) * CFrame.Angles(0, 0, math.rad(90)))
+			-- Suaviza sumiço no final
+			if p > 0.75 then
+				local fade = (p - 0.75) / 0.25
+				for _, child in ipairs(ghost:GetChildren()) do
+					if child:IsA("BasePart") then
+						child.Transparency = math.clamp(0.35 + fade * 0.65, 0, 1)
+					end
+				end
+			end
+		end
+		if ghost.Parent then
+			ghost:Destroy()
+		end
+	end)
+end
+
+-- Spawna um zumbi 3D articulado caminhando para fora da Casa do Terror
+local function spawnHauntedZombie(doorCF: CFrame, index: number, fxParent: Instance)
+	local zombie = Instance.new("Model")
+	zombie.Name = "Zombie_" .. tostring(index)
+	zombie.Parent = fxParent
+
+	local xStart = if index == 1 then -1.5 else 1.5
+	local startCF = doorCF * CFrame.new(xStart, -0.4, 0.3) * CFrame.Angles(0, math.pi, 0)
+	local skinCol = Color3.fromRGB(108, 158, 92)
+	local shirtCol = if index == 1 then Color3.fromRGB(68, 78, 96) else Color3.fromRGB(92, 68, 74)
+	local pantsCol = Color3.fromRGB(48, 52, 62)
+
+	local torso = makeFXPart("Torso", Vector3.new(1.5, 1.9, 0.85), startCF, shirtCol, zombie)
+	zombie.PrimaryPart = torso
+
+	makeFXPart("Head", Vector3.new(1.25, 1.25, 1.25), startCF * CFrame.new(0, 1.55, 0), skinCol, zombie, Enum.PartType.Ball)
+	for _, ex in ipairs({ -0.28, 0.28 }) do
+		makeFXPart(
+			"Eye",
+			Vector3.new(0.24, 0.24, 0.2),
+			startCF * CFrame.new(ex, 1.62, -0.56),
+			Color3.fromRGB(255, 45, 45),
+			zombie,
+			Enum.PartType.Ball,
+			Enum.Material.Neon
+		)
+	end
+	-- Braços estendidos para frente (-Z do zumbi)
+	for _, sx in ipairs({ -1.0, 1.0 }) do
+		makeFXPart(
+			"Arm",
+			Vector3.new(1.8, 0.48, 0.48),
+			startCF * CFrame.new(sx, 0.55, -0.95) * CFrame.Angles(0, math.rad(90), 0),
+			skinCol,
+			zombie,
+			Enum.PartType.Cylinder
+		)
+	end
+	-- Pernas cilíndricas
+	for _, lx in ipairs({ -0.4, 0.4 }) do
+		makeFXPart(
+			"Leg",
+			Vector3.new(1.6, 0.56, 0.56),
+			startCF * CFrame.new(lx, -1.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			pantsCol,
+			zombie,
+			Enum.PartType.Cylinder
+		)
+	end
+
+	Debris:AddItem(zombie, 8.8)
+
+	task.spawn(function()
+		local spreadX = if index == 1 then -3.6 else 3.6
+		local dur = 8.0
+		local elapsed = 0
+		while elapsed < dur and zombie.Parent do
+			local dt = RunService.Heartbeat:Wait()
+			elapsed += dt
+			local p = math.clamp(elapsed / dur, 0, 1)
+			local distZ = 0.5 + p * 14.5
+			local curX = xStart + (spreadX - xStart) * math.min(p * 1.2, 1)
+			local lurch = math.sin(elapsed * 7.5 + index) * 0.14
+			local waddle = math.sin(elapsed * 6.0 + index) * 0.08
+			local curPos = (doorCF * CFrame.new(curX, -0.4 + math.abs(lurch), distZ)).Position
+			local lookPos = (doorCF * CFrame.new(curX, -0.4 + math.abs(lurch), distZ + 2.0)).Position
+			zombie:PivotTo(CFrame.lookAt(curPos, lookPos) * CFrame.Angles(0, 0, waddle))
+		end
+		if zombie.Parent then
+			-- Puff roxo quando o zumbi desaparece
+			local puff = makeFXPart("ZombiePuff", Vector3.new(1, 1, 1), zombie:GetPivot(), Color3.fromRGB(160, 80, 220), Workspace, nil, nil, 1)
+			local pe = Instance.new("ParticleEmitter")
+			pe.Color = ColorSequence.new(Color3.fromRGB(160, 80, 220), Color3.fromRGB(60, 30, 80))
+			pe.Size = NumberSequence.new(2.2, 0)
+			pe.Transparency = NumberSequence.new(0.2, 1)
+			pe.Lifetime = NumberRange.new(0.6, 1.1)
+			pe.Speed = NumberRange.new(4, 10)
+			pe.SpreadAngle = Vector2.new(180, 180)
+			pe.Rate = 0
+			pe.Parent = puff
+			pe:Emit(22)
+			Debris:AddItem(puff, 1.5)
+			zombie:Destroy()
+		end
+	end)
+end
+
+local function triggerHauntedEntities(attraction: Model, doorPart: BasePart, player: Player)
+	-- Som 3D assustador saindo da porta
+	local scareSound = Instance.new("Sound")
+	scareSound.Name = "HauntedScareSound"
+	scareSound.SoundId = "rbxassetid://9118828562"
+	scareSound.Volume = 1.5
+	scareSound.RollOffMaxDistance = 75
+	scareSound.Parent = doorPart
+	scareSound:Play()
+	Debris:AddItem(scareSound, 6)
+
+	-- Dispara susto visual + sonoro na tela de quem clicou
+	HauntedFX:FireClient(player)
+
+	local fxFolder = Instance.new("Folder")
+	fxFolder.Name = "HauntedEntitiesFX"
+	fxFolder.Parent = Workspace
+	Debris:AddItem(fxFolder, 9.5)
+
+	local doorCF = doorPart.CFrame
+	for i = 1, 3 do
+		task.delay((i - 1) * 0.35, function()
+			if attraction.Parent and fxFolder.Parent then
+				spawnHauntedGhost(doorCF, i, fxFolder)
+			end
+		end)
+	end
+	for i = 1, 2 do
+		task.delay(0.25 + (i - 1) * 0.55, function()
+			if attraction.Parent and fxFolder.Parent then
+				spawnHauntedZombie(doorCF, i, fxFolder)
+			end
+		end)
+	end
+end
+
+-- Cria efeito visual e contagem regressiva de manutenção por 30s após sabotagem
+local function applyMaintenance(attraction: Model, promptPart: BasePart, ownerId: number, attrName: string, saboteurName: string)
+	attraction:SetAttribute("InMaintenance", true)
+
+	local oldFx = attraction:FindFirstChild("MaintenanceFX")
+	if oldFx then
+		oldFx:Destroy()
+	end
+	local fxFolder = Instance.new("Folder")
+	fxFolder.Name = "MaintenanceFX"
+	fxFolder.Parent = attraction
+
+	local bbCF, bbSize = attraction:GetBoundingBox()
+	local fxPos = if attraction.Name == "MontanhaRussa"
+		then (promptPart.Position + Vector3.new(0, 5.5, 0))
+		else Vector3.new(bbCF.Position.X, math.clamp(bbCF.Position.Y + bbSize.Y * 0.5 + 2.5, 9, 28), bbCF.Position.Z)
+
+	-- Farol giratório/piscante de alerta
+	local beacon = makeFXPart(
+		"WarningBeacon",
+		Vector3.new(2.2, 2.2, 2.2),
+		CFrame.new(fxPos),
+		Color3.fromRGB(255, 130, 0),
+		fxFolder,
+		Enum.PartType.Ball,
+		Enum.Material.Neon,
+		0.1
+	)
+	local bLight = Instance.new("PointLight")
+	bLight.Color = Color3.fromRGB(255, 140, 0)
+	bLight.Range = 28
+	bLight.Brightness = 3
+	bLight.Parent = beacon
+
+	-- Fumaça escura + faíscas elétricas no painel sabotado
+	local sparkAnchor = makeFXPart(
+		"SabotageSparks",
+		Vector3.new(0.8, 0.8, 0.8),
+		CFrame.new(promptPart.Position + Vector3.new(0, 0.6, 0)),
+		Color3.fromRGB(255, 160, 0),
+		fxFolder,
+		nil,
+		nil,
+		1
+	)
+	local smoke = Instance.new("Smoke")
+	smoke.Color = Color3.fromRGB(48, 48, 56)
+	smoke.Opacity = 0.55
+	smoke.RiseVelocity = 5
+	smoke.Size = 3.5
+	smoke.Parent = sparkAnchor
+
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 240, 120), Color3.fromRGB(255, 110, 0))
+	sparks.Size = NumberSequence.new(0.45, 0)
+	sparks.Lifetime = NumberRange.new(0.25, 0.55)
+	sparks.Speed = NumberRange.new(6, 14)
+	sparks.SpreadAngle = Vector2.new(120, 120)
+	sparks.Rate = 18
+	sparks.Parent = sparkAnchor
+
+	-- Placa 3D discreta (AlwaysOnTop = false) com contagem regressiva
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromScale(7.5, 2.2)
+	bb.StudsOffset = Vector3.new(0, 2.8, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 65
+	bb.Parent = beacon
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.fromScale(1, 1)
+	bg.BackgroundColor3 = Color3.fromRGB(36, 20, 18)
+	bg.BackgroundTransparency = 0.1
+	bg.BorderSizePixel = 0
+	bg.Parent = bb
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.25, 0)
+	corner.Parent = bg
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(255, 155, 25)
+	stroke.Thickness = 2.2
+	stroke.Parent = bg
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Size = UDim2.fromScale(0.92, 0.54)
+	titleLbl.Position = UDim2.fromScale(0.04, 0.06)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Text = "⚠️ EM MANUTENÇÃO"
+	titleLbl.TextColor3 = Color3.fromRGB(255, 210, 65)
+	titleLbl.TextScaled = true
+	titleLbl.Font = Enum.Font.FredokaOne
+	titleLbl.Parent = bg
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.Size = UDim2.fromScale(0.92, 0.36)
+	subLbl.Position = UDim2.fromScale(0.04, 0.58)
+	subLbl.BackgroundTransparency = 1
+	subLbl.Text = "Retorna em 30s..."
+	subLbl.TextColor3 = Color3.fromRGB(255, 245, 235)
+	subLbl.TextScaled = true
+	subLbl.Font = Enum.Font.GothamBold
+	subLbl.Parent = bg
+
+	local ownerPlayer = Players:GetPlayerByUserId(ownerId)
+	if ownerPlayer then
+		NotifyPlayer:FireClient(ownerPlayer, "🚨 " .. saboteurName .. " sabotou " .. attrName .. "! Manutenção por 30s.", "error")
+	end
+
+	task.spawn(function()
+		for sec = 30, 1, -1 do
+			if not attraction.Parent then
+				break
+			end
+			subLbl.Text = "Retorna em " .. tostring(sec) .. "s..."
+			if sec % 2 == 0 then
+				beacon.Color = Color3.fromRGB(255, 130, 0)
+				bLight.Color = Color3.fromRGB(255, 130, 0)
+			else
+				beacon.Color = Color3.fromRGB(255, 235, 60)
+				bLight.Color = Color3.fromRGB(255, 235, 60)
+			end
+			task.wait(1)
+		end
+
+		if fxFolder.Parent then
+			fxFolder:Destroy()
+		end
+		if attraction.Parent then
+			attraction:SetAttribute("InMaintenance", false)
+			attraction:SetAttribute("ProtectedUntil", os.clock() + 45)
+			local ownerNow = Players:GetPlayerByUserId(ownerId)
+			if ownerNow then
+				NotifyPlayer:FireClient(ownerNow, "✅ " .. attrName .. " saiu da manutenção!", "success")
+			end
+		end
+	end)
 end
 
 ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
@@ -3695,6 +4292,46 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt,
 	end
 	local attraction = prompt:FindFirstAncestorOfClass("Model")
 	if not attraction then
+		return
+	end
+
+	-- Ação especial: Sabotar atração de OUTRO jogador (manutenção por 30s)
+	if actionType == "Sabotage" then
+		local plotModel = getPlotModel(attraction)
+		local ownerId = if plotModel then plotModel:GetAttribute("OwnerUserId") else nil
+		if type(ownerId) ~= "number" or ownerId <= 0 then
+			NotifyPlayer:FireClient(player, "Este parque está livre — não há nada para sabotar!", "info")
+			return
+		end
+		if ownerId == player.UserId then
+			NotifyPlayer:FireClient(player, "Você não pode sabotar o seu próprio parque!", "error")
+			return
+		end
+		if attraction:GetAttribute("InMaintenance") == true then
+			NotifyPlayer:FireClient(player, "Esta atração já está em manutenção!", "info")
+			return
+		end
+		local protUntil = attraction:GetAttribute("ProtectedUntil")
+		if type(protUntil) == "number" and protUntil > os.clock() then
+			local remProt = math.ceil(protUntil - os.clock())
+			NotifyPlayer:FireClient(player, "Atração protegida contra sabotagem por " .. tostring(remProt) .. "s!", "info")
+			return
+		end
+		local ok, rem = checkCooldown(player, "Sabotage", 20)
+		if not ok then
+			NotifyPlayer:FireClient(player, "Aguarde " .. tostring(rem) .. "s para sabotar novamente!", "info")
+			return
+		end
+
+		local attrName = tostring(prompt:GetAttribute("AttractionName") or attraction.Name)
+		applyMaintenance(attraction, promptPart, ownerId, attrName, player.DisplayName)
+		NotifyPlayer:FireClient(player, "💥 Você sabotou " .. attrName .. "! Em manutenção por 30s!", "success")
+		return
+	end
+
+	-- Bloqueia interações normais enquanto a atração estiver em manutenção
+	if attraction:GetAttribute("InMaintenance") == true then
+		NotifyPlayer:FireClient(player, "🔧 Esta atração está em manutenção! Aguarde liberar.", "error")
 		return
 	end
 
@@ -3750,7 +4387,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt,
 		NotifyPlayer:FireClient(player, "🎟️ Ingresso bônus emitido! +" .. NumberFormat.formatCash(bonus), "cash")
 
 	elseif actionType == "HauntedScare" then
-		local ok, rem = checkCooldown(player, "HauntedScare", 45)
+		local ok, rem = checkCooldown(player, "HauntedScare", 20)
 		if not ok then
 			NotifyPlayer:FireClient(player, "Aguarde " .. tostring(rem) .. "s para explorar novamente!", "info")
 			return
@@ -3759,12 +4396,19 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt,
 		if not data then
 			return
 		end
+		local doorPart = attraction:FindFirstChild("Door")
+		if doorPart and doorPart:IsA("BasePart") then
+			triggerHauntedEntities(attraction, doorPart, player)
+		else
+			HauntedFX:FireClient(player)
+		end
+
 		local bonus = math.max(15, math.floor(TycoonConfig.getWheelMaxPrize(data.UnlockedItems) * 0.35))
 		data.Cash += bonus
 		CashFeedback:FireClient(player, bonus, promptPart.Position)
 		BuildEffect:FireClient(player, promptPart.Position + Vector3.new(0, 3, 0), Color3.fromRGB(165, 85, 255))
 		StateSync.sync(player)
-		NotifyPlayer:FireClient(player, "👻 Você sobreviveu à Casa do Terror! +" .. NumberFormat.formatCash(bonus), "success")
+		NotifyPlayer:FireClient(player, "👻 BUUU! Fantasmas e zumbis saíram da Casa do Terror! +" .. NumberFormat.formatCash(bonus), "success")
 
 	elseif actionType == "CastleFireworks" then
 		local ok, rem = checkCooldown(player, "CastleFireworks", 15)
@@ -3774,7 +4418,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt,
 		end
 		local cPos = attraction:GetBoundingBox().Position
 		launchCastleFireworks(Vector3.new(cPos.X, 1, cPos.Z))
-		NotifyPlayer:FireClient(player, "🎆 Show de fogos no Castelo Mágico!", "success")
+		NotifyPlayer:FireClient(player, "🎆 Grande show de fogos altos no Castelo Mágico!", "success")
 	end
 end)
 
@@ -3794,7 +4438,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000006">
+    <Item class="ModuleScript" referent="RBX000007">
       <Properties>
         <string name="Name">DataManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3977,7 +4621,7 @@ return DataManager
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000007">
+    <Item class="Script" referent="RBX000008">
       <Properties>
         <string name="Name">InitRemotes</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4022,10 +4666,11 @@ ensureRemote("RemoteFunction", "BuySkinRobux")
 ensureRemote("RemoteFunction", "EquipSkin")
 ensureRemote("RemoteEvent", "RideState")
 ensureRemote("RemoteEvent", "ExitRide")
+ensureRemote("RemoteEvent", "HauntedFX")
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000008">
+    <Item class="Script" referent="RBX000009">
       <Properties>
         <string name="Name">Monetization</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4138,7 +4783,7 @@ end
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000009">
+    <Item class="Script" referent="RBX000010">
       <Properties>
         <string name="Name">ParkLife</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4445,7 +5090,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000010">
+    <Item class="ModuleScript" referent="RBX000011">
       <Properties>
         <string name="Name">PlotManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5031,7 +5676,7 @@ return PlotManager
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000011">
+    <Item class="Script" referent="RBX000012">
       <Properties>
         <string name="Name">ProgressionAndSocial</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5537,7 +6182,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000012">
+    <Item class="Script" referent="RBX000013">
       <Properties>
         <string name="Name">SkinShopManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5662,7 +6307,7 @@ end
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000013">
+    <Item class="ModuleScript" referent="RBX000014">
       <Properties>
         <string name="Name">StateSync</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5827,7 +6472,7 @@ return StateSync
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000014">
+    <Item class="Script" referent="RBX000015">
       <Properties>
         <string name="Name">TycoonServer</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5899,7 +6544,9 @@ local function startDropperLoop(plot: PlotManager.PlotInstance, item: TycoonConf
 
 	task.spawn(function()
 		while plot.Owner ~= nil and plot.ActiveDroppers[item.Id] do
-			if #plot.DropsFolder:GetChildren() < MAX_DROPS_PER_PLOT then
+			local built = plot.BuildsFolder:FindFirstChild(item.Id)
+			local inMaint = built ~= nil and built:GetAttribute("InMaintenance") == true
+			if not inMaint and #plot.DropsFolder:GetChildren() < MAX_DROPS_PER_PLOT then
 				local drop = Instance.new("Part")
 				drop.Name = "TicketDrop"
 				drop.Size = Vector3.new(1.8, 0.35, 1.1)
@@ -6199,7 +6846,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000015">
+    <Item class="Script" referent="RBX000016">
       <Properties>
         <string name="Name">WorldBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -6556,38 +7203,43 @@ spawnLoc.Duration = 0
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX000058">
+  <Item class="StarterPlayer" referent="RBX000059">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="RBX000059">
+    <Item class="StarterPlayerScripts" referent="RBX000060">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="LocalScript" referent="RBX000016">
+      <Item class="LocalScript" referent="RBX000017">
         <Properties>
           <string name="Name">ClientAnimations</string>
           <ProtectedString name="Source"><![CDATA[--!strict
 -- ClientAnimations.client.luau
--- Animações 100% client-side (60 FPS) via CollectionService + efeitos visuais de feedback
+-- Animações 100% client-side (60 FPS) via CollectionService, resistentes à replicação assíncrona:
+-- Carrossel (6 montarias), Roda-Gigante (8 cabines), Queda Livre, Montanha-Russa (parque inteiro),
+-- Bate-Bate (4 carrinhos), Pets, pausa automática em manutenção, filtro de sabotagem e susto HauntedFX.
 
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local CoasterTrack = require(Shared:WaitForChild("CoasterTrack"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
 local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
 local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+local HauntedFX = Remotes:WaitForChild("HauntedFX") :: RemoteEvent
 
 local localPlayer = Players.LocalPlayer
 local activeRide: { Seat: Seat, ExitCF: CFrame, Title: string }? = nil
@@ -6677,12 +7329,32 @@ RideState.OnClientEvent:Connect(function(isRiding: boolean, seatPart: Seat?, exi
 	end
 end)
 
--- Função paramétrica idêntica à de AttractionBuilder para alinhamento exato do trilho
-local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
-	local x = math.cos(t) * rx
-	local z = math.sin(t) * rz
-	local y = baseH + math.max(0, math.sin(t * 2)) * hillH + (math.cos(t) * 0.5 + 0.5) * 3.0
-	return Vector3.new(x, y, z)
+-- Aguarda estabilização curta para evitar mover um Model antes de todas as peças replicarem
+local function waitForStableChildren(container: Instance, maxWait: number)
+	local deadline = os.clock() + maxWait
+	local lastCount = #container:GetDescendants()
+	local stableSince = os.clock()
+	while os.clock() < deadline and container.Parent do
+		task.wait(0.08)
+		local count = #container:GetDescendants()
+		if count ~= lastCount then
+			lastCount = count
+			stableSince = os.clock()
+		elseif (os.clock() - stableSince) >= 0.22 then
+			break
+		end
+	end
+end
+
+local function isUnderMaintenance(inst: Instance): boolean
+	local cur: Instance? = inst
+	while cur and cur.Name ~= "TycoonPlots" do
+		if cur:GetAttribute("InMaintenance") == true then
+			return true
+		end
+		cur = cur.Parent
+	end
+	return false
 end
 
 -- ==========================================
@@ -6692,6 +7364,7 @@ type CarouselCache = {
 	PivotCF: CFrame,
 	RoofParts: { { Part: BasePart, Offset: CFrame } },
 	Mounts: { { Pole: BasePart?, PoleOffset: CFrame?, Figure: Model?, FigOffset: CFrame?, Phase: number } },
+	Conns: { RBXScriptConnection },
 }
 type FerrisCache = {
 	PivotCF: CFrame,
@@ -6699,6 +7372,7 @@ type FerrisCache = {
 	Radius: number,
 	WheelParts: { { Part: BasePart, Offset: CFrame } },
 	Gondolas: { { Model: Model, AngleOffset: number } },
+	Conns: { RBXScriptConnection },
 }
 type DropTowerCache = {
 	Gondola: Model,
@@ -6709,11 +7383,6 @@ type DropTowerCache = {
 type CoasterCache = {
 	Origin: CFrame,
 	Train: Model,
-	Rx: number,
-	Rz: number,
-	HillH: number,
-	BaseH: number,
-	IsRocket: boolean,
 }
 type BumperCache = {
 	Origin: CFrame,
@@ -6727,80 +7396,174 @@ local coasters: { [Instance]: CoasterCache } = {}
 local bumpers: { [Instance]: BumperCache } = {}
 local pets: { [Instance]: { Model: Model, OwnerUserId: number, Snapped: boolean } } = {}
 
+local function cleanupCache(cache: { [Instance]: any }, inst: Instance)
+	local entry = cache[inst]
+	if entry and entry.Conns then
+		for _, conn in ipairs(entry.Conns) do
+			conn:Disconnect()
+		end
+	end
+	cache[inst] = nil
+end
+
 local function registerCarousel(inst: Instance)
 	if not inst:IsA("Model") or carousels[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local spinGroup = inst:WaitForChild("SpinGroup", 5)
-	if not pivot or not spinGroup then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local spinGroup = inst:WaitForChild("SpinGroup", 10)
+	local roof = if spinGroup then spinGroup:WaitForChild("Roof", 10) else nil
+	if not pivot or not spinGroup or not roof or not inst.Parent then
 		return
 	end
 	local pivotCF = pivot.CFrame
-	local roofParts = {}
-	local roof = spinGroup:FindFirstChild("Roof")
-	if roof then
-		for _, child in ipairs(roof:GetDescendants()) do
-			if child:IsA("BasePart") then
-				table.insert(roofParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
-			end
+	local seenRoof: { [Instance]: boolean } = {}
+	local cache: CarouselCache = {
+		PivotCF = pivotCF,
+		RoofParts = {},
+		Mounts = {},
+		Conns = {},
+	}
+	carousels[inst] = cache
+
+	local function addRoofPart(d: Instance)
+		if d:IsA("BasePart") and not seenRoof[d] then
+			seenRoof[d] = true
+			table.insert(cache.RoofParts, { Part = d, Offset = pivotCF:ToObjectSpace(d.CFrame) })
 		end
 	end
-	local mounts = {}
-	for i = 1, 6 do
-		local mount = spinGroup:FindFirstChild("Mount_" .. tostring(i))
-		if mount then
-			local pole = mount:FindFirstChild("Pole") :: BasePart?
-			local fig = mount:FindFirstChild("Figure") :: Model?
-			table.insert(mounts, {
+	for _, d in ipairs(roof:GetDescendants()) do
+		addRoofPart(d)
+	end
+	table.insert(cache.Conns, roof.DescendantAdded:Connect(addRoofPart))
+
+	local expectedMounts = (inst:GetAttribute("ExpectedMounts") :: number?) or 6
+	for i = 1, expectedMounts do
+		task.spawn(function()
+			local mount = spinGroup:WaitForChild("Mount_" .. tostring(i), 10)
+			if not mount or not inst.Parent or carousels[inst] ~= cache then
+				return
+			end
+			local pole = mount:WaitForChild("Pole", 10) :: BasePart?
+			local fig = mount:WaitForChild("Figure", 10) :: Model?
+			local body = if fig then fig:WaitForChild("Body", 10) :: BasePart? else nil
+			if fig then
+				fig:WaitForChild("RideSeat", 10)
+				waitForStableChildren(fig, 0.9)
+				if body and not fig.PrimaryPart then
+					fig.PrimaryPart = body
+				end
+			end
+			if not inst.Parent or carousels[inst] ~= cache then
+				return
+			end
+			table.insert(cache.Mounts, {
 				Pole = pole,
 				PoleOffset = if pole then pivotCF:ToObjectSpace(pole.CFrame) else nil,
 				Figure = fig,
-				FigOffset = if fig and fig.PrimaryPart then pivotCF:ToObjectSpace(fig:GetPivot()) else nil,
-				Phase = i * math.pi,
+				FigOffset = if fig and body then pivotCF:ToObjectSpace(body.CFrame) else nil,
+				Phase = (i - 1) * math.pi,
 			})
-		end
+		end)
 	end
-	carousels[inst] = { PivotCF = pivotCF, RoofParts = roofParts, Mounts = mounts }
 end
 
 local function registerFerrisWheel(inst: Instance)
 	if not inst:IsA("Model") or ferrisWheels[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local wheelGroup = inst:WaitForChild("WheelGroup", 5)
-	if not pivot or not wheelGroup then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local wheelGroup = inst:WaitForChild("WheelGroup", 10)
+	if not pivot or not wheelGroup or not inst.Parent then
 		return
 	end
 	local pivotCF = pivot.CFrame
-	local wheelParts = {}
-	local gondolas = {}
-	for _, child in ipairs(wheelGroup:GetChildren()) do
-		if child:IsA("BasePart") then
-			table.insert(wheelParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
-		elseif child:IsA("Model") and string.sub(child.Name, 1, 8) == "Gondola_" then
-			local aOff = child:GetAttribute("AngleOffset")
-			if type(aOff) == "number" then
-				table.insert(gondolas, { Model = child, AngleOffset = aOff })
-			end
-		end
-	end
-	ferrisWheels[inst] = {
+	local seenParts: { [Instance]: boolean } = {}
+	local seenGondolas: { [Instance]: boolean } = {}
+	local cache: FerrisCache = {
 		PivotCF = pivotCF,
 		RotOnlyY = pivotCF - pivotCF.Position,
 		Radius = (inst:GetAttribute("Radius") :: number?) or 12.8,
-		WheelParts = wheelParts,
-		Gondolas = gondolas,
+		WheelParts = {},
+		Gondolas = {},
+		Conns = {},
 	}
+	ferrisWheels[inst] = cache
+
+	local function addWheelPart(child: Instance)
+		if child:IsA("BasePart") and not seenParts[child] then
+			seenParts[child] = true
+			table.insert(cache.WheelParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
+		end
+	end
+
+	local function addGondola(child: Instance)
+		if not child:IsA("Model") or string.sub(child.Name, 1, 8) ~= "Gondola_" or seenGondolas[child] then
+			return
+		end
+		seenGondolas[child] = true
+		task.spawn(function()
+			local hanger = child:WaitForChild("Hanger", 10) :: BasePart?
+			child:WaitForChild("RideSeat", 10)
+			waitForStableChildren(child, 0.9)
+			if not child.Parent or not inst.Parent or ferrisWheels[inst] ~= cache then
+				return
+			end
+			if hanger and not child.PrimaryPart then
+				child.PrimaryPart = hanger
+			end
+			local aOff = child:GetAttribute("AngleOffset")
+			if type(aOff) ~= "number" then
+				local idxNum = tonumber(string.sub(child.Name, 9)) or 1
+				aOff = ((idxNum - 1) / 8) * math.pi * 2
+			end
+			if child.PrimaryPart then
+				table.insert(cache.Gondolas, { Model = child, AngleOffset = aOff })
+			end
+		end)
+	end
+
+	for _, child in ipairs(wheelGroup:GetChildren()) do
+		if child:IsA("BasePart") then
+			addWheelPart(child)
+		elseif child:IsA("Model") then
+			addGondola(child)
+		end
+	end
+
+	table.insert(cache.Conns, wheelGroup.ChildAdded:Connect(function(child)
+		if child:IsA("BasePart") then
+			addWheelPart(child)
+		elseif child:IsA("Model") then
+			addGondola(child)
+		end
+	end))
+
+	local expectedGondolas = (inst:GetAttribute("ExpectedGondolas") :: number?) or 8
+	for i = 1, expectedGondolas do
+		task.spawn(function()
+			local g = wheelGroup:WaitForChild("Gondola_" .. tostring(i), 10)
+			if g then
+				addGondola(g)
+			end
+		end)
+	end
 end
 
 local function registerDropTower(inst: Instance)
 	if not inst:IsA("Model") or dropTowers[inst] then
 		return
 	end
-	local gondola = inst:WaitForChild("Gondola", 5) :: Model?
-	if not gondola or not gondola.PrimaryPart then
+	local gondola = inst:WaitForChild("Gondola", 10) :: Model?
+	if not gondola then
+		return
+	end
+	local ring = gondola:WaitForChild("Ring", 10) :: BasePart?
+	waitForStableChildren(gondola, 0.9)
+	if ring and not gondola.PrimaryPart then
+		gondola.PrimaryPart = ring
+	end
+	if not gondola.PrimaryPart or not inst.Parent then
 		return
 	end
 	local minY = (inst:GetAttribute("MinY") :: number?) or 3.2
@@ -6809,7 +7572,7 @@ local function registerDropTower(inst: Instance)
 		Gondola = gondola,
 		StartCF = gondola:GetPivot(),
 		Travel = math.max(4, maxY - minY),
-		Seed = (math.random() * 6),
+		Seed = math.random() * 6,
 	}
 end
 
@@ -6817,19 +7580,23 @@ local function registerCoaster(inst: Instance)
 	if not inst:IsA("Model") or coasters[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local train = inst:WaitForChild("CoasterTrain", 5) :: Model?
-	if not pivot or not train or not train.PrimaryPart then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local train = inst:WaitForChild("CoasterTrain", 10) :: Model?
+	if not pivot or not train then
+		return
+	end
+	local core = train:WaitForChild("Core", 10) :: BasePart?
+	train:WaitForChild("RideSeat", 10)
+	waitForStableChildren(train, 1.0)
+	if core and not train.PrimaryPart then
+		train.PrimaryPart = core
+	end
+	if not train.PrimaryPart or not inst.Parent then
 		return
 	end
 	coasters[inst] = {
 		Origin = pivot.CFrame,
 		Train = train,
-		Rx = (inst:GetAttribute("TrackRx") :: number?) or 26,
-		Rz = (inst:GetAttribute("TrackRz") :: number?) or 13,
-		HillH = (inst:GetAttribute("TrackHillH") :: number?) or 12.5,
-		BaseH = (inst:GetAttribute("TrackBaseH") :: number?) or 4.5,
-		IsRocket = train:FindFirstChild("RocketBody") ~= nil,
 	}
 end
 
@@ -6837,22 +7604,35 @@ local function registerBumper(inst: Instance)
 	if not inst:IsA("Model") or bumpers[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local carsFolder = inst:WaitForChild("CarsFolder", 5)
-	if not pivot or not carsFolder then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local carsFolder = inst:WaitForChild("CarsFolder", 10)
+	if not pivot or not carsFolder or not inst.Parent then
 		return
 	end
-	local cars = {}
-	for i, car in ipairs(carsFolder:GetChildren()) do
-		if car:IsA("Model") and car.PrimaryPart then
-			table.insert(cars, {
-				Model = car,
-				Phase = (i - 1) * (math.pi / 2),
-				IsUFO = car:FindFirstChild("Disc") ~= nil,
-			})
-		end
+	local cache: BumperCache = { Origin = pivot.CFrame, Cars = {} }
+	bumpers[inst] = cache
+
+	for i = 1, 4 do
+		task.spawn(function()
+			local car = carsFolder:WaitForChild("Car_" .. tostring(i), 10) :: Model?
+			if not car or not inst.Parent or bumpers[inst] ~= cache then
+				return
+			end
+			car:WaitForChild("RideSeat", 10)
+			waitForStableChildren(car, 0.8)
+			local primary = (car:FindFirstChild("Disc") or car:FindFirstChild("Bumper") or car.PrimaryPart) :: BasePart?
+			if primary and not car.PrimaryPart then
+				car.PrimaryPart = primary
+			end
+			if car.PrimaryPart and bumpers[inst] == cache then
+				table.insert(cache.Cars, {
+					Model = car,
+					Phase = (i - 1) * (math.pi / 2),
+					IsUFO = car:FindFirstChild("Disc") ~= nil,
+				})
+			end
+		end)
 	end
-	bumpers[inst] = { Origin = pivot.CFrame, Cars = cars }
 end
 
 local function registerPet(inst: Instance)
@@ -6873,7 +7653,7 @@ local function hookTag(tag: string, onAdd: (Instance) -> (), cache: { [Instance]
 		task.spawn(onAdd, inst)
 	end)
 	CollectionService:GetInstanceRemovedSignal(tag):Connect(function(inst)
-		cache[inst] = nil
+		cleanupCache(cache, inst)
 	end)
 end
 
@@ -6885,15 +7665,63 @@ hookTag("Anim_BumperCars", registerBumper, bumpers)
 hookTag("Anim_Pet", registerPet, pets)
 
 -- ==========================================
+-- FILTRO CLIENT-SIDE DE SABOTAGEM (só aparece em parques de OUTROS jogadores!)
+-- ==========================================
+local function getPlotModelFor(inst: Instance): Model?
+	local cur: Instance? = inst.Parent
+	while cur do
+		if cur:IsA("Model") and cur.Parent and cur.Parent.Name == "TycoonPlots" then
+			return cur
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+
+local function updateSabotagePrompt(prompt: ProximityPrompt)
+	local plotModel = getPlotModelFor(prompt)
+	local ownerId = if plotModel then plotModel:GetAttribute("OwnerUserId") else 0
+	local attraction = prompt:FindFirstAncestorOfClass("Model")
+	local inMaint = attraction ~= nil and attraction:GetAttribute("InMaintenance") == true
+	prompt.Enabled = (type(ownerId) == "number")
+		and (ownerId > 0)
+		and (ownerId ~= localPlayer.UserId)
+		and (not inMaint)
+end
+
+task.spawn(function()
+	local plotsFolder = Workspace:WaitForChild("TycoonPlots", 15)
+	if not plotsFolder then
+		return
+	end
+	plotsFolder.DescendantAdded:Connect(function(desc)
+		if desc:IsA("ProximityPrompt") and desc.Name == "SabotagePrompt" then
+			updateSabotagePrompt(desc)
+		end
+	end)
+	while true do
+		for _, desc in ipairs(plotsFolder:GetDescendants()) do
+			if desc:IsA("ProximityPrompt") and desc.Name == "SabotagePrompt" then
+				updateSabotagePrompt(desc)
+			end
+		end
+		task.wait(1.0)
+	end
+end)
+
+-- ==========================================
 -- LOOP PRINCIPAL 60 FPS (RenderStepped)
 -- ==========================================
 RunService.RenderStepped:Connect(function()
 	local t = os.clock()
 
-	-- Carrosséis
+	-- Carrosséis (teto + todas as 6 hastes + cavalos/capivaras subindo e descendo!)
 	for inst, cache in pairs(carousels) do
 		if not inst.Parent then
-			carousels[inst] = nil
+			cleanupCache(carousels, inst)
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local rotCF = cache.PivotCF * CFrame.Angles(0, t * 1.0, 0)
@@ -6908,15 +7736,18 @@ RunService.RenderStepped:Connect(function()
 			end
 			if m.Figure and m.FigOffset and m.Figure.Parent and m.Figure.PrimaryPart then
 				local bob = math.sin(t * 2.5 + m.Phase) * 0.85
-				m.Figure:PivotTo(rotCF * m.FigOffset * CFrame.new(0, bob, 0))
+				m.Figure:PivotTo(rotCF * CFrame.new(0, bob, 0) * m.FigOffset)
 			end
 		end
 	end
 
-	-- Rodas-Gigantes (aro vazado girando + cabines sempre em pé!)
+	-- Rodas-Gigantes (aro vazado girando + todas as 8 cabines sempre em pé!)
 	for inst, cache in pairs(ferrisWheels) do
 		if not inst.Parent then
-			ferrisWheels[inst] = nil
+			cleanupCache(ferrisWheels, inst)
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local wheelCF = cache.PivotCF * CFrame.Angles(t * 0.35, 0, 0)
@@ -6937,6 +7768,9 @@ RunService.RenderStepped:Connect(function()
 	for inst, cache in pairs(dropTowers) do
 		if not inst.Parent or not cache.Gondola.Parent then
 			dropTowers[inst] = nil
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local phase = (t + cache.Seed) % 12
@@ -6961,27 +7795,29 @@ RunService.RenderStepped:Connect(function()
 		cache.Gondola:PivotTo(CFrame.new(0, hRatio * cache.Travel, 0) * cache.StartCF)
 	end
 
-	-- Montanhas-Russas & Foguete seguindo o trilho 3D exato
+	-- Montanhas-Russas & Foguete percorrendo o parque inteiro via CoasterTrack compartilhado
 	for inst, cache in pairs(coasters) do
 		if not inst.Parent or not cache.Train.Parent then
 			coasters[inst] = nil
 			continue
 		end
-		local u = (t * 0.62) % (math.pi * 2)
-		local p = cache.Origin * sampleCoasterLocal(u, cache.Rx, cache.Rz, cache.HillH, cache.BaseH)
-		local pNext = cache.Origin * sampleCoasterLocal(u + 0.08, cache.Rx, cache.Rz, cache.HillH, cache.BaseH)
-		local cf = CFrame.lookAt(p + Vector3.new(0, 1.6, 0), pNext + Vector3.new(0, 1.6, 0))
-		if cache.IsRocket then
-			cache.Train:PivotTo(cf * CFrame.Angles(0, math.rad(90), 0))
-		else
-			cache.Train:PivotTo(cf)
+		if inst:GetAttribute("InMaintenance") == true then
+			continue
 		end
+		local u = (t * 0.32) % (math.pi * 2)
+		local p = cache.Origin * CoasterTrack.sample(u)
+		local pNext = cache.Origin * CoasterTrack.sample(u + 0.02)
+		local cf = CFrame.lookAt(p + Vector3.new(0, 1.5, 0), pNext + Vector3.new(0, 1.5, 0))
+		cache.Train:PivotTo(cf)
 	end
 
 	-- Carrinhos Bate-Bate / OVNIs deslizando na pista
 	for inst, cache in pairs(bumpers) do
 		if not inst.Parent then
 			bumpers[inst] = nil
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		for _, car in ipairs(cache.Cars) do
@@ -7019,12 +7855,19 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 
-	-- Mantém o jogador sentado com fluidez total no brinquedo animado
+	-- Mantém o jogador sentado com fluidez total (ou desembarca se o brinquedo entrar em manutenção!)
 	if activeRide then
 		local char = localPlayer.Character
 		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
-		if not activeRide.Seat.Parent or not char or not hum or not hrp or hum.Health <= 0 then
+		if
+			not activeRide.Seat.Parent
+			or isUnderMaintenance(activeRide.Seat)
+			or not char
+			or not hum
+			or not hrp
+			or hum.Health <= 0
+		then
 			dismountRide()
 		else
 			hum.Sit = true
@@ -7033,6 +7876,92 @@ RunService.RenderStepped:Connect(function()
 			hrp.CFrame = activeRide.Seat.CFrame * CFrame.new(0, 1.5, 0)
 		end
 	end
+end)
+
+-- ==========================================
+-- EFEITOS DE SUSTO (Casa do Terror)
+-- ==========================================
+HauntedFX.OnClientEvent:Connect(function()
+	local s1 = Instance.new("Sound")
+	s1.Name = "HauntedJumpSound"
+	s1.SoundId = "rbxassetid://9118828562"
+	s1.Volume = 1.15
+	s1.Parent = SoundService
+	s1:Play()
+	Debris:AddItem(s1, 5)
+
+	local s2 = Instance.new("Sound")
+	s2.Name = "HauntedEerieLayer"
+	s2.SoundId = "rbxassetid://9120386436"
+	s2.Volume = 0.8
+	s2.Parent = SoundService
+	s2:Play()
+	Debris:AddItem(s2, 5)
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "HauntedScareFX"
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 50
+	gui.Parent = localPlayer:WaitForChild("PlayerGui")
+
+	local flash = Instance.new("Frame")
+	flash.Size = UDim2.fromScale(1, 1)
+	flash.BackgroundColor3 = Color3.fromRGB(36, 12, 58)
+	flash.BackgroundTransparency = 0.38
+	flash.BorderSizePixel = 0
+	flash.Parent = gui
+
+	local lbl = Instance.new("TextLabel")
+	lbl.AnchorPoint = Vector2.new(0.5, 0.5)
+	lbl.Position = UDim2.fromScale(0.5, 0.45)
+	lbl.Size = UDim2.fromScale(0.65, 0.25)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = "👻 BOO!!"
+	lbl.TextColor3 = Color3.fromRGB(220, 255, 240)
+	lbl.TextStrokeColor3 = Color3.fromRGB(95, 20, 145)
+	lbl.TextStrokeTransparency = 0.1
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Parent = flash
+
+	local sc = Instance.new("UIScale")
+	sc.Scale = 0.4
+	sc.Parent = lbl
+	TweenService:Create(sc, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.15 }):Play()
+
+	task.delay(0.42, function()
+		if flash.Parent then
+			TweenService:Create(flash, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				BackgroundTransparency = 1,
+			}):Play()
+			TweenService:Create(lbl, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			}):Play()
+		end
+	end)
+	Debris:AddItem(gui, 1.05)
+
+	-- Tremor rápido de câmera
+	task.spawn(function()
+		local char = localPlayer.Character
+		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		if not hum then
+			return
+		end
+		local stopAt = os.clock() + 0.45
+		while os.clock() < stopAt and hum.Parent do
+			hum.CameraOffset = Vector3.new(
+				(math.random() - 0.5) * 1.1,
+				(math.random() - 0.5) * 0.9,
+				0
+			)
+			task.wait(0.03)
+		end
+		if hum.Parent then
+			hum.CameraOffset = Vector3.zero
+		end
+	end)
 end)
 
 -- ==========================================
@@ -7119,7 +8048,7 @@ end)
 ]]></ProtectedString>
         </Properties>
       </Item>
-      <Item class="LocalScript" referent="RBX000017">
+      <Item class="LocalScript" referent="RBX000018">
         <Properties>
           <string name="Name">HUDController</string>
           <ProtectedString name="Source"><![CDATA[--!strict

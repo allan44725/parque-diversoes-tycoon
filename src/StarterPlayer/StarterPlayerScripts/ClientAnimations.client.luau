@@ -1,24 +1,29 @@
 --!strict
 -- ClientAnimations.client.luau
--- Animações 100% client-side (60 FPS) via CollectionService + efeitos visuais de feedback
+-- Animações 100% client-side (60 FPS) via CollectionService, resistentes à replicação assíncrona:
+-- Carrossel (6 montarias), Roda-Gigante (8 cabines), Queda Livre, Montanha-Russa (parque inteiro),
+-- Bate-Bate (4 carrinhos), Pets, pausa automática em manutenção, filtro de sabotagem e susto HauntedFX.
 
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local CoasterTrack = require(Shared:WaitForChild("CoasterTrack"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
 local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
 local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+local HauntedFX = Remotes:WaitForChild("HauntedFX") :: RemoteEvent
 
 local localPlayer = Players.LocalPlayer
 local activeRide: { Seat: Seat, ExitCF: CFrame, Title: string }? = nil
@@ -108,12 +113,32 @@ RideState.OnClientEvent:Connect(function(isRiding: boolean, seatPart: Seat?, exi
 	end
 end)
 
--- Função paramétrica idêntica à de AttractionBuilder para alinhamento exato do trilho
-local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
-	local x = math.cos(t) * rx
-	local z = math.sin(t) * rz
-	local y = baseH + math.max(0, math.sin(t * 2)) * hillH + (math.cos(t) * 0.5 + 0.5) * 3.0
-	return Vector3.new(x, y, z)
+-- Aguarda estabilização curta para evitar mover um Model antes de todas as peças replicarem
+local function waitForStableChildren(container: Instance, maxWait: number)
+	local deadline = os.clock() + maxWait
+	local lastCount = #container:GetDescendants()
+	local stableSince = os.clock()
+	while os.clock() < deadline and container.Parent do
+		task.wait(0.08)
+		local count = #container:GetDescendants()
+		if count ~= lastCount then
+			lastCount = count
+			stableSince = os.clock()
+		elseif (os.clock() - stableSince) >= 0.22 then
+			break
+		end
+	end
+end
+
+local function isUnderMaintenance(inst: Instance): boolean
+	local cur: Instance? = inst
+	while cur and cur.Name ~= "TycoonPlots" do
+		if cur:GetAttribute("InMaintenance") == true then
+			return true
+		end
+		cur = cur.Parent
+	end
+	return false
 end
 
 -- ==========================================
@@ -123,6 +148,7 @@ type CarouselCache = {
 	PivotCF: CFrame,
 	RoofParts: { { Part: BasePart, Offset: CFrame } },
 	Mounts: { { Pole: BasePart?, PoleOffset: CFrame?, Figure: Model?, FigOffset: CFrame?, Phase: number } },
+	Conns: { RBXScriptConnection },
 }
 type FerrisCache = {
 	PivotCF: CFrame,
@@ -130,6 +156,7 @@ type FerrisCache = {
 	Radius: number,
 	WheelParts: { { Part: BasePart, Offset: CFrame } },
 	Gondolas: { { Model: Model, AngleOffset: number } },
+	Conns: { RBXScriptConnection },
 }
 type DropTowerCache = {
 	Gondola: Model,
@@ -140,11 +167,6 @@ type DropTowerCache = {
 type CoasterCache = {
 	Origin: CFrame,
 	Train: Model,
-	Rx: number,
-	Rz: number,
-	HillH: number,
-	BaseH: number,
-	IsRocket: boolean,
 }
 type BumperCache = {
 	Origin: CFrame,
@@ -158,80 +180,174 @@ local coasters: { [Instance]: CoasterCache } = {}
 local bumpers: { [Instance]: BumperCache } = {}
 local pets: { [Instance]: { Model: Model, OwnerUserId: number, Snapped: boolean } } = {}
 
+local function cleanupCache(cache: { [Instance]: any }, inst: Instance)
+	local entry = cache[inst]
+	if entry and entry.Conns then
+		for _, conn in ipairs(entry.Conns) do
+			conn:Disconnect()
+		end
+	end
+	cache[inst] = nil
+end
+
 local function registerCarousel(inst: Instance)
 	if not inst:IsA("Model") or carousels[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local spinGroup = inst:WaitForChild("SpinGroup", 5)
-	if not pivot or not spinGroup then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local spinGroup = inst:WaitForChild("SpinGroup", 10)
+	local roof = if spinGroup then spinGroup:WaitForChild("Roof", 10) else nil
+	if not pivot or not spinGroup or not roof or not inst.Parent then
 		return
 	end
 	local pivotCF = pivot.CFrame
-	local roofParts = {}
-	local roof = spinGroup:FindFirstChild("Roof")
-	if roof then
-		for _, child in ipairs(roof:GetDescendants()) do
-			if child:IsA("BasePart") then
-				table.insert(roofParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
-			end
+	local seenRoof: { [Instance]: boolean } = {}
+	local cache: CarouselCache = {
+		PivotCF = pivotCF,
+		RoofParts = {},
+		Mounts = {},
+		Conns = {},
+	}
+	carousels[inst] = cache
+
+	local function addRoofPart(d: Instance)
+		if d:IsA("BasePart") and not seenRoof[d] then
+			seenRoof[d] = true
+			table.insert(cache.RoofParts, { Part = d, Offset = pivotCF:ToObjectSpace(d.CFrame) })
 		end
 	end
-	local mounts = {}
-	for i = 1, 6 do
-		local mount = spinGroup:FindFirstChild("Mount_" .. tostring(i))
-		if mount then
-			local pole = mount:FindFirstChild("Pole") :: BasePart?
-			local fig = mount:FindFirstChild("Figure") :: Model?
-			table.insert(mounts, {
+	for _, d in ipairs(roof:GetDescendants()) do
+		addRoofPart(d)
+	end
+	table.insert(cache.Conns, roof.DescendantAdded:Connect(addRoofPart))
+
+	local expectedMounts = (inst:GetAttribute("ExpectedMounts") :: number?) or 6
+	for i = 1, expectedMounts do
+		task.spawn(function()
+			local mount = spinGroup:WaitForChild("Mount_" .. tostring(i), 10)
+			if not mount or not inst.Parent or carousels[inst] ~= cache then
+				return
+			end
+			local pole = mount:WaitForChild("Pole", 10) :: BasePart?
+			local fig = mount:WaitForChild("Figure", 10) :: Model?
+			local body = if fig then fig:WaitForChild("Body", 10) :: BasePart? else nil
+			if fig then
+				fig:WaitForChild("RideSeat", 10)
+				waitForStableChildren(fig, 0.9)
+				if body and not fig.PrimaryPart then
+					fig.PrimaryPart = body
+				end
+			end
+			if not inst.Parent or carousels[inst] ~= cache then
+				return
+			end
+			table.insert(cache.Mounts, {
 				Pole = pole,
 				PoleOffset = if pole then pivotCF:ToObjectSpace(pole.CFrame) else nil,
 				Figure = fig,
-				FigOffset = if fig and fig.PrimaryPart then pivotCF:ToObjectSpace(fig:GetPivot()) else nil,
-				Phase = i * math.pi,
+				FigOffset = if fig and body then pivotCF:ToObjectSpace(body.CFrame) else nil,
+				Phase = (i - 1) * math.pi,
 			})
-		end
+		end)
 	end
-	carousels[inst] = { PivotCF = pivotCF, RoofParts = roofParts, Mounts = mounts }
 end
 
 local function registerFerrisWheel(inst: Instance)
 	if not inst:IsA("Model") or ferrisWheels[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local wheelGroup = inst:WaitForChild("WheelGroup", 5)
-	if not pivot or not wheelGroup then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local wheelGroup = inst:WaitForChild("WheelGroup", 10)
+	if not pivot or not wheelGroup or not inst.Parent then
 		return
 	end
 	local pivotCF = pivot.CFrame
-	local wheelParts = {}
-	local gondolas = {}
-	for _, child in ipairs(wheelGroup:GetChildren()) do
-		if child:IsA("BasePart") then
-			table.insert(wheelParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
-		elseif child:IsA("Model") and string.sub(child.Name, 1, 8) == "Gondola_" then
-			local aOff = child:GetAttribute("AngleOffset")
-			if type(aOff) == "number" then
-				table.insert(gondolas, { Model = child, AngleOffset = aOff })
-			end
-		end
-	end
-	ferrisWheels[inst] = {
+	local seenParts: { [Instance]: boolean } = {}
+	local seenGondolas: { [Instance]: boolean } = {}
+	local cache: FerrisCache = {
 		PivotCF = pivotCF,
 		RotOnlyY = pivotCF - pivotCF.Position,
 		Radius = (inst:GetAttribute("Radius") :: number?) or 12.8,
-		WheelParts = wheelParts,
-		Gondolas = gondolas,
+		WheelParts = {},
+		Gondolas = {},
+		Conns = {},
 	}
+	ferrisWheels[inst] = cache
+
+	local function addWheelPart(child: Instance)
+		if child:IsA("BasePart") and not seenParts[child] then
+			seenParts[child] = true
+			table.insert(cache.WheelParts, { Part = child, Offset = pivotCF:ToObjectSpace(child.CFrame) })
+		end
+	end
+
+	local function addGondola(child: Instance)
+		if not child:IsA("Model") or string.sub(child.Name, 1, 8) ~= "Gondola_" or seenGondolas[child] then
+			return
+		end
+		seenGondolas[child] = true
+		task.spawn(function()
+			local hanger = child:WaitForChild("Hanger", 10) :: BasePart?
+			child:WaitForChild("RideSeat", 10)
+			waitForStableChildren(child, 0.9)
+			if not child.Parent or not inst.Parent or ferrisWheels[inst] ~= cache then
+				return
+			end
+			if hanger and not child.PrimaryPart then
+				child.PrimaryPart = hanger
+			end
+			local aOff = child:GetAttribute("AngleOffset")
+			if type(aOff) ~= "number" then
+				local idxNum = tonumber(string.sub(child.Name, 9)) or 1
+				aOff = ((idxNum - 1) / 8) * math.pi * 2
+			end
+			if child.PrimaryPart then
+				table.insert(cache.Gondolas, { Model = child, AngleOffset = aOff })
+			end
+		end)
+	end
+
+	for _, child in ipairs(wheelGroup:GetChildren()) do
+		if child:IsA("BasePart") then
+			addWheelPart(child)
+		elseif child:IsA("Model") then
+			addGondola(child)
+		end
+	end
+
+	table.insert(cache.Conns, wheelGroup.ChildAdded:Connect(function(child)
+		if child:IsA("BasePart") then
+			addWheelPart(child)
+		elseif child:IsA("Model") then
+			addGondola(child)
+		end
+	end))
+
+	local expectedGondolas = (inst:GetAttribute("ExpectedGondolas") :: number?) or 8
+	for i = 1, expectedGondolas do
+		task.spawn(function()
+			local g = wheelGroup:WaitForChild("Gondola_" .. tostring(i), 10)
+			if g then
+				addGondola(g)
+			end
+		end)
+	end
 end
 
 local function registerDropTower(inst: Instance)
 	if not inst:IsA("Model") or dropTowers[inst] then
 		return
 	end
-	local gondola = inst:WaitForChild("Gondola", 5) :: Model?
-	if not gondola or not gondola.PrimaryPart then
+	local gondola = inst:WaitForChild("Gondola", 10) :: Model?
+	if not gondola then
+		return
+	end
+	local ring = gondola:WaitForChild("Ring", 10) :: BasePart?
+	waitForStableChildren(gondola, 0.9)
+	if ring and not gondola.PrimaryPart then
+		gondola.PrimaryPart = ring
+	end
+	if not gondola.PrimaryPart or not inst.Parent then
 		return
 	end
 	local minY = (inst:GetAttribute("MinY") :: number?) or 3.2
@@ -240,7 +356,7 @@ local function registerDropTower(inst: Instance)
 		Gondola = gondola,
 		StartCF = gondola:GetPivot(),
 		Travel = math.max(4, maxY - minY),
-		Seed = (math.random() * 6),
+		Seed = math.random() * 6,
 	}
 end
 
@@ -248,19 +364,23 @@ local function registerCoaster(inst: Instance)
 	if not inst:IsA("Model") or coasters[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local train = inst:WaitForChild("CoasterTrain", 5) :: Model?
-	if not pivot or not train or not train.PrimaryPart then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local train = inst:WaitForChild("CoasterTrain", 10) :: Model?
+	if not pivot or not train then
+		return
+	end
+	local core = train:WaitForChild("Core", 10) :: BasePart?
+	train:WaitForChild("RideSeat", 10)
+	waitForStableChildren(train, 1.0)
+	if core and not train.PrimaryPart then
+		train.PrimaryPart = core
+	end
+	if not train.PrimaryPart or not inst.Parent then
 		return
 	end
 	coasters[inst] = {
 		Origin = pivot.CFrame,
 		Train = train,
-		Rx = (inst:GetAttribute("TrackRx") :: number?) or 26,
-		Rz = (inst:GetAttribute("TrackRz") :: number?) or 13,
-		HillH = (inst:GetAttribute("TrackHillH") :: number?) or 12.5,
-		BaseH = (inst:GetAttribute("TrackBaseH") :: number?) or 4.5,
-		IsRocket = train:FindFirstChild("RocketBody") ~= nil,
 	}
 end
 
@@ -268,22 +388,35 @@ local function registerBumper(inst: Instance)
 	if not inst:IsA("Model") or bumpers[inst] then
 		return
 	end
-	local pivot = inst:WaitForChild("Pivot", 5) :: BasePart?
-	local carsFolder = inst:WaitForChild("CarsFolder", 5)
-	if not pivot or not carsFolder then
+	local pivot = inst:WaitForChild("Pivot", 10) :: BasePart?
+	local carsFolder = inst:WaitForChild("CarsFolder", 10)
+	if not pivot or not carsFolder or not inst.Parent then
 		return
 	end
-	local cars = {}
-	for i, car in ipairs(carsFolder:GetChildren()) do
-		if car:IsA("Model") and car.PrimaryPart then
-			table.insert(cars, {
-				Model = car,
-				Phase = (i - 1) * (math.pi / 2),
-				IsUFO = car:FindFirstChild("Disc") ~= nil,
-			})
-		end
+	local cache: BumperCache = { Origin = pivot.CFrame, Cars = {} }
+	bumpers[inst] = cache
+
+	for i = 1, 4 do
+		task.spawn(function()
+			local car = carsFolder:WaitForChild("Car_" .. tostring(i), 10) :: Model?
+			if not car or not inst.Parent or bumpers[inst] ~= cache then
+				return
+			end
+			car:WaitForChild("RideSeat", 10)
+			waitForStableChildren(car, 0.8)
+			local primary = (car:FindFirstChild("Disc") or car:FindFirstChild("Bumper") or car.PrimaryPart) :: BasePart?
+			if primary and not car.PrimaryPart then
+				car.PrimaryPart = primary
+			end
+			if car.PrimaryPart and bumpers[inst] == cache then
+				table.insert(cache.Cars, {
+					Model = car,
+					Phase = (i - 1) * (math.pi / 2),
+					IsUFO = car:FindFirstChild("Disc") ~= nil,
+				})
+			end
+		end)
 	end
-	bumpers[inst] = { Origin = pivot.CFrame, Cars = cars }
 end
 
 local function registerPet(inst: Instance)
@@ -304,7 +437,7 @@ local function hookTag(tag: string, onAdd: (Instance) -> (), cache: { [Instance]
 		task.spawn(onAdd, inst)
 	end)
 	CollectionService:GetInstanceRemovedSignal(tag):Connect(function(inst)
-		cache[inst] = nil
+		cleanupCache(cache, inst)
 	end)
 end
 
@@ -316,15 +449,63 @@ hookTag("Anim_BumperCars", registerBumper, bumpers)
 hookTag("Anim_Pet", registerPet, pets)
 
 -- ==========================================
+-- FILTRO CLIENT-SIDE DE SABOTAGEM (só aparece em parques de OUTROS jogadores!)
+-- ==========================================
+local function getPlotModelFor(inst: Instance): Model?
+	local cur: Instance? = inst.Parent
+	while cur do
+		if cur:IsA("Model") and cur.Parent and cur.Parent.Name == "TycoonPlots" then
+			return cur
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+
+local function updateSabotagePrompt(prompt: ProximityPrompt)
+	local plotModel = getPlotModelFor(prompt)
+	local ownerId = if plotModel then plotModel:GetAttribute("OwnerUserId") else 0
+	local attraction = prompt:FindFirstAncestorOfClass("Model")
+	local inMaint = attraction ~= nil and attraction:GetAttribute("InMaintenance") == true
+	prompt.Enabled = (type(ownerId) == "number")
+		and (ownerId > 0)
+		and (ownerId ~= localPlayer.UserId)
+		and (not inMaint)
+end
+
+task.spawn(function()
+	local plotsFolder = Workspace:WaitForChild("TycoonPlots", 15)
+	if not plotsFolder then
+		return
+	end
+	plotsFolder.DescendantAdded:Connect(function(desc)
+		if desc:IsA("ProximityPrompt") and desc.Name == "SabotagePrompt" then
+			updateSabotagePrompt(desc)
+		end
+	end)
+	while true do
+		for _, desc in ipairs(plotsFolder:GetDescendants()) do
+			if desc:IsA("ProximityPrompt") and desc.Name == "SabotagePrompt" then
+				updateSabotagePrompt(desc)
+			end
+		end
+		task.wait(1.0)
+	end
+end)
+
+-- ==========================================
 -- LOOP PRINCIPAL 60 FPS (RenderStepped)
 -- ==========================================
 RunService.RenderStepped:Connect(function()
 	local t = os.clock()
 
-	-- Carrosséis
+	-- Carrosséis (teto + todas as 6 hastes + cavalos/capivaras subindo e descendo!)
 	for inst, cache in pairs(carousels) do
 		if not inst.Parent then
-			carousels[inst] = nil
+			cleanupCache(carousels, inst)
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local rotCF = cache.PivotCF * CFrame.Angles(0, t * 1.0, 0)
@@ -339,15 +520,18 @@ RunService.RenderStepped:Connect(function()
 			end
 			if m.Figure and m.FigOffset and m.Figure.Parent and m.Figure.PrimaryPart then
 				local bob = math.sin(t * 2.5 + m.Phase) * 0.85
-				m.Figure:PivotTo(rotCF * m.FigOffset * CFrame.new(0, bob, 0))
+				m.Figure:PivotTo(rotCF * CFrame.new(0, bob, 0) * m.FigOffset)
 			end
 		end
 	end
 
-	-- Rodas-Gigantes (aro vazado girando + cabines sempre em pé!)
+	-- Rodas-Gigantes (aro vazado girando + todas as 8 cabines sempre em pé!)
 	for inst, cache in pairs(ferrisWheels) do
 		if not inst.Parent then
-			ferrisWheels[inst] = nil
+			cleanupCache(ferrisWheels, inst)
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local wheelCF = cache.PivotCF * CFrame.Angles(t * 0.35, 0, 0)
@@ -368,6 +552,9 @@ RunService.RenderStepped:Connect(function()
 	for inst, cache in pairs(dropTowers) do
 		if not inst.Parent or not cache.Gondola.Parent then
 			dropTowers[inst] = nil
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		local phase = (t + cache.Seed) % 12
@@ -392,27 +579,29 @@ RunService.RenderStepped:Connect(function()
 		cache.Gondola:PivotTo(CFrame.new(0, hRatio * cache.Travel, 0) * cache.StartCF)
 	end
 
-	-- Montanhas-Russas & Foguete seguindo o trilho 3D exato
+	-- Montanhas-Russas & Foguete percorrendo o parque inteiro via CoasterTrack compartilhado
 	for inst, cache in pairs(coasters) do
 		if not inst.Parent or not cache.Train.Parent then
 			coasters[inst] = nil
 			continue
 		end
-		local u = (t * 0.62) % (math.pi * 2)
-		local p = cache.Origin * sampleCoasterLocal(u, cache.Rx, cache.Rz, cache.HillH, cache.BaseH)
-		local pNext = cache.Origin * sampleCoasterLocal(u + 0.08, cache.Rx, cache.Rz, cache.HillH, cache.BaseH)
-		local cf = CFrame.lookAt(p + Vector3.new(0, 1.6, 0), pNext + Vector3.new(0, 1.6, 0))
-		if cache.IsRocket then
-			cache.Train:PivotTo(cf * CFrame.Angles(0, math.rad(90), 0))
-		else
-			cache.Train:PivotTo(cf)
+		if inst:GetAttribute("InMaintenance") == true then
+			continue
 		end
+		local u = (t * 0.32) % (math.pi * 2)
+		local p = cache.Origin * CoasterTrack.sample(u)
+		local pNext = cache.Origin * CoasterTrack.sample(u + 0.02)
+		local cf = CFrame.lookAt(p + Vector3.new(0, 1.5, 0), pNext + Vector3.new(0, 1.5, 0))
+		cache.Train:PivotTo(cf)
 	end
 
 	-- Carrinhos Bate-Bate / OVNIs deslizando na pista
 	for inst, cache in pairs(bumpers) do
 		if not inst.Parent then
 			bumpers[inst] = nil
+			continue
+		end
+		if inst:GetAttribute("InMaintenance") == true then
 			continue
 		end
 		for _, car in ipairs(cache.Cars) do
@@ -450,12 +639,19 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 
-	-- Mantém o jogador sentado com fluidez total no brinquedo animado
+	-- Mantém o jogador sentado com fluidez total (ou desembarca se o brinquedo entrar em manutenção!)
 	if activeRide then
 		local char = localPlayer.Character
 		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
-		if not activeRide.Seat.Parent or not char or not hum or not hrp or hum.Health <= 0 then
+		if
+			not activeRide.Seat.Parent
+			or isUnderMaintenance(activeRide.Seat)
+			or not char
+			or not hum
+			or not hrp
+			or hum.Health <= 0
+		then
 			dismountRide()
 		else
 			hum.Sit = true
@@ -464,6 +660,92 @@ RunService.RenderStepped:Connect(function()
 			hrp.CFrame = activeRide.Seat.CFrame * CFrame.new(0, 1.5, 0)
 		end
 	end
+end)
+
+-- ==========================================
+-- EFEITOS DE SUSTO (Casa do Terror)
+-- ==========================================
+HauntedFX.OnClientEvent:Connect(function()
+	local s1 = Instance.new("Sound")
+	s1.Name = "HauntedJumpSound"
+	s1.SoundId = "rbxassetid://9118828562"
+	s1.Volume = 1.15
+	s1.Parent = SoundService
+	s1:Play()
+	Debris:AddItem(s1, 5)
+
+	local s2 = Instance.new("Sound")
+	s2.Name = "HauntedEerieLayer"
+	s2.SoundId = "rbxassetid://9120386436"
+	s2.Volume = 0.8
+	s2.Parent = SoundService
+	s2:Play()
+	Debris:AddItem(s2, 5)
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "HauntedScareFX"
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 50
+	gui.Parent = localPlayer:WaitForChild("PlayerGui")
+
+	local flash = Instance.new("Frame")
+	flash.Size = UDim2.fromScale(1, 1)
+	flash.BackgroundColor3 = Color3.fromRGB(36, 12, 58)
+	flash.BackgroundTransparency = 0.38
+	flash.BorderSizePixel = 0
+	flash.Parent = gui
+
+	local lbl = Instance.new("TextLabel")
+	lbl.AnchorPoint = Vector2.new(0.5, 0.5)
+	lbl.Position = UDim2.fromScale(0.5, 0.45)
+	lbl.Size = UDim2.fromScale(0.65, 0.25)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = "👻 BOO!!"
+	lbl.TextColor3 = Color3.fromRGB(220, 255, 240)
+	lbl.TextStrokeColor3 = Color3.fromRGB(95, 20, 145)
+	lbl.TextStrokeTransparency = 0.1
+	lbl.TextScaled = true
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Parent = flash
+
+	local sc = Instance.new("UIScale")
+	sc.Scale = 0.4
+	sc.Parent = lbl
+	TweenService:Create(sc, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.15 }):Play()
+
+	task.delay(0.42, function()
+		if flash.Parent then
+			TweenService:Create(flash, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				BackgroundTransparency = 1,
+			}):Play()
+			TweenService:Create(lbl, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			}):Play()
+		end
+	end)
+	Debris:AddItem(gui, 1.05)
+
+	-- Tremor rápido de câmera
+	task.spawn(function()
+		local char = localPlayer.Character
+		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		if not hum then
+			return
+		end
+		local stopAt = os.clock() + 0.45
+		while os.clock() < stopAt and hum.Parent do
+			hum.CameraOffset = Vector3.new(
+				(math.random() - 0.5) * 1.1,
+				(math.random() - 0.5) * 0.9,
+				0
+			)
+			task.wait(0.03)
+		end
+		if hum.Parent then
+			hum.CameraOffset = Vector3.zero
+		end
+	end)
 end)
 
 -- ==========================================

@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -16,6 +17,96 @@ local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
+local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
+local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+
+local localPlayer = Players.LocalPlayer
+local activeRide: { Seat: Seat, ExitCF: CFrame, Title: string }? = nil
+
+-- Pílula discreta na base para sair do brinquedo
+local rideGui = Instance.new("ScreenGui")
+rideGui.Name = "RideExitHUD"
+rideGui.ResetOnSpawn = false
+rideGui.Parent = localPlayer:WaitForChild("PlayerGui")
+
+local ridePill = Instance.new("Frame")
+ridePill.AnchorPoint = Vector2.new(0.5, 1)
+ridePill.Position = UDim2.new(0.5, 0, 1, -54)
+ridePill.Size = UDim2.fromOffset(330, 38)
+ridePill.BackgroundColor3 = Color3.fromRGB(22, 27, 40)
+ridePill.BackgroundTransparency = 0.12
+ridePill.Visible = false
+ridePill.Parent = rideGui
+local rpCorner = Instance.new("UICorner")
+rpCorner.CornerRadius = UDim.new(0, 19)
+rpCorner.Parent = ridePill
+local rpStroke = Instance.new("UIStroke")
+rpStroke.Color = Color3.fromRGB(255, 220, 95)
+rpStroke.Thickness = 1.6
+rpStroke.Parent = ridePill
+
+local rideLabel = Instance.new("TextLabel")
+rideLabel.Size = UDim2.new(1, -86, 1, 0)
+rideLabel.Position = UDim2.fromOffset(14, 0)
+rideLabel.BackgroundTransparency = 1
+rideLabel.Text = "🎢 No brinquedo"
+rideLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rideLabel.TextSize = 13
+rideLabel.TextXAlignment = Enum.TextXAlignment.Left
+rideLabel.Font = Enum.Font.FredokaOne
+rideLabel.Parent = ridePill
+
+local exitBtn = Instance.new("TextButton")
+exitBtn.Size = UDim2.fromOffset(64, 26)
+exitBtn.AnchorPoint = Vector2.new(1, 0.5)
+exitBtn.Position = UDim2.new(1, -8, 0.5, 0)
+exitBtn.BackgroundColor3 = Color3.fromRGB(220, 62, 58)
+exitBtn.Text = "Sair"
+exitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+exitBtn.TextSize = 12
+exitBtn.Font = Enum.Font.FredokaOne
+exitBtn.Parent = ridePill
+local ebCorner = Instance.new("UICorner")
+ebCorner.CornerRadius = UDim.new(0, 13)
+ebCorner.Parent = exitBtn
+
+local function dismountRide()
+	if not activeRide then
+		return
+	end
+	local exitCF = activeRide.ExitCF
+	activeRide = nil
+	ridePill.Visible = false
+
+	local char = localPlayer.Character
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+	if hum then
+		hum.Sit = false
+	end
+	if hrp then
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+		hrp.CFrame = exitCF
+	end
+	ExitRide:FireServer()
+end
+
+exitBtn.MouseButton1Click:Connect(dismountRide)
+UserInputService.JumpRequest:Connect(function()
+	if activeRide then
+		dismountRide()
+	end
+end)
+RideState.OnClientEvent:Connect(function(isRiding: boolean, seatPart: Seat?, exitCF: CFrame?, rideTitle: string?)
+	if isRiding and seatPart and seatPart:IsA("Seat") and typeof(exitCF) == "CFrame" then
+		activeRide = { Seat = seatPart, ExitCF = exitCF, Title = tostring(rideTitle or "Atração") }
+		rideLabel.Text = "🎢 " .. activeRide.Title .. " · [ESPAÇO] Sair"
+		ridePill.Visible = true
+	else
+		dismountRide()
+	end
+end)
 
 -- Função paramétrica idêntica à de AttractionBuilder para alinhamento exato do trilho
 local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
@@ -332,11 +423,8 @@ RunService.RenderStepped:Connect(function()
 				local pos = cache.Origin * Vector3.new(math.cos(a) * 6.5, yOff, math.sin(a * 2) * 3.8)
 				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * 6.5, yOff, math.sin(aNext * 2) * 3.8)
 				local look = CFrame.lookAt(pos, nxt)
-				if car.IsUFO then
-					car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
-				else
-					car.Model:PivotTo(look)
-				end
+				-- Ambos os modelos (Bate-Bate e OVNI) usam Cylinder horizontal como PrimaryPart
+				car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
 			end
 		end
 	end
@@ -359,6 +447,21 @@ RunService.RenderStepped:Connect(function()
 				local cur = petInfo.Model:GetPivot()
 				petInfo.Model:PivotTo(cur:Lerp(target, 0.14))
 			end
+		end
+	end
+
+	-- Mantém o jogador sentado com fluidez total no brinquedo animado
+	if activeRide then
+		local char = localPlayer.Character
+		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if not activeRide.Seat.Parent or not char or not hum or not hrp or hum.Health <= 0 then
+			dismountRide()
+		else
+			hum.Sit = true
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+			hrp.CFrame = activeRide.Seat.CFrame * CFrame.new(0, 1.5, 0)
 		end
 	end
 end)

@@ -1,16 +1,16 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External>
   <External>nil</External>
-  <Item class="Workspace" referent="RBX000051">
+  <Item class="Workspace" referent="RBX000054">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="FilteringEnabled">true</bool>
     </Properties>
-    <Item class="Folder" referent="RBX000050">
+    <Item class="Folder" referent="RBX000053">
       <Properties>
         <string name="Name">EditorPreview</string>
       </Properties>
-        <Item class="Part" referent="RBX000017">
+        <Item class="Part" referent="RBX000018">
           <Properties>
             <string name="Name">Ground</string>
             <bool name="Anchored">true</bool>
@@ -21,7 +21,7 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>440.000</X><Y>2.000</Y><Z>440.000</Z>
+              <X>660.000</X><Y>2.000</Y><Z>660.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
               <X>0.000</X><Y>-1.000</Y><Z>0.000</Z>
@@ -31,7 +31,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000018">
+        <Item class="Part" referent="RBX000019">
           <Properties>
             <string name="Name">PlazaCurb</string>
             <bool name="Anchored">true</bool>
@@ -52,7 +52,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000019">
+        <Item class="Part" referent="RBX000020">
           <Properties>
             <string name="Name">CentralPlaza</string>
             <bool name="Anchored">true</bool>
@@ -73,7 +73,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000020">
+        <Item class="Part" referent="RBX000021">
           <Properties>
             <string name="Name">PathNorthSouth</string>
             <bool name="Anchored">true</bool>
@@ -84,28 +84,7 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>16.000</X><Y>0.650</Y><Z>220.000</Z>
-            </Vector3>
-            <CoordinateFrame name="CFrame">
-              <X>0.000</X><Y>0.350</Y><Z>0.000</Z>
-              <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
-              <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
-              <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
-            </CoordinateFrame>
-          </Properties>
-        </Item>
-        <Item class="Part" referent="RBX000021">
-          <Properties>
-            <string name="Name">PathEastWest</string>
-            <bool name="Anchored">true</bool>
-            <token name="BottomSurface">0</token>
-            <token name="TopSurface">0</token>
-            <Color3uint8 name="Color3uint8">4292926156</Color3uint8>
-            <token name="Material">816</token>
-            <token name="shape">1</token>
-            <float name="Transparency">0.000</float>
-            <Vector3 name="size">
-              <X>220.000</X><Y>0.650</Y><Z>16.000</Z>
+              <X>18.000</X><Y>0.650</Y><Z>320.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
               <X>0.000</X><Y>0.350</Y><Z>0.000</Z>
@@ -116,6 +95,69 @@
           </Properties>
         </Item>
         <Item class="Part" referent="RBX000022">
+          <Properties>
+            <string name="Name">PathEastWest</string>
+            <bool name="Anchored">true</bool>
+            <token name="BottomSurface">0</token>
+            <token name="TopSurface">0</token>
+            <Color3uint8 name="Color3uint8">4292926156</Color3uint8>
+            <token name="Material">816</token>
+            <token name="shape">1</token>
+            <float name="Transparency">0.000</float>
+            <Vector3 name="size">
+              <X>320.000</X><Y>0.650</Y><Z>18.000</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>0.000</X><Y>0.350</Y><Z>0.000</Z>
+              <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
+              <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
+              <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
+            </CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX000023">
+          <Properties>
+            <string name="Name">Boulevard_-58</string>
+            <bool name="Anchored">true</bool>
+            <token name="BottomSurface">0</token>
+            <token name="TopSurface">0</token>
+            <Color3uint8 name="Color3uint8">4292926156</Color3uint8>
+            <token name="Material">816</token>
+            <token name="shape">1</token>
+            <float name="Transparency">0.000</float>
+            <Vector3 name="size">
+              <X>240.000</X><Y>0.650</Y><Z>16.000</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>0.000</X><Y>0.350</Y><Z>-58.000</Z>
+              <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
+              <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
+              <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
+            </CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX000024">
+          <Properties>
+            <string name="Name">Boulevard_58</string>
+            <bool name="Anchored">true</bool>
+            <token name="BottomSurface">0</token>
+            <token name="TopSurface">0</token>
+            <Color3uint8 name="Color3uint8">4292926156</Color3uint8>
+            <token name="Material">816</token>
+            <token name="shape">1</token>
+            <float name="Transparency">0.000</float>
+            <Vector3 name="size">
+              <X>240.000</X><Y>0.650</Y><Z>16.000</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>0.000</X><Y>0.350</Y><Z>58.000</Z>
+              <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
+              <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
+              <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
+            </CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX000025">
           <Properties>
             <string name="Name">FountainBasin</string>
             <bool name="Anchored">true</bool>
@@ -136,7 +178,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000023">
+        <Item class="Part" referent="RBX000026">
           <Properties>
             <string name="Name">FountainWater</string>
             <bool name="Anchored">true</bool>
@@ -157,7 +199,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000024">
+        <Item class="Part" referent="RBX000027">
           <Properties>
             <string name="Name">FountainColumn</string>
             <bool name="Anchored">true</bool>
@@ -178,7 +220,7 @@
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000025">
+        <Item class="Part" referent="RBX000028">
           <Properties>
             <string name="Name">PlotBase_1</string>
             <bool name="Anchored">true</bool>
@@ -189,17 +231,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>90.000</X><Y>2.000</Y><Z>110.000</Z>
+              <X>150.000</X><Y>2.000</Y><Z>170.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>0.000</Y><Z>-90.000</Z>
+              <X>-105.000</X><Y>0.000</Y><Z>-135.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000026">
+        <Item class="Part" referent="RBX000029">
           <Properties>
             <string name="Name">ParkFloor_1</string>
             <bool name="Anchored">true</bool>
@@ -210,17 +252,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>82.000</X><Y>0.450</Y><Z>102.000</Z>
+              <X>140.000</X><Y>0.450</Y><Z>160.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>1.100</Y><Z>-90.000</Z>
+              <X>-105.000</X><Y>1.100</Y><Z>-135.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000027">
+        <Item class="Part" referent="RBX000030">
           <Properties>
             <string name="Name">ArchSign_1</string>
             <bool name="Anchored">true</bool>
@@ -234,14 +276,14 @@
               <X>24.000</X><Y>4.400</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>15.800</Y><Z>-40.000</Z>
+              <X>-105.000</X><Y>15.800</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000028">
+        <Item class="Part" referent="RBX000031">
           <Properties>
             <string name="Name">ArchPillarL_1</string>
             <bool name="Anchored">true</bool>
@@ -255,14 +297,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-95.500</X><Y>8.200</Y><Z>-40.000</Z>
+              <X>-115.500</X><Y>8.200</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000029">
+        <Item class="Part" referent="RBX000032">
           <Properties>
             <string name="Name">ArchPillarR_1</string>
             <bool name="Anchored">true</bool>
@@ -276,14 +318,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-74.500</X><Y>8.200</Y><Z>-40.000</Z>
+              <X>-94.500</X><Y>8.200</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000030">
+        <Item class="Part" referent="RBX000033">
           <Properties>
             <string name="Name">Conveyor_1</string>
             <bool name="Anchored">true</bool>
@@ -294,17 +336,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>6.000</X><Y>1.100</Y><Z>54.000</Z>
+              <X>6.000</X><Y>1.100</Y><Z>62.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>1.800</Y><Z>-88.000</Z>
+              <X>-105.000</X><Y>1.800</Y><Z>-119.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000031">
+        <Item class="Part" referent="RBX000034">
           <Properties>
             <string name="Name">PlotBase_2</string>
             <bool name="Anchored">true</bool>
@@ -315,17 +357,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>90.000</X><Y>2.000</Y><Z>110.000</Z>
+              <X>150.000</X><Y>2.000</Y><Z>170.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>0.000</Y><Z>-90.000</Z>
+              <X>105.000</X><Y>0.000</Y><Z>-135.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000032">
+        <Item class="Part" referent="RBX000035">
           <Properties>
             <string name="Name">ParkFloor_2</string>
             <bool name="Anchored">true</bool>
@@ -336,17 +378,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>82.000</X><Y>0.450</Y><Z>102.000</Z>
+              <X>140.000</X><Y>0.450</Y><Z>160.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>1.100</Y><Z>-90.000</Z>
+              <X>105.000</X><Y>1.100</Y><Z>-135.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000033">
+        <Item class="Part" referent="RBX000036">
           <Properties>
             <string name="Name">ArchSign_2</string>
             <bool name="Anchored">true</bool>
@@ -360,14 +402,14 @@
               <X>24.000</X><Y>4.400</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>15.800</Y><Z>-40.000</Z>
+              <X>105.000</X><Y>15.800</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000034">
+        <Item class="Part" referent="RBX000037">
           <Properties>
             <string name="Name">ArchPillarL_2</string>
             <bool name="Anchored">true</bool>
@@ -381,14 +423,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>74.500</X><Y>8.200</Y><Z>-40.000</Z>
+              <X>94.500</X><Y>8.200</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000035">
+        <Item class="Part" referent="RBX000038">
           <Properties>
             <string name="Name">ArchPillarR_2</string>
             <bool name="Anchored">true</bool>
@@ -402,14 +444,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>95.500</X><Y>8.200</Y><Z>-40.000</Z>
+              <X>115.500</X><Y>8.200</Y><Z>-59.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000036">
+        <Item class="Part" referent="RBX000039">
           <Properties>
             <string name="Name">Conveyor_2</string>
             <bool name="Anchored">true</bool>
@@ -420,17 +462,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>6.000</X><Y>1.100</Y><Z>54.000</Z>
+              <X>6.000</X><Y>1.100</Y><Z>62.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>1.800</Y><Z>-88.000</Z>
+              <X>105.000</X><Y>1.800</Y><Z>-119.000</Z>
               <R00>1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>0.00000</R20><R21>0.00000</R21><R22>1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000037">
+        <Item class="Part" referent="RBX000040">
           <Properties>
             <string name="Name">PlotBase_3</string>
             <bool name="Anchored">true</bool>
@@ -441,17 +483,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>90.000</X><Y>2.000</Y><Z>110.000</Z>
+              <X>150.000</X><Y>2.000</Y><Z>170.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>0.000</Y><Z>90.000</Z>
+              <X>-105.000</X><Y>0.000</Y><Z>135.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000038">
+        <Item class="Part" referent="RBX000041">
           <Properties>
             <string name="Name">ParkFloor_3</string>
             <bool name="Anchored">true</bool>
@@ -462,17 +504,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>82.000</X><Y>0.450</Y><Z>102.000</Z>
+              <X>140.000</X><Y>0.450</Y><Z>160.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>1.100</Y><Z>90.000</Z>
+              <X>-105.000</X><Y>1.100</Y><Z>135.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000039">
+        <Item class="Part" referent="RBX000042">
           <Properties>
             <string name="Name">ArchSign_3</string>
             <bool name="Anchored">true</bool>
@@ -486,14 +528,14 @@
               <X>24.000</X><Y>4.400</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>15.800</Y><Z>40.000</Z>
+              <X>-105.000</X><Y>15.800</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000040">
+        <Item class="Part" referent="RBX000043">
           <Properties>
             <string name="Name">ArchPillarL_3</string>
             <bool name="Anchored">true</bool>
@@ -507,14 +549,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-95.500</X><Y>8.200</Y><Z>40.000</Z>
+              <X>-115.500</X><Y>8.200</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000041">
+        <Item class="Part" referent="RBX000044">
           <Properties>
             <string name="Name">ArchPillarR_3</string>
             <bool name="Anchored">true</bool>
@@ -528,14 +570,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-74.500</X><Y>8.200</Y><Z>40.000</Z>
+              <X>-94.500</X><Y>8.200</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000042">
+        <Item class="Part" referent="RBX000045">
           <Properties>
             <string name="Name">Conveyor_3</string>
             <bool name="Anchored">true</bool>
@@ -546,17 +588,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>6.000</X><Y>1.100</Y><Z>54.000</Z>
+              <X>6.000</X><Y>1.100</Y><Z>62.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>-85.000</X><Y>1.800</Y><Z>88.000</Z>
+              <X>-105.000</X><Y>1.800</Y><Z>119.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000043">
+        <Item class="Part" referent="RBX000046">
           <Properties>
             <string name="Name">PlotBase_4</string>
             <bool name="Anchored">true</bool>
@@ -567,17 +609,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>90.000</X><Y>2.000</Y><Z>110.000</Z>
+              <X>150.000</X><Y>2.000</Y><Z>170.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>0.000</Y><Z>90.000</Z>
+              <X>105.000</X><Y>0.000</Y><Z>135.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000044">
+        <Item class="Part" referent="RBX000047">
           <Properties>
             <string name="Name">ParkFloor_4</string>
             <bool name="Anchored">true</bool>
@@ -588,17 +630,17 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>82.000</X><Y>0.450</Y><Z>102.000</Z>
+              <X>140.000</X><Y>0.450</Y><Z>160.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>1.100</Y><Z>90.000</Z>
+              <X>105.000</X><Y>1.100</Y><Z>135.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000045">
+        <Item class="Part" referent="RBX000048">
           <Properties>
             <string name="Name">ArchSign_4</string>
             <bool name="Anchored">true</bool>
@@ -612,14 +654,14 @@
               <X>24.000</X><Y>4.400</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>15.800</Y><Z>40.000</Z>
+              <X>105.000</X><Y>15.800</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000046">
+        <Item class="Part" referent="RBX000049">
           <Properties>
             <string name="Name">ArchPillarL_4</string>
             <bool name="Anchored">true</bool>
@@ -633,14 +675,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>74.500</X><Y>8.200</Y><Z>40.000</Z>
+              <X>94.500</X><Y>8.200</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000047">
+        <Item class="Part" referent="RBX000050">
           <Properties>
             <string name="Name">ArchPillarR_4</string>
             <bool name="Anchored">true</bool>
@@ -654,14 +696,14 @@
               <X>2.400</X><Y>14.500</Y><Z>2.400</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>95.500</X><Y>8.200</Y><Z>40.000</Z>
+              <X>115.500</X><Y>8.200</Y><Z>59.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
             </CoordinateFrame>
           </Properties>
         </Item>
-        <Item class="Part" referent="RBX000048">
+        <Item class="Part" referent="RBX000051">
           <Properties>
             <string name="Name">Conveyor_4</string>
             <bool name="Anchored">true</bool>
@@ -672,10 +714,10 @@
             <token name="shape">1</token>
             <float name="Transparency">0.000</float>
             <Vector3 name="size">
-              <X>6.000</X><Y>1.100</Y><Z>54.000</Z>
+              <X>6.000</X><Y>1.100</Y><Z>62.000</Z>
             </Vector3>
             <CoordinateFrame name="CFrame">
-              <X>85.000</X><Y>1.800</Y><Z>88.000</Z>
+              <X>105.000</X><Y>1.800</Y><Z>119.000</Z>
               <R00>-1.00000</R00><R01>0.00000</R01><R02>0.00000</R02>
               <R10>0.00000</R10><R11>1.00000</R11><R12>-0.00000</R12>
               <R20>-0.00000</R20><R21>0.00000</R21><R22>-1.00000</R22>
@@ -683,7 +725,7 @@
           </Properties>
         </Item>
     </Item>
-    <Item class="SpawnLocation" referent="RBX000049">
+    <Item class="SpawnLocation" referent="RBX000052">
       <Properties>
         <string name="Name">SpawnLocation</string>
         <bool name="Anchored">true</bool>
@@ -707,7 +749,7 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="Lighting" referent="RBX000052">
+  <Item class="Lighting" referent="RBX000055">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="Brightness">2.4</float>
@@ -715,7 +757,7 @@
       <bool name="GlobalShadows">true</bool>
     </Properties>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX000053">
+  <Item class="ReplicatedStorage" referent="RBX000056">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
@@ -795,14 +837,14 @@ export type ShopUpgrade = {
 local TycoonConfig = {}
 
 TycoonConfig.MaxPlots = 4
-TycoonConfig.PlotSize = Vector3.new(90, 2, 110)
+TycoonConfig.PlotSize = Vector3.new(150, 2, 170)
 
--- Posições e rotações dos 4 terrenos ao redor da Praça Central
+-- Posições e rotações dos 4 terrenos ao redor da Praça Central e avenidas
 TycoonConfig.PlotTransforms = {
-	{ Position = Vector3.new(-85, 0, -90), RotationY = 0 },
-	{ Position = Vector3.new(85, 0, -90), RotationY = 0 },
-	{ Position = Vector3.new(-85, 0, 90), RotationY = 180 },
-	{ Position = Vector3.new(85, 0, 90), RotationY = 180 },
+	{ Position = Vector3.new(-105, 0, -135), RotationY = 0 },
+	{ Position = Vector3.new(105, 0, -135), RotationY = 0 },
+	{ Position = Vector3.new(-105, 0, 135), RotationY = 180 },
+	{ Position = Vector3.new(105, 0, 135), RotationY = 180 },
 }
 
 -- Multiplicador ganho por Rebirth (+50% cumulativo por rebirth)
@@ -817,7 +859,7 @@ function TycoonConfig.getRebirthMultiplier(rebirths: number): number
 	return 1 + (rebirths * TycoonConfig.RebirthBonusPerLevel)
 end
 
--- Lista ordenada dos itens construíveis do Parque de Diversões
+-- Lista ordenada dos itens construíveis do Parque de Diversões (espaçamento amplo, sem sobreposição)
 TycoonConfig.Items = {
 	{
 		Id = "BilheteriaInicial",
@@ -828,8 +870,8 @@ TycoonConfig.Items = {
 		DropValue = 5,
 		DropInterval = 2.5,
 		DropColor = Color3.fromRGB(255, 221, 87),
-		ButtonOffset = Vector3.new(-14, 1.5, 22),
-		BuildOffset = Vector3.new(-12, 1, 14),
+		ButtonOffset = Vector3.new(-14, 1.5, 42),
+		BuildOffset = Vector3.new(-24, 1, 40),
 		BuildType = "Bilheteria",
 		AccentColor = Color3.fromRGB(231, 76, 60),
 	},
@@ -842,8 +884,8 @@ TycoonConfig.Items = {
 		DropValue = 15,
 		DropInterval = 2.4,
 		DropColor = Color3.fromRGB(255, 243, 176),
-		ButtonOffset = Vector3.new(-14, 1.5, 10),
-		BuildOffset = Vector3.new(-12, 1, 2),
+		ButtonOffset = Vector3.new(-14, 1.5, 22),
+		BuildOffset = Vector3.new(-24, 1, 20),
 		BuildType = "BarracaPipoca",
 		AccentColor = Color3.fromRGB(241, 196, 15),
 	},
@@ -856,8 +898,8 @@ TycoonConfig.Items = {
 		DropValue = 35,
 		DropInterval = 2.2,
 		DropColor = Color3.fromRGB(255, 159, 243),
-		ButtonOffset = Vector3.new(-14, 1.5, -2),
-		BuildOffset = Vector3.new(-12, 1, -10),
+		ButtonOffset = Vector3.new(-14, 1.5, 2),
+		BuildOffset = Vector3.new(-24, 1, 0),
 		BuildType = "BarracaAlgodao",
 		AccentColor = Color3.fromRGB(255, 121, 198),
 	},
@@ -870,8 +912,8 @@ TycoonConfig.Items = {
 		DropValue = nil,
 		DropInterval = nil,
 		DropColor = nil,
-		ButtonOffset = Vector3.new(12, 1.5, 22),
-		BuildOffset = Vector3.new(0, 1, 0),
+		ButtonOffset = Vector3.new(14, 1.5, 40),
+		BuildOffset = Vector3.new(0, 1, 16),
 		BuildType = "EsteiraTurbo",
 		AccentColor = Color3.fromRGB(0, 210, 211),
 	},
@@ -884,8 +926,8 @@ TycoonConfig.Items = {
 		DropValue = 85,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(84, 160, 255),
-		ButtonOffset = Vector3.new(14, 1.5, 10),
-		BuildOffset = Vector3.new(24, 1, 16),
+		ButtonOffset = Vector3.new(16, 1.5, 28),
+		BuildOffset = Vector3.new(36, 1, 32),
 		BuildType = "Carrossel",
 		AccentColor = Color3.fromRGB(52, 152, 219),
 	},
@@ -898,8 +940,8 @@ TycoonConfig.Items = {
 		DropValue = 180,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
-		ButtonOffset = Vector3.new(14, 1.5, -2),
-		BuildOffset = Vector3.new(24, 1, -8),
+		ButtonOffset = Vector3.new(16, 1.5, 0),
+		BuildOffset = Vector3.new(38, 1, -2),
 		BuildType = "BateBate",
 		AccentColor = Color3.fromRGB(230, 126, 34),
 	},
@@ -912,8 +954,8 @@ TycoonConfig.Items = {
 		DropValue = nil,
 		DropInterval = nil,
 		DropColor = nil,
-		ButtonOffset = Vector3.new(-14, 1.5, -16),
-		BuildOffset = Vector3.new(0, 1, 8),
+		ButtonOffset = Vector3.new(-14, 1.5, 10),
+		BuildOffset = Vector3.new(0, 1, 26),
 		BuildType = "PortalMultiplicador",
 		AccentColor = Color3.fromRGB(155, 89, 182),
 	},
@@ -926,8 +968,8 @@ TycoonConfig.Items = {
 		DropValue = 420,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(46, 204, 113),
-		ButtonOffset = Vector3.new(-26, 1.5, -16),
-		BuildOffset = Vector3.new(-28, 1, -28),
+		ButtonOffset = Vector3.new(-26, 1.5, -18),
+		BuildOffset = Vector3.new(-48, 1, -18),
 		BuildType = "RodaGigante",
 		AccentColor = Color3.fromRGB(46, 204, 113),
 	},
@@ -940,8 +982,8 @@ TycoonConfig.Items = {
 		DropValue = 950,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(142, 68, 173),
-		ButtonOffset = Vector3.new(14, 1.5, -16),
-		BuildOffset = Vector3.new(26, 1, -30),
+		ButtonOffset = Vector3.new(24, 1.5, -24),
+		BuildOffset = Vector3.new(46, 1, -28),
 		BuildType = "CasaDoTerror",
 		AccentColor = Color3.fromRGB(142, 68, 173),
 	},
@@ -954,8 +996,8 @@ TycoonConfig.Items = {
 		DropValue = 2200,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(255, 159, 67),
-		ButtonOffset = Vector3.new(-14, 1.5, -30),
-		BuildOffset = Vector3.new(-28, 1, 22),
+		ButtonOffset = Vector3.new(-36, 1.5, 26),
+		BuildOffset = Vector3.new(-50, 1, 26),
 		BuildType = "TorreQuedaLivre",
 		AccentColor = Color3.fromRGB(255, 159, 67),
 	},
@@ -968,8 +1010,8 @@ TycoonConfig.Items = {
 		DropValue = 5500,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(238, 82, 83),
-		ButtonOffset = Vector3.new(14, 1.5, -30),
-		BuildOffset = Vector3.new(0, 1, -36),
+		ButtonOffset = Vector3.new(-14, 1.5, -34),
+		BuildOffset = Vector3.new(-26, 1, -56),
 		BuildType = "MontanhaRussa",
 		AccentColor = Color3.fromRGB(238, 82, 83),
 	},
@@ -982,8 +1024,8 @@ TycoonConfig.Items = {
 		DropValue = 12000,
 		DropInterval = 1.4,
 		DropColor = Color3.fromRGB(255, 215, 0),
-		ButtonOffset = Vector3.new(0, 1.5, -42),
-		BuildOffset = Vector3.new(0, 1, -46),
+		ButtonOffset = Vector3.new(16, 1.5, -42),
+		BuildOffset = Vector3.new(32, 1, -58),
 		BuildType = "CasteloDoParque",
 		AccentColor = Color3.fromRGB(52, 172, 224),
 	},
@@ -992,6 +1034,22 @@ TycoonConfig.Items = {
 TycoonConfig.ItemsById = {} :: { [string]: TycoonItem }
 for _, item in ipairs(TycoonConfig.Items) do
 	TycoonConfig.ItemsById[item.Id] = item
+end
+
+-- Retorna a próxima atração paga que o jogador está construindo (ou a última se já concluiu)
+function TycoonConfig.getNextBuildItem(unlockedItems: { [string]: boolean }): TycoonItem
+	for _, item in ipairs(TycoonConfig.Items) do
+		if item.Cost > 0 and not unlockedItems[item.Id] then
+			return item
+		end
+	end
+	return TycoonConfig.Items[#TycoonConfig.Items]
+end
+
+-- Limite estrito da Roleta: máximo de 10% do custo da atração em construção
+function TycoonConfig.getWheelMaxPrize(unlockedItems: { [string]: boolean }): number
+	local nextItem = TycoonConfig.getNextBuildItem(unlockedItems)
+	return math.max(5, math.floor(nextItem.Cost * 0.10))
 end
 
 -- Loja de Upgrades permanentes (mantidos após Rebirth)
@@ -1062,22 +1120,22 @@ end
 -- MISSÕES (QUESTS)
 -- ==========================================
 TycoonConfig.Quests = {
-	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 1000 },
-	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 15000 },
-	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 5000 },
-	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 7500 },
-	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 50000 },
+	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 120 },
+	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 2500 },
+	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 500 },
+	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 750 },
+	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 8000 },
 }
 
 -- ==========================================
 -- RECOMPENSAS POR TEMPO JOGADO (segundos)
 -- ==========================================
 TycoonConfig.PlaytimeRewards = {
-	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 500 },
-	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 2500 },
-	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 10000 },
-	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 35000 },
-	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 100000 },
+	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 40 },
+	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 150 },
+	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 450 },
+	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 1500 },
+	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 4000 },
 }
 
 -- ==========================================
@@ -1095,7 +1153,8 @@ TycoonConfig.DevProducts = {
 }
 
 -- ==========================================
--- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - DINHEIRO OU ROBUX)
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - MAIORIA 100% DINHEIRO DO JOGO)
+-- Apenas as 3 skins épicas oferecem atalho opcional em Robux com preço reduzido.
 -- ==========================================
 export type CustomSkin = {
 	Id: string,
@@ -1119,7 +1178,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
 		Icon = "🔥",
 		CashCost = 45000,
-		RobuxPrice = 49,
+		RobuxPrice = 25,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 85, 0),
 		SecondaryColor = Color3.fromRGB(255, 200, 0),
@@ -1132,7 +1191,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
 		Icon = "🚀",
 		CashCost = 350000,
-		RobuxPrice = 99,
+		RobuxPrice = 45,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(245, 248, 255),
 		SecondaryColor = Color3.fromRGB(231, 76, 60),
@@ -1142,10 +1201,10 @@ TycoonConfig.CustomSkins = {
 		Id = "CarrosselCapivara",
 		TargetItemId = "Carrossel",
 		Name = "Carrossel com Capivara",
-		Description = "Capivaras fofas girando no seu Carrossel com clima tropical!",
+		Description = "Capivaras fofas com laranja na cabeça girando no seu Carrossel!",
 		Icon = "🦫",
 		CashCost = 15000,
-		RobuxPrice = 29,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(165, 113, 78),
 		SecondaryColor = Color3.fromRGB(46, 204, 113),
@@ -1158,7 +1217,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
 		Icon = "❄️",
 		CashCost = 750000,
-		RobuxPrice = 149,
+		RobuxPrice = 65,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(130, 225, 255),
 		SecondaryColor = Color3.fromRGB(220, 248, 255),
@@ -1171,7 +1230,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Mansão futurista cyberpunk com luzes roxas e ciano pulsantes!",
 		Icon = "🤖",
 		CashCost = 90000,
-		RobuxPrice = 59,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(20, 20, 35),
 		SecondaryColor = Color3.fromRGB(0, 255, 255),
@@ -1184,7 +1243,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Barraca de ouro maciço com brilho VIP e partículas douradas!",
 		Icon = "✨",
 		CashCost = 8000,
-		RobuxPrice = 19,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 215, 0),
 		SecondaryColor = Color3.fromRGB(255, 245, 150),
@@ -1197,7 +1256,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Carrinhos trocados por discos voadores alienígenas brilhantes!",
 		Icon = "🛸",
 		CashCost = 25000,
-		RobuxPrice = 39,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(46, 255, 130),
 		SecondaryColor = Color3.fromRGB(140, 82, 255),
@@ -1210,7 +1269,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Torre cósmica roxa com estrelas neon subindo até o espaço!",
 		Icon = "🌌",
 		CashCost = 180000,
-		RobuxPrice = 79,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(60, 20, 120),
 		SecondaryColor = Color3.fromRGB(255, 100, 220),
@@ -1229,7 +1288,7 @@ return TycoonConfig
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX000054">
+  <Item class="ServerScriptService" referent="RBX000057">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
@@ -1238,7 +1297,8 @@ return TycoonConfig
         <string name="Name">AttractionBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
 -- AttractionBuilder.luau
--- Construtor procedural 3D para todas as 12 atrações e 8 skins customizáveis do Parque de Diversões
+-- Construtor procedural 3D esculpido (formas arredondadas, sem blocos genéricos)
+-- Todas as 12 atrações + 8 skins + ProximityPrompts interativos + bicos de dropper em pórtico.
 -- Política anti-poluição: ZERO BillboardGui em atrações construídas; usa apenas SurfaceGui físicos.
 
 local CollectionService = game:GetService("CollectionService")
@@ -1249,6 +1309,20 @@ local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
 local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
 
 local AttractionBuilder = {}
+
+-- Posição única na esteira (Z = -15..+47) para cada atração que gera fichas
+local UNIQUE_DROP_Z: { [string]: number } = {
+	BilheteriaInicial = 36,
+	BarracaPipoca = 30,
+	BarracaAlgodaoDoce = 24,
+	Carrossel = 18,
+	BateBate = 12,
+	RodaGigante = 6,
+	CasaDoTerror = 0,
+	TorreQuedaLivre = -6,
+	MontanhaRussa = -10,
+	CasteloDoParque = -14,
+}
 
 -- ==========================================
 -- PRIMITIVAS DE GEOMETRIA 3D
@@ -1321,6 +1395,7 @@ local function makeSeat(props: {
 	s.Color = props.Color
 	s.Material = Enum.Material.SmoothPlastic
 	s.Anchored = true
+	s.CanCollide = false
 	s.TopSurface = Enum.SurfaceType.Smooth
 	s.BottomSurface = Enum.SurfaceType.Smooth
 	s.Parent = props.Parent
@@ -1337,6 +1412,64 @@ local function makePivot(parent: Instance, name: string, cf: CFrame): Part
 		CanCollide = false,
 		Parent = parent,
 	})
+end
+
+-- Poste discreto com ProximityPrompt acessível a pé na entrada da atração
+local function addInteractionPost(
+	parent: Model,
+	cf: CFrame,
+	accentColor: Color3,
+	actionText: string,
+	objectText: string,
+	actionType: string,
+	attractionId: string,
+	extraAttrs: { [string]: any }?
+): Part
+	makePart({
+		Name = "InteractBase",
+		Size = Vector3.new(0.5, 1.8, 1.8),
+		CFrame = cf * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(45, 52, 68),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	makePart({
+		Name = "InteractPole",
+		Size = Vector3.new(3.0, 0.45, 0.45),
+		CFrame = cf * CFrame.new(0, 1.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(235, 238, 245),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = parent,
+	})
+	local post = makePart({
+		Name = "InteractionPost",
+		Size = Vector3.new(1.1, 1.1, 1.1),
+		CFrame = cf * CFrame.new(0, 3.4, 0),
+		Color = accentColor,
+		Material = Enum.Material.Neon,
+		Shape = Enum.PartType.Ball,
+		CanCollide = false,
+		Parent = parent,
+	})
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = actionText
+	prompt.ObjectText = objectText
+	prompt.MaxActivationDistance = 14
+	prompt.HoldDuration = 0
+	prompt.RequiresLineOfSight = false
+	prompt:SetAttribute("ActionType", actionType)
+	prompt:SetAttribute("AttractionId", attractionId)
+	if extraAttrs then
+		for k, v in pairs(extraAttrs) do
+			prompt:SetAttribute(k, v)
+		end
+	end
+	prompt.Parent = post
+
+	return post
 end
 
 local function addFacadeSign(
@@ -1391,7 +1524,6 @@ local function addFacadeSign(
 end
 
 -- Telhado cônico listrado sem frestas usando WedgeParts radiais
--- Em WedgePart no Roblox, +Z é a borda vertical alta e -Z é a ponta fina.
 local function buildConeRoof(
 	parent: Instance,
 	centerCF: CFrame,
@@ -1419,181 +1551,261 @@ local function buildConeRoof(
 	end
 end
 
--- Capivara 3D estilizada com laranja na cabeça
+-- Capivara 3D arredondada e fofa com laranja e folhinha na cabeça!
 local function buildCapybara(parent: Model, centerCF: CFrame, scale: number)
-	local fur = Color3.fromRGB(162, 110, 72)
-	local lightFur = Color3.fromRGB(184, 130, 88)
+	local fur = Color3.fromRGB(165, 112, 74)
+	local lightFur = Color3.fromRGB(188, 134, 92)
 	local snoutCol = Color3.fromRGB(92, 60, 42)
-	local eyeCol = Color3.fromRGB(20, 20, 25)
+	local eyeCol = Color3.fromRGB(22, 22, 26)
 
-	-- Corpo arredondado
+	-- Corpo cilíndrico arredondado (sem aspecto de caixa)
 	local body = makePart({
 		Name = "Body",
-		Size = Vector3.new(1.8 * scale, 1.5 * scale, 2.8 * scale),
-		CFrame = centerCF,
+		Size = Vector3.new(2.2 * scale, 1.85 * scale, 1.85 * scale),
+		CFrame = centerCF * CFrame.Angles(0, math.rad(90), 0),
 		Color = fur,
+		Shape = Enum.PartType.Cylinder,
 		Parent = parent,
 	})
 	parent.PrimaryPart = body
 
-	-- Patinhas
-	for _, xSign in ipairs({ -0.6, 0.6 }) do
-		for _, zSign in ipairs({ -0.9, 0.9 }) do
+	-- Peito e garupa esféricos para suavizar a silhueta
+	makePart({
+		Name = "Chest",
+		Size = Vector3.new(1.85 * scale, 1.85 * scale, 1.85 * scale),
+		CFrame = centerCF * CFrame.new(0, 0, -1.05 * scale),
+		Color = fur,
+		Shape = Enum.PartType.Ball,
+		Parent = parent,
+	})
+	makePart({
+		Name = "Rump",
+		Size = Vector3.new(1.9 * scale, 1.88 * scale, 1.9 * scale),
+		CFrame = centerCF * CFrame.new(0, 0, 1.05 * scale),
+		Color = fur,
+		Shape = Enum.PartType.Ball,
+		Parent = parent,
+	})
+
+	-- Patinhas arredondadas
+	for _, xSign in ipairs({ -0.58, 0.58 }) do
+		for _, zSign in ipairs({ -0.85, 0.85 }) do
 			makePart({
 				Name = "Leg",
-				Size = Vector3.new(0.45 * scale, 0.8 * scale, 0.45 * scale),
-				CFrame = centerCF * CFrame.new(xSign * scale, -0.95 * scale, zSign * scale),
+				Size = Vector3.new(0.85 * scale, 0.5 * scale, 0.5 * scale),
+				CFrame = centerCF * CFrame.new(xSign * scale, -0.95 * scale, zSign * scale) * CFrame.Angles(0, 0, math.rad(90)),
 				Color = snoutCol,
+				Shape = Enum.PartType.Cylinder,
 				Parent = parent,
 			})
 		end
 	end
 
-	-- Cabeça
+	-- Cabeça arredondada
 	makePart({
 		Name = "Head",
-		Size = Vector3.new(1.35 * scale, 1.15 * scale, 1.45 * scale),
-		CFrame = centerCF * CFrame.new(0, 0.55 * scale, -1.65 * scale),
+		Size = Vector3.new(1.42 * scale, 1.3 * scale, 1.65 * scale),
+		CFrame = centerCF * CFrame.new(0, 0.65 * scale, -1.75 * scale),
 		Color = lightFur,
+		Shape = Enum.PartType.Ball,
 		Parent = parent,
 	})
-
-	-- Focinho
 	makePart({
 		Name = "Snout",
-		Size = Vector3.new(1.0 * scale, 0.72 * scale, 0.55 * scale),
-		CFrame = centerCF * CFrame.new(0, 0.42 * scale, -2.5 * scale),
+		Size = Vector3.new(1.0 * scale, 0.82 * scale, 0.9 * scale),
+		CFrame = centerCF * CFrame.new(0, 0.5 * scale, -2.35 * scale),
 		Color = snoutCol,
+		Shape = Enum.PartType.Ball,
 		Parent = parent,
 	})
 
-	-- Olhos e orelhas
+	-- Olhos e orelhas redondas
 	for _, xSign in ipairs({ -1, 1 }) do
 		makePart({
 			Name = "Eye",
-			Size = Vector3.new(0.18 * scale, 0.18 * scale, 0.18 * scale),
-			CFrame = centerCF * CFrame.new(xSign * 0.68 * scale, 0.72 * scale, -1.85 * scale),
+			Size = Vector3.new(0.2 * scale, 0.2 * scale, 0.2 * scale),
+			CFrame = centerCF * CFrame.new(xSign * 0.58 * scale, 0.86 * scale, -2.18 * scale),
 			Color = eyeCol,
 			Shape = Enum.PartType.Ball,
 			Parent = parent,
 		})
 		makePart({
 			Name = "Ear",
-			Size = Vector3.new(0.28 * scale, 0.34 * scale, 0.25 * scale),
-			CFrame = centerCF * CFrame.new(xSign * 0.52 * scale, 1.18 * scale, -1.3 * scale),
+			Size = Vector3.new(0.36 * scale, 0.36 * scale, 0.3 * scale),
+			CFrame = centerCF * CFrame.new(xSign * 0.5 * scale, 1.24 * scale, -1.42 * scale),
 			Color = snoutCol,
+			Shape = Enum.PartType.Ball,
 			Parent = parent,
 		})
 	end
 
-	-- Laranja icônica equilibrada na cabeça!
+	-- Laranja com folhinha equilibrada na cabeça!
 	makePart({
 		Name = "Laranja",
-		Size = Vector3.new(0.65 * scale, 0.65 * scale, 0.65 * scale),
-		CFrame = centerCF * CFrame.new(0, 1.42 * scale, -1.6 * scale),
+		Size = Vector3.new(0.68 * scale, 0.68 * scale, 0.68 * scale),
+		CFrame = centerCF * CFrame.new(0, 1.54 * scale, -1.65 * scale),
 		Color = Color3.fromRGB(255, 145, 0),
 		Shape = Enum.PartType.Ball,
 		Parent = parent,
 	})
+	makeWedge({
+		Name = "Leaf",
+		Size = Vector3.new(0.18 * scale, 0.28 * scale, 0.4 * scale),
+		CFrame = centerCF * CFrame.new(0.18 * scale, 1.92 * scale, -1.65 * scale) * CFrame.Angles(0, 0, math.rad(-25)),
+		Color = Color3.fromRGB(56, 192, 78),
+		Parent = parent,
+	})
 end
 
--- Cavalinho 3D estilizado de carrossel
+-- Cavalinho 3D arredondado de carrossel
 local function buildHorse(parent: Model, centerCF: CFrame, bodyColor: Color3, maneColor: Color3)
+	-- Tronco cilíndrico + peito/garupa esféricos
 	local body = makePart({
 		Name = "Body",
-		Size = Vector3.new(1.4, 1.3, 2.9),
-		CFrame = centerCF,
+		Size = Vector3.new(2.1, 1.35, 1.35),
+		CFrame = centerCF * CFrame.Angles(0, math.rad(90), 0),
 		Color = bodyColor,
+		Shape = Enum.PartType.Cylinder,
 		Parent = parent,
 	})
 	parent.PrimaryPart = body
 
-	-- Pescoço inclinado
+	makePart({
+		Name = "Chest",
+		Size = Vector3.new(1.38, 1.38, 1.38),
+		CFrame = centerCF * CFrame.new(0, 0, -1.0),
+		Color = bodyColor,
+		Shape = Enum.PartType.Ball,
+		Parent = parent,
+	})
+	makePart({
+		Name = "Rump",
+		Size = Vector3.new(1.42, 1.42, 1.42),
+		CFrame = centerCF * CFrame.new(0, 0, 1.0),
+		Color = bodyColor,
+		Shape = Enum.PartType.Ball,
+		Parent = parent,
+	})
+
+	-- Pescoço cilíndrico inclinado + cabeça arredondada
 	makePart({
 		Name = "Neck",
-		Size = Vector3.new(0.85, 1.6, 0.9),
-		CFrame = centerCF * CFrame.new(0, 1.0, -1.25) * CFrame.Angles(math.rad(-25), 0, 0),
+		Size = Vector3.new(1.65, 0.88, 0.88),
+		CFrame = centerCF * CFrame.new(0, 0.95, -1.25) * CFrame.Angles(math.rad(-26), 0, math.rad(90)),
 		Color = bodyColor,
+		Shape = Enum.PartType.Cylinder,
 		Parent = parent,
 	})
-
-	-- Cabeça
 	makePart({
 		Name = "Head",
-		Size = Vector3.new(0.85, 0.85, 1.45),
-		CFrame = centerCF * CFrame.new(0, 1.65, -1.85) * CFrame.Angles(math.rad(15), 0, 0),
+		Size = Vector3.new(0.92, 0.92, 1.35),
+		CFrame = centerCF * CFrame.new(0, 1.65, -1.85) * CFrame.Angles(math.rad(16), 0, 0),
 		Color = bodyColor,
+		Shape = Enum.PartType.Ball,
+		Parent = parent,
+	})
+	makePart({
+		Name = "Muzzle",
+		Size = Vector3.new(0.65, 0.65, 0.82),
+		CFrame = centerCF * CFrame.new(0, 1.48, -2.35),
+		Color = maneColor,
+		Shape = Enum.PartType.Ball,
 		Parent = parent,
 	})
 
-	-- Crina
-	makePart({
+	-- Crina em WedgePart
+	makeWedge({
 		Name = "Mane",
-		Size = Vector3.new(0.32, 1.4, 0.55),
-		CFrame = centerCF * CFrame.new(0, 1.25, -0.9) * CFrame.Angles(math.rad(-25), 0, 0),
+		Size = Vector3.new(0.32, 1.35, 0.68),
+		CFrame = centerCF * CFrame.new(0, 1.25, -0.9) * CFrame.Angles(math.rad(-24), 0, 0),
 		Color = maneColor,
 		Parent = parent,
 	})
 
-	-- Sela
+	-- Sela dourada arredondada
 	makePart({
 		Name = "Saddle",
-		Size = Vector3.new(1.5, 0.25, 1.2),
-		CFrame = centerCF * CFrame.new(0, 0.72, 0),
+		Size = Vector3.new(1.5, 0.35, 1.15),
+		CFrame = centerCF * CFrame.new(0, 0.68, 0),
 		Color = Color3.fromRGB(241, 196, 15),
 		Parent = parent,
 	})
 
-	-- Cauda
-	makePart({
+	-- Cauda fluida
+	makeWedge({
 		Name = "Tail",
-		Size = Vector3.new(0.35, 1.1, 0.4),
-		CFrame = centerCF * CFrame.new(0, 0.1, 1.6) * CFrame.Angles(math.rad(25), 0, 0),
+		Size = Vector3.new(0.35, 1.2, 0.55),
+		CFrame = centerCF * CFrame.new(0, 0.05, 1.68) * CFrame.Angles(math.rad(155), 0, 0),
 		Color = maneColor,
 		Parent = parent,
 	})
 
-	-- 4 pernas
+	-- 4 pernas cilíndricas
 	for _, xSign in ipairs({ -0.45, 0.45 }) do
 		for _, zSign in ipairs({ -0.95, 0.95 }) do
 			local pitch = if zSign < 0 then -12 else 12
 			makePart({
 				Name = "Leg",
-				Size = Vector3.new(0.38, 1.35, 0.38),
-				CFrame = centerCF * CFrame.new(xSign, -1.05, zSign) * CFrame.Angles(math.rad(pitch), 0, 0),
+				Size = Vector3.new(1.35, 0.38, 0.38),
+				CFrame = centerCF * CFrame.new(xSign, -1.02, zSign) * CFrame.Angles(math.rad(pitch), 0, math.rad(90)),
 				Color = bodyColor,
+				Shape = Enum.PartType.Cylinder,
 				Parent = parent,
 			})
 		end
 	end
 end
 
--- Dispenser físico sobre a esteira para deixar a queda dos ingressos realista
+-- Dispenser em pórtico preso à lateral da esteira (ZERO peças flutuando!)
 local function buildDropperNozzle(model: Model, plotOrigin: CFrame, dropZ: number, accentColor: Color3): Vector3
-	local spoutCF = plotOrigin * CFrame.new(0, 5.8, dropZ)
-	-- Cano horizontal da barra de suporte até a esteira
+	local railX = -3.45
+	local topY = 5.9
+
+	-- Coluna vertical presa ao trilho esquerdo da esteira
+	makePart({
+		Name = "GantryPillar",
+		Size = Vector3.new(4.9, 0.52, 0.52),
+		CFrame = plotOrigin * CFrame.new(railX, 3.45, dropZ) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(58, 66, 82),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = model,
+	})
+	-- Braço horizontal até o centro da esteira
+	makePart({
+		Name = "GantryArm",
+		Size = Vector3.new(3.8, 0.45, 0.45),
+		CFrame = plotOrigin * CFrame.new(railX / 2, topY, dropZ),
+		Color = Color3.fromRGB(72, 82, 102),
+		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
+		Parent = model,
+	})
+	-- Bico cilíndrico + anel neon
+	local spoutCF = plotOrigin * CFrame.new(0, topY - 0.35, dropZ)
 	makePart({
 		Name = "DropperNozzle",
-		Size = Vector3.new(2.2, 1.4, 2.2),
-		CFrame = spoutCF,
-		Color = Color3.fromRGB(52, 60, 74),
+		Size = Vector3.new(1.15, 1.75, 1.75),
+		CFrame = spoutCF * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(48, 56, 70),
 		Material = Enum.Material.Metal,
+		Shape = Enum.PartType.Cylinder,
 		Parent = model,
 	})
 	makePart({
 		Name = "DropperRim",
-		Size = Vector3.new(0.5, 2.5, 2.5),
-		CFrame = spoutCF * CFrame.new(0, -0.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Size = Vector3.new(0.32, 2.15, 2.15),
+		CFrame = spoutCF * CFrame.new(0, -0.58, 0) * CFrame.Angles(0, 0, math.rad(90)),
 		Color = accentColor,
 		Material = Enum.Material.Neon,
 		Shape = Enum.PartType.Cylinder,
 		Parent = model,
 	})
-	return (spoutCF * CFrame.new(0, -1.2, 0)).Position
+
+	return (spoutCF * CFrame.new(0, -1.05, 0)).Position
 end
 
 -- Função paramétrica compartilhada entre AttractionBuilder e ClientAnimations
--- para a Montanha-Russa seguir o trilho 3D com precisão milimétrica
 local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
 	local x = math.cos(t) * rx
 	local z = math.sin(t) * rz
@@ -1613,120 +1825,115 @@ function AttractionBuilder.build(
 	model.Name = item.Id
 	local baseCF = plotOrigin * CFrame.new(item.BuildOffset)
 	local spoutWorldPos: Vector3? = nil
-	local dropZ = math.clamp(item.BuildOffset.Z, -20, 18)
+	local dropZ = UNIQUE_DROP_Z[item.Id] or math.clamp(item.BuildOffset.Z, -14, 36)
 
 	local effect = if skin then skin.EffectType else nil
 	local primaryCol = if skin then skin.PrimaryColor else item.AccentColor
-	local secondaryCol = if skin then skin.SecondaryColor else Color3.fromRGB(255, 255, 255)
 	local subText = if item.DropValue then ("+" .. NumberFormat.formatCash(item.DropValue) .. "/ficha") else nil
 
 	-- ------------------------------------------
-	-- 1. BILHETERIA INICIAL
+	-- 1. BILHETERIA INICIAL (Quiosque cilíndrico vintage)
 	-- ------------------------------------------
 	if item.BuildType == "Bilheteria" then
-		-- Base elevada
+		-- Base circular em camadas
 		makePart({
 			Name = "BoothBase",
-			Size = Vector3.new(9, 1, 7),
-			CFrame = baseCF * CFrame.new(0, 0.5, 0),
-			Color = Color3.fromRGB(70, 78, 92),
+			Size = Vector3.new(0.8, 9.6, 9.6),
+			CFrame = baseCF * CFrame.new(0, 0.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(72, 80, 96),
 			Material = Enum.Material.Concrete,
+			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- Balcão frontal/lateral
-		local counter = makePart({
-			Name = "Counter",
-			Size = Vector3.new(8.2, 3.6, 6.2),
-			CFrame = baseCF * CFrame.new(0, 2.8, 0),
+		makePart({
+			Name = "BoothBody",
+			Size = Vector3.new(3.6, 8.2, 8.2),
+			CFrame = baseCF * CFrame.new(0, 2.6, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = primaryCol,
+			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- Tampo de mármore
 		makePart({
-			Name = "Shelf",
-			Size = Vector3.new(8.8, 0.4, 6.8),
-			CFrame = baseCF * CFrame.new(0, 4.7, 0),
-			Color = Color3.fromRGB(245, 240, 225),
+			Name = "CounterLedge",
+			Size = Vector3.new(0.45, 9.0, 9.0),
+			CFrame = baseCF * CFrame.new(0, 4.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(248, 244, 232),
 			Material = Enum.Material.Marble,
+			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- 4 pilares de canto
-		for _, sx in ipairs({ -3.7, 3.7 }) do
-			for _, sz in ipairs({ -2.7, 2.7 }) do
-				makePart({
-					Name = "Post",
-					Size = Vector3.new(0.6, 4.6, 0.6),
-					CFrame = baseCF * CFrame.new(sx, 7.0, sz),
-					Color = Color3.fromRGB(250, 245, 230),
-					Parent = model,
-				})
-			end
+		-- Vidro cilíndrico translúcido + 6 postes finos
+		makePart({
+			Name = "GlassEnclosure",
+			Size = Vector3.new(4.1, 7.6, 7.6),
+			CFrame = baseCF * CFrame.new(0, 6.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(175, 232, 255),
+			Material = Enum.Material.Glass,
+			Transparency = 0.58,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		for i = 1, 6 do
+			local a = (i / 6) * math.pi * 2
+			makePart({
+				Name = "Post_" .. tostring(i),
+				Size = Vector3.new(4.4, 0.45, 0.45),
+				CFrame = baseCF * CFrame.new(math.cos(a) * 3.85, 6.8, math.sin(a) * 3.85) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(248, 244, 232),
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
 		end
-		-- Vidros translúcidos
-		makePart({
-			Name = "GlassBack",
-			Size = Vector3.new(7.2, 4.0, 0.25),
-			CFrame = baseCF * CFrame.new(0, 6.9, -2.7),
-			Color = Color3.fromRGB(170, 230, 255),
-			Material = Enum.Material.Glass,
-			Transparency = 0.5,
-			Parent = model,
-		})
-		makePart({
-			Name = "GlassFront",
-			Size = Vector3.new(7.2, 4.0, 0.25),
-			CFrame = baseCF * CFrame.new(0, 6.9, 2.7),
-			Color = Color3.fromRGB(170, 230, 255),
-			Material = Enum.Material.Glass,
-			Transparency = 0.55,
-			Parent = model,
-		})
-		-- Luz quente interior
+		-- Lâmpada interna acolhedora
 		local lamp = makePart({
 			Name = "InteriorLamp",
-			Size = Vector3.new(1.2, 0.6, 1.2),
-			CFrame = baseCF * CFrame.new(0, 8.8, 0),
-			Color = Color3.fromRGB(255, 230, 140),
+			Size = Vector3.new(1.3, 1.3, 1.3),
+			CFrame = baseCF * CFrame.new(0, 8.2, 0),
+			Color = Color3.fromRGB(255, 232, 145),
 			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Ball,
 			CanCollide = false,
 			Parent = model,
 		})
 		local pl = Instance.new("PointLight")
 		pl.Color = Color3.fromRGB(255, 220, 130)
-		pl.Range = 18
+		pl.Range = 20
 		pl.Brightness = 1.6
 		pl.Parent = lamp
 
-		-- Telhado inclinado duas águas listrado
-		makeWedge({
-			Name = "RoofF",
-			Size = Vector3.new(10, 2.8, 4.5),
-			CFrame = baseCF * CFrame.new(0, 10.6, 2.25) * CFrame.Angles(0, math.rad(180), 0),
-			Color = Color3.fromRGB(231, 76, 60),
+		-- Telhado cônico listrado + esfera dourada no topo
+		buildConeRoof(model, baseCF * CFrame.new(0, 8.9, 0), 5.6, 3.6, 12, Color3.fromRGB(231, 76, 60), Color3.fromRGB(252, 250, 245), Enum.Material.SmoothPlastic, 0)
+		makePart({
+			Name = "Finial",
+			Size = Vector3.new(1.3, 1.3, 1.3),
+			CFrame = baseCF * CFrame.new(0, 12.8, 0),
+			Color = Color3.fromRGB(255, 215, 0),
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Ball,
 			Parent = model,
 		})
-		makeWedge({
-			Name = "RoofB",
-			Size = Vector3.new(10, 2.8, 4.5),
-			CFrame = baseCF * CFrame.new(0, 10.6, -2.25),
-			Color = Color3.fromRGB(250, 245, 240),
-			Parent = model,
-		})
-		-- Placa física na fachada
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(8.2, 2.0, 0.4),
-			CFrame = baseCF * CFrame.new(0, 10.1, 3.6),
-			Color = Color3.fromRGB(35, 95, 165),
+			Size = Vector3.new(6.8, 1.6, 0.35),
+			CFrame = baseCF * CFrame.new(0, 8.6, 4.35),
+			Color = Color3.fromRGB(32, 82, 152),
 			Parent = model,
 		})
-		addFacadeSign(sign, Enum.NormalId.Front, "BILHETERIA", subText, Color3.fromRGB(28, 72, 132), Color3.fromRGB(255, 235, 110))
-		addFacadeSign(counter, Enum.NormalId.Front, "INGRESSOS", nil, primaryCol, Color3.fromRGB(255, 255, 255))
+		addFacadeSign(sign, Enum.NormalId.Front, "BILHETERIA", subText, Color3.fromRGB(26, 68, 130), Color3.fromRGB(255, 235, 110))
 
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 5.6),
+			Color3.fromRGB(255, 221, 87),
+			"Emitir Ingresso Bônus",
+			"Bilheteria Inicial",
+			"BonusTicket",
+			item.Id
+		)
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, primaryCol)
 
 	-- ------------------------------------------
-	-- 2. BARRACA DE PIPOCA (e Skin Dourada!)
+	-- 2. BARRACA DE PIPOCA (Carrinho vintage + Balde gigante 3D + Skin Dourada!)
 	-- ------------------------------------------
 	elseif item.BuildType == "BarracaPipoca" then
 		local isGold = effect == "Gold"
@@ -1734,77 +1941,106 @@ function AttractionBuilder.build(
 		local stripeA = if isGold then Color3.fromRGB(255, 215, 0) else Color3.fromRGB(220, 48, 48)
 		local stripeB = if isGold then Color3.fromRGB(255, 245, 150) else Color3.fromRGB(252, 250, 245)
 
-		-- 4 rodas cilíndricas
-		for _, sx in ipairs({ -3.2, 3.2 }) do
+		-- 4 rodas raiadas (aro + cubo dourado)
+		for _, sx in ipairs({ -3.3, 3.3 }) do
 			for _, sz in ipairs({ -2.4, 2.4 }) do
 				makePart({
 					Name = "Wheel",
-					Size = Vector3.new(0.7, 2.2, 2.2),
-					CFrame = baseCF * CFrame.new(sx, 1.1, sz),
+					Size = Vector3.new(0.65, 2.3, 2.3),
+					CFrame = baseCF * CFrame.new(sx, 1.15, sz),
 					Color = if isGold then Color3.fromRGB(255, 195, 0) else Color3.fromRGB(40, 42, 48),
 					Material = bodyMat,
 					Shape = Enum.PartType.Cylinder,
 					Parent = model,
 				})
+				makePart({
+					Name = "Hub",
+					Size = Vector3.new(0.78, 0.9, 0.9),
+					CFrame = baseCF * CFrame.new(sx, 1.15, sz),
+					Color = Color3.fromRGB(255, 215, 0),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = model,
+				})
 			end
 		end
-
-		-- Carrinho listrado
+		-- Alça de empurrar
+		makePart({
+			Name = "PushBar",
+			Size = Vector3.new(0.32, 0.32, 4.4),
+			CFrame = baseCF * CFrame.new(-4.4, 3.8, 0),
+			Color = Color3.fromRGB(220, 225, 235),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		-- Base arredondada listrada
 		for i = -2, 2 do
 			makePart({
 				Name = "Stripe_" .. tostring(i),
-				Size = Vector3.new(1.5, 3.4, 4.8),
-				CFrame = baseCF * CFrame.new(i * 1.5, 3.1, 0),
+				Size = Vector3.new(1.5, 3.2, 4.6),
+				CFrame = baseCF * CFrame.new(i * 1.5, 3.0, 0),
 				Color = if i % 2 == 0 then stripeA else stripeB,
 				Material = bodyMat,
 				Parent = model,
 			})
 		end
-
-		-- Caixa de vidro com pipocas dentro
+		-- Vitrine cilíndrica de vidro cheia de pipocas
 		local glassBox = makePart({
 			Name = "GlassDisplay",
-			Size = Vector3.new(7.2, 4.0, 4.4),
-			CFrame = baseCF * CFrame.new(0, 6.8, 0),
+			Size = Vector3.new(3.8, 6.4, 6.4),
+			CFrame = baseCF * CFrame.new(0, 6.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = if isGold then Color3.fromRGB(255, 248, 200) else Color3.fromRGB(220, 245, 255),
 			Material = Enum.Material.Glass,
-			Transparency = 0.65,
+			Transparency = 0.62,
+			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- Pipocas 3D lá dentro
-		for i = 1, 14 do
-			local px = ((i * 19) % 56 - 28) / 10
-			local pz = ((i * 31) % 34 - 17) / 10
-			local py = 5.1 + (i % 3) * 0.45
+		for i = 1, 16 do
+			local a = (i / 16) * math.pi * 2
+			local rad = 1.1 + (i % 3) * 0.55
+			local py = 4.9 + (i % 3) * 0.55
 			makePart({
 				Name = "Popcorn_" .. tostring(i),
-				Size = Vector3.new(0.85, 0.85, 0.85),
-				CFrame = baseCF * CFrame.new(px, py, pz),
-				Color = if isGold then Color3.fromRGB(255, 225, 60) elseif i % 2 == 0 then Color3.fromRGB(255, 240, 150) else Color3.fromRGB(255, 250, 210),
+				Size = Vector3.new(0.9, 0.9, 0.9),
+				CFrame = baseCF * CFrame.new(math.cos(a) * rad, py, math.sin(a) * rad),
+				Color = if isGold then Color3.fromRGB(255, 225, 60) elseif i % 2 == 0 then Color3.fromRGB(255, 242, 155) else Color3.fromRGB(255, 252, 220),
 				Material = if isGold then Enum.Material.Neon else Enum.Material.SmoothPlastic,
 				Shape = Enum.PartType.Ball,
 				Parent = model,
 			})
 		end
-
-		-- Toldo cônico listrado + chaminé com fumacinha
-		buildConeRoof(model, baseCF * CFrame.new(0, 8.9, 0), 5.6, 3.0, 12, stripeA, stripeB, bodyMat, 0)
-		local chimney = makePart({
-			Name = "Chimney",
-			Size = Vector3.new(1.8, 1.0, 1.0),
-			CFrame = baseCF * CFrame.new(1.6, 11.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
-			Color = Color3.fromRGB(200, 205, 215),
-			Material = Enum.Material.Metal,
+		-- Toldo cônico listrado + balde gigante de pipoca 3D no topo!
+		buildConeRoof(model, baseCF * CFrame.new(0, 8.4, 0), 5.6, 2.7, 12, stripeA, stripeB, bodyMat, 0)
+		makePart({
+			Name = "GiantBucketBot",
+			Size = Vector3.new(2.6, 2.4, 2.4),
+			CFrame = baseCF * CFrame.new(0, 11.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = stripeA,
+			Material = bodyMat,
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		local smoke = Instance.new("Smoke")
-		smoke.Color = if isGold then Color3.fromRGB(255, 235, 130) else Color3.fromRGB(250, 250, 255)
-		smoke.Opacity = 0.25
-		smoke.RiseVelocity = 3
-		smoke.Size = 1.6
-		smoke.Parent = chimney
-
+		makePart({
+			Name = "GiantBucketTop",
+			Size = Vector3.new(0.55, 3.0, 3.0),
+			CFrame = baseCF * CFrame.new(0, 12.6, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = stripeB,
+			Material = bodyMat,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		for _, off in ipairs({ Vector3.new(0, 13.4, 0), Vector3.new(-0.8, 13.1, 0.6), Vector3.new(0.8, 13.1, -0.5), Vector3.new(0.5, 13.2, 0.7), Vector3.new(-0.6, 13.2, -0.6) }) do
+			makePart({
+				Name = "TopPopcorn",
+				Size = Vector3.new(1.35, 1.35, 1.35),
+				CFrame = baseCF * CFrame.new(off),
+				Color = if isGold then Color3.fromRGB(255, 225, 65) else Color3.fromRGB(255, 245, 165),
+				Material = if isGold then Enum.Material.Neon else Enum.Material.SmoothPlastic,
+				Shape = Enum.PartType.Ball,
+				Parent = model,
+			})
+		end
 		if isGold then
 			local sp = Instance.new("Sparkles")
 			sp.SparkleColor = Color3.fromRGB(255, 235, 100)
@@ -1813,24 +2049,33 @@ function AttractionBuilder.build(
 
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(6.8, 1.6, 0.35),
-			CFrame = baseCF * CFrame.new(0, 9.2, 3.2),
+			Size = Vector3.new(6.8, 1.5, 0.35),
+			CFrame = baseCF * CFrame.new(0, 8.6, 3.35),
 			Color = stripeA,
 			Material = bodyMat,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isGold then "PIPOCA VIP" else "PIPOCA", subText, stripeA, Color3.fromRGB(255, 255, 255))
 
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 5.2),
+			stripeA,
+			"Pegar Pipoca",
+			"Barraca de Pipoca",
+			"Tool",
+			item.Id,
+			{ ToolKind = "Popcorn" }
+		)
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, stripeA)
 
 	-- ------------------------------------------
 	-- 3. BARRACA DE ALGODÃO-DOCE
 	-- ------------------------------------------
 	elseif item.BuildType == "BarracaAlgodao" then
-		-- Balcão cilíndrico pastel
 		makePart({
 			Name = "Base",
-			Size = Vector3.new(3.8, 8.2, 8.2),
+			Size = Vector3.new(3.8, 8.4, 8.4),
 			CFrame = baseCF * CFrame.new(0, 1.9, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = Color3.fromRGB(255, 159, 243),
 			Shape = Enum.PartType.Cylinder,
@@ -1838,13 +2083,12 @@ function AttractionBuilder.build(
 		})
 		makePart({
 			Name = "Rim",
-			Size = Vector3.new(0.45, 8.8, 8.8),
+			Size = Vector3.new(0.45, 9.0, 9.0),
 			CFrame = baseCF * CFrame.new(0, 3.9, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = Color3.fromRGB(255, 245, 252),
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- Bacia prateada da máquina
 		makePart({
 			Name = "Basin",
 			Size = Vector3.new(1.2, 4.4, 4.4),
@@ -1854,7 +2098,6 @@ function AttractionBuilder.build(
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- 4 hastes pastel
 		for _, ang in ipairs({ 45, 135, 225, 315 }) do
 			local r = math.rad(ang)
 			makePart({
@@ -1866,19 +2109,7 @@ function AttractionBuilder.build(
 				Parent = model,
 			})
 		end
-		-- Toldo listrado rosa/azul bebê
-		buildConeRoof(
-			model,
-			baseCF * CFrame.new(0, 8.8, 0),
-			5.4,
-			2.6,
-			12,
-			Color3.fromRGB(255, 121, 198),
-			Color3.fromRGB(160, 225, 255),
-			Enum.Material.SmoothPlastic,
-			0
-		)
-		-- Escultura gigante de Algodão-Doce no topo!
+		buildConeRoof(model, baseCF * CFrame.new(0, 8.8, 0), 5.5, 2.6, 12, Color3.fromRGB(255, 121, 198), Color3.fromRGB(160, 225, 255), Enum.Material.SmoothPlastic, 0)
 		makePart({
 			Name = "Stick",
 			Size = Vector3.new(3.2, 0.5, 0.5),
@@ -1887,13 +2118,12 @@ function AttractionBuilder.build(
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		local clouds = {
+		for i, c in ipairs({
 			{ Vector3.new(0, 14.0, 0), 3.4, Color3.fromRGB(255, 150, 220) },
 			{ Vector3.new(-1.3, 13.6, 0.6), 2.5, Color3.fromRGB(160, 225, 255) },
 			{ Vector3.new(1.3, 13.6, -0.5), 2.5, Color3.fromRGB(255, 185, 235) },
 			{ Vector3.new(0, 15.2, -0.3), 2.2, Color3.fromRGB(255, 135, 205) },
-		}
-		for i, c in ipairs(clouds) do
+		}) do
 			makePart({
 				Name = "Fluff_" .. tostring(i),
 				Size = Vector3.new(c[2], c[2], c[2]),
@@ -1906,51 +2136,56 @@ function AttractionBuilder.build(
 		local sign = makePart({
 			Name = "SignBoard",
 			Size = Vector3.new(6.8, 1.5, 0.35),
-			CFrame = baseCF * CFrame.new(0, 8.6, 3.8),
+			CFrame = baseCF * CFrame.new(0, 8.6, 3.85),
 			Color = Color3.fromRGB(255, 105, 185),
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, "ALGODÃO-DOCE", subText, Color3.fromRGB(225, 78, 165), Color3.fromRGB(255, 255, 255))
 
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 5.5),
+			Color3.fromRGB(255, 121, 198),
+			"Pegar Algodão-Doce",
+			"Barraca Doce",
+			"Tool",
+			item.Id,
+			{ ToolKind = "CottonCandy" }
+		)
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, Color3.fromRGB(255, 121, 198))
 
 	-- ------------------------------------------
-	-- 4. ESTEIRA TURBO NEON (Arcos em "U")
+	-- 4. ESTEIRA TURBO NEON (4 arcos "U" em Z = -8, 4, 16, 34)
 	-- ------------------------------------------
 	elseif item.BuildType == "EsteiraTurbo" then
-		for _, z in ipairs({ -16, -4, 8, 20 }) do
+		for _, z in ipairs({ -8, 4, 16, 34 }) do
 			local archCF = plotOrigin * CFrame.new(0, 1.2, z)
-			makePart({
-				Name = "ArchPillarL",
-				Size = Vector3.new(0.8, 5.2, 0.8),
-				CFrame = archCF * CFrame.new(-3.8, 2.6, 0),
-				Color = Color3.fromRGB(38, 48, 64),
-				Material = Enum.Material.Metal,
-				Parent = model,
-			})
-			makePart({
-				Name = "ArchPillarR",
-				Size = Vector3.new(0.8, 5.2, 0.8),
-				CFrame = archCF * CFrame.new(3.8, 2.6, 0),
-				Color = Color3.fromRGB(38, 48, 64),
-				Material = Enum.Material.Metal,
-				Parent = model,
-			})
+			for _, sx in ipairs({ -3.9, 3.9 }) do
+				makePart({
+					Name = "ArchPillar",
+					Size = Vector3.new(5.6, 0.65, 0.65),
+					CFrame = archCF * CFrame.new(sx, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(40, 50, 68),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = model,
+				})
+			end
 			makePart({
 				Name = "ArchBeam",
-				Size = Vector3.new(8.4, 0.8, 0.9),
-				CFrame = archCF * CFrame.new(0, 5.4, 0),
+				Size = Vector3.new(8.6, 0.72, 0.72),
+				CFrame = archCF * CFrame.new(0, 5.7, 0),
 				Color = Color3.fromRGB(0, 240, 220),
 				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Cylinder,
 				Parent = model,
 			})
 		end
-		-- Fitas neon ao longo das bordas da esteira
 		for _, sx in ipairs({ -3.3, 3.3 }) do
 			makePart({
 				Name = "TurboStrip",
-				Size = Vector3.new(0.35, 0.35, 54),
-				CFrame = plotOrigin * CFrame.new(sx, 3.3, 2),
+				Size = Vector3.new(0.32, 0.32, 62),
+				CFrame = plotOrigin * CFrame.new(sx, 3.25, 16),
 				Color = Color3.fromRGB(0, 245, 220),
 				Material = Enum.Material.Neon,
 				CanCollide = false,
@@ -1962,25 +2197,27 @@ function AttractionBuilder.build(
 	-- 5. PORTAL MULTIPLICADOR (1.5x)
 	-- ------------------------------------------
 	elseif item.BuildType == "PortalMultiplicador" then
-		for _, sx in ipairs({ -4.0, 4.0 }) do
+		for _, sx in ipairs({ -4.1, 4.1 }) do
 			makePart({
 				Name = "Pedestal",
-				Size = Vector3.new(2.0, 1.4, 2.4),
-				CFrame = baseCF * CFrame.new(sx, 0.7, 0),
+				Size = Vector3.new(1.4, 2.2, 2.2),
+				CFrame = baseCF * CFrame.new(sx, 0.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
 				Color = Color3.fromRGB(60, 42, 95),
 				Material = Enum.Material.Marble,
+				Shape = Enum.PartType.Cylinder,
 				Parent = model,
 			})
 			makePart({
 				Name = "Pillar",
-				Size = Vector3.new(1.3, 7.6, 1.6),
-				CFrame = baseCF * CFrame.new(sx, 4.8, 0),
+				Size = Vector3.new(7.6, 1.25, 1.25),
+				CFrame = baseCF * CFrame.new(sx, 4.8, 0) * CFrame.Angles(0, 0, math.rad(90)),
 				Color = Color3.fromRGB(130, 68, 195),
+				Shape = Enum.PartType.Cylinder,
 				Parent = model,
 			})
 			makePart({
 				Name = "Orb",
-				Size = Vector3.new(1.8, 1.8, 1.8),
+				Size = Vector3.new(1.85, 1.85, 1.85),
 				CFrame = baseCF * CFrame.new(sx, 9.2, 0),
 				Color = Color3.fromRGB(220, 130, 255),
 				Material = Enum.Material.Neon,
@@ -1990,7 +2227,7 @@ function AttractionBuilder.build(
 		end
 		local crown = makePart({
 			Name = "PortalCrown",
-			Size = Vector3.new(9.6, 2.2, 1.8),
+			Size = Vector3.new(9.6, 2.1, 1.5),
 			CFrame = baseCF * CFrame.new(0, 8.8, 0),
 			Color = Color3.fromRGB(98, 46, 158),
 			Parent = model,
@@ -2000,7 +2237,7 @@ function AttractionBuilder.build(
 
 		local beam = makePart({
 			Name = "PortalBeam",
-			Size = Vector3.new(6.8, 6.8, 0.5),
+			Size = Vector3.new(6.8, 6.8, 0.45),
 			CFrame = baseCF * CFrame.new(0, 4.4, 0),
 			Color = Color3.fromRGB(195, 95, 255),
 			Material = Enum.Material.Neon,
@@ -2017,14 +2254,13 @@ function AttractionBuilder.build(
 		pe.Parent = beam
 
 	-- ------------------------------------------
-	-- 6. CARROSSEL (Cavalinhos / Skin Capivara!)
+	-- 6. CARROSSEL (Cavalinhos arredondados / Capivaras 3D + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "Carrossel" then
 		local isCapy = effect == "Capybara"
 		local roofA = if isCapy then Color3.fromRGB(46, 175, 95) else Color3.fromRGB(231, 76, 60)
 		local roofB = if isCapy then Color3.fromRGB(245, 225, 165) else Color3.fromRGB(252, 250, 245)
 
-		-- Plataforma escalonada
 		makePart({
 			Name = "BaseOuter",
 			Size = Vector3.new(0.9, 18.8, 18.8),
@@ -2041,7 +2277,6 @@ function AttractionBuilder.build(
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- Coluna central dourada
 		makePart({
 			Name = "CenterColumn",
 			Size = Vector3.new(11, 3.2, 3.2),
@@ -2052,7 +2287,6 @@ function AttractionBuilder.build(
 			Parent = model,
 		})
 
-		-- Pivot para animação client-side
 		local pivotCF = baseCF * CFrame.new(0, 1.5, 0)
 		makePivot(model, "Pivot", pivotCF)
 
@@ -2060,12 +2294,10 @@ function AttractionBuilder.build(
 		spinGroup.Name = "SpinGroup"
 		spinGroup.Parent = model
 
-		-- Teto cônico listrado (dentro do SpinGroup para girar junto!)
 		local roofModel = Instance.new("Model")
 		roofModel.Name = "Roof"
 		roofModel.Parent = spinGroup
 		buildConeRoof(roofModel, pivotCF * CFrame.new(0, 10.6, 0), 9.8, 4.4, 12, roofA, roofB, Enum.Material.SmoothPlastic, 0)
-		-- Borda circular com luzes
 		for i = 1, 12 do
 			local ang = (i / 12) * math.pi * 2
 			makePart({
@@ -2078,7 +2310,6 @@ function AttractionBuilder.build(
 				Parent = roofModel,
 			})
 		end
-		-- Bandeirinha no topo
 		makePart({
 			Name = "Finial",
 			Size = Vector3.new(1.8, 1.8, 1.8),
@@ -2089,7 +2320,6 @@ function AttractionBuilder.build(
 			Parent = roofModel,
 		})
 
-		-- 6 montarias (Cavalinhos coloridos ou Capivaras fofas!)
 		local horseColors = {
 			{ Color3.fromRGB(255, 255, 255), Color3.fromRGB(231, 76, 60) },
 			{ Color3.fromRGB(255, 215, 120), Color3.fromRGB(160, 90, 40) },
@@ -2107,7 +2337,6 @@ function AttractionBuilder.build(
 			mount.Name = "Mount_" .. tostring(i)
 			mount.Parent = spinGroup
 
-			-- Haste dourada
 			makePart({
 				Name = "Pole",
 				Size = Vector3.new(10.4, 0.35, 0.35),
@@ -2129,7 +2358,7 @@ function AttractionBuilder.build(
 			end
 
 			makeSeat({
-				Name = "Seat",
+				Name = "RideSeat",
 				Size = Vector3.new(1.5, 0.4, 1.5),
 				CFrame = mountCF * CFrame.new(0, 3.4, 0),
 				Color = if isCapy then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(241, 196, 15),
@@ -2137,45 +2366,66 @@ function AttractionBuilder.build(
 			})
 		end
 
-		-- Placa física no topo da entrada
 		local sign = makePart({
 			Name = "SignBoard",
 			Size = Vector3.new(7.5, 1.6, 0.4),
-			CFrame = baseCF * CFrame.new(0, 12.6, 9.6),
+			CFrame = baseCF * CFrame.new(-9.6, 12.6, 0) * CFrame.Angles(0, math.rad(-90), 0),
 			Color = roofA,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isCapy then "CAPIVARAS!" else "CARROSSEL", subText, roofA, Color3.fromRGB(255, 255, 255))
 
+		local rideTitle = if isCapy then "Carrossel de Capivaras" else "Carrossel Clássico"
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(-10.8, 0, 0),
+			roofA,
+			if isCapy then "Montar na Capivara" else "Andar no Carrossel",
+			rideTitle,
+			"Ride",
+			item.Id,
+			{ RideTitle = rideTitle }
+		)
+
 		model:SetAttribute("Radius", radius)
 		CollectionService:AddTag(model, "Anim_Carousel")
-		spoutWorldPos = buildDropperNozzle(model, plotOrigin, 10, roofA)
+		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, roofA)
 
 	-- ------------------------------------------
-	-- 7. PISTA BATE-BATE (e Skin OVNI!)
+	-- 7. PISTA BATE-BATE (Arena arredondada + Carrinhos esculpidos / OVNIs + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "BateBate" then
 		local isUFO = effect == "UFO"
 		local accent = if isUFO then Color3.fromRGB(46, 255, 130) else item.AccentColor
 		local roofCol = if isUFO then Color3.fromRGB(58, 28, 120) else Color3.fromRGB(42, 48, 66)
 
-		-- Pista escura metálica
+		-- Arena oval/arredondada
 		makePart({
 			Name = "ArenaFloor",
-			Size = Vector3.new(19, 0.8, 15),
+			Size = Vector3.new(15.6, 0.8, 13.6),
 			CFrame = baseCF * CFrame.new(0, 0.4, 0),
 			Color = if isUFO then Color3.fromRGB(22, 20, 42) else Color3.fromRGB(46, 52, 62),
 			Material = Enum.Material.DiamondPlate,
 			Parent = model,
 		})
-		-- Muretas acolchoadas
-		local walls = {
-			{ Vector3.new(19.6, 1.8, 1.0), Vector3.new(0, 1.2, 7.5) },
-			{ Vector3.new(19.6, 1.8, 1.0), Vector3.new(0, 1.2, -7.5) },
-			{ Vector3.new(1.0, 1.8, 15.0), Vector3.new(-9.5, 1.2, 0) },
-			{ Vector3.new(1.0, 1.8, 15.0), Vector3.new(9.5, 1.2, 0) },
-		}
-		for i, w in ipairs(walls) do
+		for _, sx in ipairs({ -6.8, 6.8 }) do
+			makePart({
+				Name = "ArenaEnd",
+				Size = Vector3.new(0.8, 13.6, 13.6),
+				CFrame = baseCF * CFrame.new(sx, 0.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = if isUFO then Color3.fromRGB(22, 20, 42) else Color3.fromRGB(46, 52, 62),
+				Material = Enum.Material.DiamondPlate,
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
+		end
+		-- Muretas acolchoadas arredondadas nas extremidades
+		for i, w in ipairs({
+			{ Vector3.new(14.5, 1.5, 1.0), Vector3.new(0, 1.2, 6.9) },
+			{ Vector3.new(14.5, 1.5, 1.0), Vector3.new(0, 1.2, -6.9) },
+			{ Vector3.new(1.0, 1.5, 12.6), Vector3.new(-10.2, 1.2, 0) },
+			{ Vector3.new(1.0, 1.5, 12.6), Vector3.new(10.2, 1.2, 0) },
+		}) do
 			makePart({
 				Name = "Wall_" .. tostring(i),
 				Size = w[1],
@@ -2185,31 +2435,39 @@ function AttractionBuilder.build(
 				Parent = model,
 			})
 		end
-		-- 4 pilares e cobertura luminosa
-		for _, sx in ipairs({ -9.2, 9.2 }) do
-			for _, sz in ipairs({ -7.2, 7.2 }) do
+		for _, sx in ipairs({ -9.4, 9.4 }) do
+			for _, sz in ipairs({ -6.4, 6.4 }) do
 				makePart({
 					Name = "Pillar",
-					Size = Vector3.new(1.0, 8.8, 1.0),
-					CFrame = baseCF * CFrame.new(sx, 5.0, sz),
-					Color = Color3.fromRGB(190, 200, 215),
+					Size = Vector3.new(8.8, 0.9, 0.9),
+					CFrame = baseCF * CFrame.new(sx, 5.0, sz) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(195, 205, 220),
 					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
 					Parent = model,
 				})
 			end
 		end
-		makePart({
-			Name = "Canopy",
-			Size = Vector3.new(20.4, 1.2, 16.4),
-			CFrame = baseCF * CFrame.new(0, 9.8, 0),
+		-- Cobertura inclinada (telhado chanfrado em WedgeParts em vez de laje quadrada)
+		makeWedge({
+			Name = "CanopyF",
+			Size = Vector3.new(21.4, 2.2, 7.8),
+			CFrame = baseCF * CFrame.new(0, 10.4, 3.9) * CFrame.Angles(0, math.rad(180), 0),
 			Color = roofCol,
 			Parent = model,
 		})
-		for _, sz in ipairs({ -8.3, 8.3 }) do
+		makeWedge({
+			Name = "CanopyB",
+			Size = Vector3.new(21.4, 2.2, 7.8),
+			CFrame = baseCF * CFrame.new(0, 10.4, -3.9),
+			Color = roofCol,
+			Parent = model,
+		})
+		for _, sz in ipairs({ -7.9, 7.9 }) do
 			makePart({
 				Name = "NeonTrim",
-				Size = Vector3.new(20.6, 0.55, 0.4),
-				CFrame = baseCF * CFrame.new(0, 9.8, sz),
+				Size = Vector3.new(21.6, 0.5, 0.45),
+				CFrame = baseCF * CFrame.new(0, 9.4, sz),
 				Color = if isUFO then Color3.fromRGB(140, 82, 255) else Color3.fromRGB(255, 220, 80),
 				Material = Enum.Material.Neon,
 				Parent = model,
@@ -2217,14 +2475,13 @@ function AttractionBuilder.build(
 		end
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(10, 2.0, 0.4),
-			CFrame = baseCF * CFrame.new(0, 11.4, 8.2),
+			Size = Vector3.new(9.6, 1.9, 0.4),
+			CFrame = baseCF * CFrame.new(-10.8, 10.5, 0) * CFrame.Angles(0, math.rad(-90), 0),
 			Color = accent,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isUFO then "OVNI ARENA" else "BATE-BATE", subText, roofCol, accent)
 
-		-- Pivot central e 4 carrinhos / OVNIs animados no cliente
 		makePivot(model, "Pivot", baseCF * CFrame.new(0, 1.6, 0))
 		local carsFolder = Instance.new("Folder")
 		carsFolder.Name = "CarsFolder"
@@ -2244,7 +2501,7 @@ function AttractionBuilder.build(
 			if isUFO then
 				local disc = makePart({
 					Name = "Disc",
-					Size = Vector3.new(0.8, 3.6, 3.6),
+					Size = Vector3.new(0.85, 3.8, 3.8),
 					CFrame = baseCF * CFrame.new(0, 2.0, 0) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = Color3.fromRGB(46, 255, 130),
 					Material = Enum.Material.Neon,
@@ -2254,7 +2511,7 @@ function AttractionBuilder.build(
 				car.PrimaryPart = disc
 				makePart({
 					Name = "Dome",
-					Size = Vector3.new(2.0, 1.8, 2.0),
+					Size = Vector3.new(2.1, 1.85, 2.1),
 					CFrame = baseCF * CFrame.new(0, 2.6, 0),
 					Color = Color3.fromRGB(185, 130, 255),
 					Material = Enum.Material.Glass,
@@ -2262,40 +2519,88 @@ function AttractionBuilder.build(
 					Shape = Enum.PartType.Ball,
 					Parent = car,
 				})
+				makeSeat({
+					Name = "RideSeat",
+					Size = Vector3.new(1.5, 0.35, 1.5),
+					CFrame = baseCF * CFrame.new(0, 2.4, 0),
+					Color = Color3.fromRGB(245, 245, 245),
+					Parent = car,
+				})
 			else
 				local bumper = makePart({
 					Name = "Bumper",
-					Size = Vector3.new(2.8, 0.7, 3.6),
-					CFrame = baseCF * CFrame.new(0, 1.25, 0),
-					Color = Color3.fromRGB(35, 38, 44),
+					Size = Vector3.new(0.75, 3.1, 3.1),
+					CFrame = baseCF * CFrame.new(0, 1.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(32, 36, 44),
 					Material = Enum.Material.Slate,
+					Shape = Enum.PartType.Cylinder,
 					Parent = car,
 				})
 				car.PrimaryPart = bumper
 				makePart({
 					Name = "Body",
-					Size = Vector3.new(2.3, 1.1, 2.9),
-					CFrame = baseCF * CFrame.new(0, 1.9, 0),
+					Size = Vector3.new(2.2, 1.05, 2.6),
+					CFrame = baseCF * CFrame.new(0, 1.75, 0),
 					Color = carColors[i],
+					Shape = Enum.PartType.Ball,
 					Parent = car,
 				})
+				makeWedge({
+					Name = "Windshield",
+					Size = Vector3.new(1.5, 0.65, 0.7),
+					CFrame = baseCF * CFrame.new(0, 2.32, -0.55),
+					Color = Color3.fromRGB(180, 235, 255),
+					Material = Enum.Material.Glass,
+					Transparency = 0.35,
+					Parent = car,
+				})
+				for _, hx in ipairs({ -0.65, 0.65 }) do
+					makePart({
+						Name = "Headlight",
+						Size = Vector3.new(0.35, 0.35, 0.35),
+						CFrame = baseCF * CFrame.new(hx, 1.8, -1.25),
+						Color = Color3.fromRGB(255, 245, 165),
+						Material = Enum.Material.Neon,
+						Shape = Enum.PartType.Ball,
+						Parent = car,
+					})
+				end
 				makePart({
 					Name = "SparkPole",
 					Size = Vector3.new(7.4, 0.16, 0.16),
-					CFrame = baseCF * CFrame.new(0, 5.6, 1.2) * CFrame.Angles(0, 0, math.rad(90)),
+					CFrame = baseCF * CFrame.new(0, 5.4, 1.15) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = Color3.fromRGB(220, 225, 235),
 					Material = Enum.Material.Metal,
 					Shape = Enum.PartType.Cylinder,
 					Parent = car,
 				})
+				makeSeat({
+					Name = "RideSeat",
+					Size = Vector3.new(1.4, 0.35, 1.4),
+					CFrame = baseCF * CFrame.new(0, 2.0, 0.15),
+					Color = Color3.fromRGB(245, 245, 245),
+					Parent = car,
+				})
 			end
 		end
+
+		local rideTitle = if isUFO then "Arena OVNI" else "Pista Bate-Bate"
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(-11.4, 0, 0),
+			accent,
+			if isUFO then "Pilotar OVNI" else "Dirigir Bate-Bate",
+			rideTitle,
+			"Ride",
+			item.Id,
+			{ RideTitle = rideTitle }
+		)
 
 		CollectionService:AddTag(model, "Anim_BumperCars")
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, accent)
 
 	-- ------------------------------------------
-	-- 8. RODA-GIGANTE (ARO VAZADO, RAIOS E CABINES!)
+	-- 8. RODA-GIGANTE (Aro vazado, raios, cabines com toldo + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "RodaGigante" then
 		local isFire = effect == "Fire"
@@ -2305,41 +2610,37 @@ function AttractionBuilder.build(
 		local radius = 12.8
 		local axleY = 18.5
 
-		-- Orientação para o círculo vazado ficar de frente para quem entra no parque
 		local wheelOrigin = baseCF * CFrame.Angles(0, math.rad(90), 0)
 		local pivotCF = wheelOrigin * CFrame.new(0, axleY, 0)
 		makePivot(model, "Pivot", pivotCF)
 
-		-- Plataforma de embarque
 		makePart({
 			Name = "BoardingDeck",
-			Size = Vector3.new(10, 1.0, 16),
-			CFrame = wheelOrigin * CFrame.new(0, 0.5, 0),
+			Size = Vector3.new(9.5, 0.9, 15.5),
+			CFrame = wheelOrigin * CFrame.new(0, 0.45, 0),
 			Color = Color3.fromRGB(68, 76, 92),
 			Material = Enum.Material.Concrete,
 			Parent = model,
 		})
 
-		-- Suportes em "A" (frente e trás do aro)
 		for _, sideX in ipairs({ -3.8, 3.8 }) do
 			for _, dirZ in ipairs({ -1, 1 }) do
-				local botPos = wheelOrigin * CFrame.new(sideX, 0.8, dirZ * 8.5)
+				local botPos = wheelOrigin * CFrame.new(sideX, 0.8, dirZ * 8.2)
 				local topPos = wheelOrigin * CFrame.new(sideX, axleY, 0)
 				local mid = botPos.Position:Lerp(topPos.Position, 0.5)
 				local len = (topPos.Position - botPos.Position).Magnitude
 				makePart({
 					Name = "ALeg",
-					Size = Vector3.new(1.1, 1.1, len),
+					Size = Vector3.new(1.05, 1.05, len),
 					CFrame = CFrame.lookAt(mid, topPos.Position),
 					Color = frameCol,
 					Material = Enum.Material.Metal,
 					Parent = model,
 				})
 			end
-			-- Travessa horizontal no meio do "A"
 			makePart({
 				Name = "ABrace",
-				Size = Vector3.new(0.8, 0.8, 9.5),
+				Size = Vector3.new(0.75, 0.75, 9.2),
 				CFrame = wheelOrigin * CFrame.new(sideX, axleY * 0.45, 0),
 				Color = frameCol,
 				Material = Enum.Material.Metal,
@@ -2347,7 +2648,6 @@ function AttractionBuilder.build(
 			})
 		end
 
-		-- Eixo central
 		makePart({
 			Name = "AxleHub",
 			Size = Vector3.new(9.0, 2.8, 2.8),
@@ -2358,7 +2658,6 @@ function AttractionBuilder.build(
 			Parent = model,
 		})
 
-		-- Grupo da roda (aros vazados + 8 raios + 8 cabines penduradas)
 		local wheelGroup = Instance.new("Folder")
 		wheelGroup.Name = "WheelGroup"
 		wheelGroup.Parent = model
@@ -2371,7 +2670,7 @@ function AttractionBuilder.build(
 			for _, sideX in ipairs({ -2.1, 2.1 }) do
 				local seg = makePart({
 					Name = "Rim_" .. tostring(i) .. "_" .. tostring(sideX),
-					Size = Vector3.new(0.65, segLen, 0.65),
+					Size = Vector3.new(0.62, segLen, 0.62),
 					CFrame = pivotCF * CFrame.new(sideX, 0, 0) * segLocal,
 					Color = rimCol,
 					Material = Enum.Material.Neon,
@@ -2388,7 +2687,6 @@ function AttractionBuilder.build(
 			end
 		end
 
-		-- 8 raios duplos e 8 cabines niveladas
 		local gondColors = {
 			Color3.fromRGB(231, 76, 60),
 			Color3.fromRGB(52, 152, 219),
@@ -2404,24 +2702,22 @@ function AttractionBuilder.build(
 			for _, sideX in ipairs({ -2.1, 2.1 }) do
 				makePart({
 					Name = "Spoke_" .. tostring(i) .. "_" .. tostring(sideX),
-					Size = Vector3.new(0.38, 0.38, radius),
+					Size = Vector3.new(0.35, 0.35, radius),
 					CFrame = pivotCF * CFrame.Angles(a, 0, 0) * CFrame.new(sideX, 0, -radius / 2),
 					Color = spokeCol,
 					Material = if isFire then Enum.Material.Neon else Enum.Material.Metal,
 					Parent = wheelGroup,
 				})
 			end
-			-- Barra transversal ligando os dois aros
 			makePart({
 				Name = "CrossBar_" .. tostring(i),
-				Size = Vector3.new(4.4, 0.4, 0.4),
+				Size = Vector3.new(4.4, 0.38, 0.38),
 				CFrame = pivotCF * CFrame.Angles(a, 0, 0) * CFrame.new(0, 0, -radius),
 				Color = spokeCol,
 				Material = Enum.Material.Metal,
 				Parent = wheelGroup,
 			})
 
-			-- Cabine (Gôndola) separada para permanecer sempre na vertical!
 			local gondola = Instance.new("Model")
 			gondola.Name = "Gondola_" .. tostring(i)
 			gondola:SetAttribute("AngleOffset", a)
@@ -2441,45 +2737,38 @@ function AttractionBuilder.build(
 			gondola.PrimaryPart = hanger
 
 			local gCol = if isFire then Color3.fromRGB(255, 110, 0) else gondColors[i]
+			-- Toldo arredondado da cabine
 			makePart({
-				Name = "StrutL",
-				Size = Vector3.new(0.25, 2.2, 0.25),
-				CFrame = gCF * CFrame.new(-1.2, -1.1, 0),
-				Color = Color3.fromRGB(220, 225, 235),
+				Name = "Roof",
+				Size = Vector3.new(0.42, 3.0, 3.0),
+				CFrame = gCF * CFrame.new(0, -0.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = gCol,
+				Shape = Enum.PartType.Cylinder,
 				Parent = gondola,
 			})
-			makePart({
-				Name = "StrutR",
-				Size = Vector3.new(0.25, 2.2, 0.25),
-				CFrame = gCF * CFrame.new(1.2, -1.1, 0),
-				Color = Color3.fromRGB(220, 225, 235),
-				Parent = gondola,
-			})
+			for _, sx in ipairs({ -1.1, 1.1 }) do
+				makePart({
+					Name = "Strut",
+					Size = Vector3.new(2.0, 0.2, 0.2),
+					CFrame = gCF * CFrame.new(sx, -1.4, 0) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(220, 225, 235),
+					Shape = Enum.PartType.Cylinder,
+					Parent = gondola,
+				})
+			end
+			-- Cesto circular da cabine
 			local cabin = makePart({
 				Name = "Floor",
-				Size = Vector3.new(2.8, 0.5, 2.4),
-				CFrame = gCF * CFrame.new(0, -2.4, 0),
+				Size = Vector3.new(0.95, 2.9, 2.9),
+				CFrame = gCF * CFrame.new(0, -2.35, 0) * CFrame.Angles(0, 0, math.rad(90)),
 				Color = gCol,
 				Material = if isFire then Enum.Material.Neon else Enum.Material.SmoothPlastic,
-				Parent = gondola,
-			})
-			makePart({
-				Name = "Back",
-				Size = Vector3.new(2.8, 1.3, 0.3),
-				CFrame = gCF * CFrame.new(0, -1.7, 1.05),
-				Color = gCol,
-				Parent = gondola,
-			})
-			makePart({
-				Name = "Front",
-				Size = Vector3.new(2.8, 1.0, 0.3),
-				CFrame = gCF * CFrame.new(0, -1.85, -1.05),
-				Color = gCol,
+				Shape = Enum.PartType.Cylinder,
 				Parent = gondola,
 			})
 			makeSeat({
-				Name = "Seat",
-				Size = Vector3.new(2.0, 0.35, 1.3),
+				Name = "RideSeat",
+				Size = Vector3.new(1.9, 0.35, 1.3),
 				CFrame = gCF * CFrame.new(0, -2.0, 0),
 				Color = Color3.fromRGB(245, 245, 245),
 				Parent = gondola,
@@ -2496,27 +2785,38 @@ function AttractionBuilder.build(
 
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.5, 2.0, 0.4),
-			CFrame = baseCF * CFrame.new(0, 3.2, 5.8),
+			Size = Vector3.new(9.5, 1.9, 0.4),
+			CFrame = baseCF * CFrame.new(0, 3.2, 5.4),
 			Color = rimCol,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isFire then "RODA DE FOGO" else "RODA-GIGANTE", subText, Color3.fromRGB(28, 30, 42), rimCol)
 
+		local rideTitle = if isFire then "Roda-Gigante de Fogo" else "Roda-Gigante"
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 6.4),
+			rimCol,
+			"Embarcar na Roda-Gigante",
+			rideTitle,
+			"Ride",
+			item.Id,
+			{ RideTitle = rideTitle }
+		)
+
 		model:SetAttribute("Radius", radius)
 		CollectionService:AddTag(model, "Anim_FerrisWheel")
-		spoutWorldPos = buildDropperNozzle(model, plotOrigin, -18, rimCol)
+		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, rimCol)
 
 	-- ------------------------------------------
-	-- 9. CASA DO TERROR (Gótica / Skin Cyber Neon!)
+	-- 9. CASA DO TERROR (Gótica com janelas arqueadas e abóboras / Skin Cyber!)
 	-- ------------------------------------------
 	elseif item.BuildType == "CasaDoTerror" then
 		local isCyber = effect == "Cyber"
 		local wallCol = if isCyber then Color3.fromRGB(22, 24, 42) else Color3.fromRGB(68, 44, 88)
 		local trimCol = if isCyber then Color3.fromRGB(0, 255, 255) else Color3.fromRGB(40, 34, 48)
-		local winCol = if isCyber then Color3.fromRGB(255, 65, 210) else Color3.fromRGB(255, 210, 65)
+		local winCol = if isCyber then Color3.fromRGB(255, 65, 210) else Color3.fromRGB(255, 200, 60)
 
-		-- Corpo principal da mansão
 		makePart({
 			Name = "MansionBase",
 			Size = Vector3.new(15, 10, 12),
@@ -2525,80 +2825,136 @@ function AttractionBuilder.build(
 			Material = if isCyber then Enum.Material.Metal else Enum.Material.Cobblestone,
 			Parent = model,
 		})
-		-- Telhado em duas águas
 		makeWedge({
 			Name = "RoofF",
-			Size = Vector3.new(16.2, 4.8, 6.8),
-			CFrame = baseCF * CFrame.new(0, 12.4, 3.4) * CFrame.Angles(0, math.rad(180), 0),
+			Size = Vector3.new(16.4, 5.0, 6.9),
+			CFrame = baseCF * CFrame.new(0, 12.5, 3.45) * CFrame.Angles(0, math.rad(180), 0),
 			Color = trimCol,
 			Material = if isCyber then Enum.Material.Neon else Enum.Material.Slate,
 			Parent = model,
 		})
 		makeWedge({
 			Name = "RoofB",
-			Size = Vector3.new(16.2, 4.8, 6.8),
-			CFrame = baseCF * CFrame.new(0, 12.4, -3.4),
+			Size = Vector3.new(16.4, 5.0, 6.9),
+			CFrame = baseCF * CFrame.new(0, 12.5, -3.45),
 			Color = trimCol,
 			Material = if isCyber then Enum.Material.Neon else Enum.Material.Slate,
 			Parent = model,
 		})
-		-- Torre lateral pontuda
+		-- Torre cilíndrica gótica lateral + agulha cônica
 		makePart({
 			Name = "SpireTower",
-			Size = Vector3.new(5.5, 18, 5.5),
-			CFrame = baseCF * CFrame.new(5.8, 9.0, -2.5),
+			Size = Vector3.new(18, 5.8, 5.8),
+			CFrame = baseCF * CFrame.new(6.2, 9.0, -2.5) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = wallCol,
 			Material = if isCyber then Enum.Material.Metal else Enum.Material.Cobblestone,
+			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		buildConeRoof(model, baseCF * CFrame.new(5.8, 18.0, -2.5), 4.2, 6.5, 8, trimCol, wallCol, if isCyber then Enum.Material.Neon else Enum.Material.Slate, 0)
+		buildConeRoof(model, baseCF * CFrame.new(6.2, 18.0, -2.5), 4.2, 7.2, 10, trimCol, wallCol, if isCyber then Enum.Material.Neon else Enum.Material.Slate, 0)
 
-		-- Portal de entrada escuro e degraus
+		-- Varanda com colunas redondas e telhado inclinado
 		makePart({
 			Name = "PorchSteps",
-			Size = Vector3.new(6.8, 1.0, 3.2),
+			Size = Vector3.new(7.4, 1.0, 3.4),
 			CFrame = baseCF * CFrame.new(0, 0.5, 6.8),
 			Color = Color3.fromRGB(85, 80, 95),
 			Material = Enum.Material.Cobblestone,
 			Parent = model,
 		})
+		for _, sx in ipairs({ -3.0, 3.0 }) do
+			makePart({
+				Name = "PorchCol",
+				Size = Vector3.new(5.8, 0.65, 0.65),
+				CFrame = baseCF * CFrame.new(sx, 3.9, 8.0) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = trimCol,
+				Material = Enum.Material.Metal,
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
+		end
+		makeWedge({
+			Name = "PorchRoof",
+			Size = Vector3.new(7.8, 1.6, 3.2),
+			CFrame = baseCF * CFrame.new(0, 7.4, 7.2) * CFrame.Angles(0, math.rad(180), 0),
+			Color = trimCol,
+			Material = if isCyber then Enum.Material.Neon else Enum.Material.Slate,
+			Parent = model,
+		})
 		local door = makePart({
 			Name = "Door",
-			Size = Vector3.new(4.0, 5.8, 0.6),
-			CFrame = baseCF * CFrame.new(0, 3.6, 6.1),
+			Size = Vector3.new(3.8, 5.4, 0.6),
+			CFrame = baseCF * CFrame.new(0, 3.4, 6.1),
 			Color = Color3.fromRGB(16, 12, 22),
 			Parent = model,
 		})
-		-- Janelas iluminadas
-		for _, sx in ipairs({ -4.6, 4.6 }) do
-			for _, sy in ipairs({ 4.0, 7.6 }) do
+		-- Janelas góticas arqueadas
+		for _, sx in ipairs({ -4.8, 4.8 }) do
+			for _, sy in ipairs({ 3.8, 7.2 }) do
 				makePart({
-					Name = "Window",
-					Size = Vector3.new(2.2, 2.4, 0.4),
+					Name = "WindowBase",
+					Size = Vector3.new(2.0, 1.8, 0.4),
 					CFrame = baseCF * CFrame.new(sx, sy, 6.1),
 					Color = winCol,
 					Material = Enum.Material.Neon,
 					Parent = model,
 				})
+				makePart({
+					Name = "WindowArch",
+					Size = Vector3.new(0.45, 2.0, 2.0),
+					CFrame = baseCF * CFrame.new(sx, sy + 0.9, 6.1) * CFrame.Angles(0, math.rad(90), 0),
+					Color = winCol,
+					Material = Enum.Material.Neon,
+					Shape = Enum.PartType.Cylinder,
+					Parent = model,
+				})
 			end
 		end
-		-- Cerca frontal
+		-- Abóboras iluminadas (ou nós cyber neon) na escada!
+		for _, sx in ipairs({ -2.4, 2.4 }) do
+			makePart({
+				Name = "Pumpkin",
+				Size = Vector3.new(1.3, 1.15, 1.3),
+				CFrame = baseCF * CFrame.new(sx, 1.55, 8.2),
+				Color = if isCyber then Color3.fromRGB(0, 255, 255) else Color3.fromRGB(255, 125, 20),
+				Material = if isCyber then Enum.Material.Neon else Enum.Material.SmoothPlastic,
+				Shape = Enum.PartType.Ball,
+				Parent = model,
+			})
+			makePart({
+				Name = "Stem",
+				Size = Vector3.new(0.45, 0.25, 0.25),
+				CFrame = baseCF * CFrame.new(sx, 2.2, 8.2) * CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(46, 175, 78),
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
+		end
+		-- Cerca pontiaguda
 		for i = -6, 6, 2 do
-			if math.abs(i) > 2 then
+			if math.abs(i) > 3 then
 				makePart({
 					Name = "FencePost",
-					Size = Vector3.new(0.4, 2.8, 0.4),
-					CFrame = baseCF * CFrame.new(i, 1.4, 8.2),
+					Size = Vector3.new(2.6, 0.3, 0.3),
+					CFrame = baseCF * CFrame.new(i, 1.3, 8.6) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = trimCol,
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = model,
+				})
+				makeWedge({
+					Name = "Spear",
+					Size = Vector3.new(0.32, 0.6, 0.32),
+					CFrame = baseCF * CFrame.new(i, 2.9, 8.6),
 					Color = trimCol,
 					Material = Enum.Material.Metal,
 					Parent = model,
 				})
 			end
 		end
-		-- Névoa misteriosa + luz
 		local mist = Instance.new("ParticleEmitter")
 		mist.Color = ColorSequence.new(if isCyber then Color3.fromRGB(0, 255, 255) else Color3.fromRGB(160, 80, 220))
-		mist.Size = NumberSequence.new(2.5, 4.5)
+		mist.Size = NumberSequence.new(2.2, 4.2)
 		mist.Transparency = NumberSequence.new(0.65, 1)
 		mist.Lifetime = NumberRange.new(1.5, 2.5)
 		mist.Rate = 6
@@ -2607,17 +2963,26 @@ function AttractionBuilder.build(
 
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.0, 1.8, 0.4),
-			CFrame = baseCF * CFrame.new(0, 8.6, 6.3),
+			Size = Vector3.new(8.8, 1.75, 0.4),
+			CFrame = baseCF * CFrame.new(0, 9.2, 6.2),
 			Color = Color3.fromRGB(28, 18, 42),
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isCyber then "CYBER TERROR" else "CASA DO TERROR", subText, Color3.fromRGB(24, 16, 38), winCol)
 
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 9.8),
+			winCol,
+			"Explorar Casa do Terror",
+			"Casa do Terror",
+			"HauntedScare",
+			item.Id
+		)
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, winCol)
 
 	-- ------------------------------------------
-	-- 10. TORRE QUEDA LIVRE (Treliça + Gôndola Animada!)
+	-- 10. TORRE QUEDA LIVRE (Treliça metálica vazada + pistão central + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "TorreQuedaLivre" then
 		local isSpace = effect == "Space"
@@ -2625,57 +2990,87 @@ function AttractionBuilder.build(
 		local accent = if isSpace then Color3.fromRGB(255, 100, 220) else Color3.fromRGB(255, 230, 110)
 		local height = 34
 
-		-- Plataforma base
 		makePart({
 			Name = "Base",
-			Size = Vector3.new(1.2, 12, 12),
+			Size = Vector3.new(1.2, 12.2, 12.2),
 			CFrame = baseCF * CFrame.new(0, 0.6, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = Color3.fromRGB(58, 64, 78),
 			Material = Enum.Material.Concrete,
 			Shape = Enum.PartType.Cylinder,
 			Parent = model,
 		})
-		-- 4 colunas da treliça aberta
-		for _, sx in ipairs({ -1.8, 1.8 }) do
-			for _, sz in ipairs({ -1.8, 1.8 }) do
+		-- Coluna central cilíndrica do pistão
+		makePart({
+			Name = "CenterPiston",
+			Size = Vector3.new(height, 1.4, 1.4),
+			CFrame = baseCF * CFrame.new(0, height / 2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(210, 218, 230),
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		-- 4 colunas cilíndricas da treliça aberta
+		for _, sx in ipairs({ -1.9, 1.9 }) do
+			for _, sz in ipairs({ -1.9, 1.9 }) do
 				makePart({
 					Name = "Column",
-					Size = Vector3.new(0.75, height, 0.75),
-					CFrame = baseCF * CFrame.new(sx, height / 2, sz),
+					Size = Vector3.new(height, 0.68, 0.68),
+					CFrame = baseCF * CFrame.new(sx, height / 2, sz) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = trussCol,
 					Material = if isSpace then Enum.Material.Neon else Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
 					Parent = model,
 				})
 			end
 		end
-		-- Anéis horizontais ao longo da torre
-		for y = 4, height - 2, 5 do
-			makePart({
-				Name = "Ring_" .. tostring(y),
-				Size = Vector3.new(4.3, 0.45, 4.3),
-				CFrame = baseCF * CFrame.new(0, y, 0),
-				Color = accent,
-				Material = Enum.Material.Neon,
-				Parent = model,
-			})
+		-- Quadros VAZADOS (4 barras finas por nível, sem placa sólida!)
+		for y = 5, height - 2, 5 do
+			for _, sz in ipairs({ -1.9, 1.9 }) do
+				makePart({
+					Name = "CrossX",
+					Size = Vector3.new(3.8, 0.32, 0.32),
+					CFrame = baseCF * CFrame.new(0, y, sz),
+					Color = accent,
+					Material = Enum.Material.Neon,
+					Parent = model,
+				})
+			end
+			for _, sx in ipairs({ -1.9, 1.9 }) do
+				makePart({
+					Name = "CrossZ",
+					Size = Vector3.new(0.32, 0.32, 3.8),
+					CFrame = baseCF * CFrame.new(sx, y, 0),
+					Color = accent,
+					Material = Enum.Material.Neon,
+					Parent = model,
+				})
+			end
 		end
-		-- Topo + farol brilhante
-		local crown = makePart({
+		-- Topo + farol esférico
+		makePart({
 			Name = "Crown",
-			Size = Vector3.new(1.4, 7.6, 7.6),
-			CFrame = baseCF * CFrame.new(0, height + 0.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Size = Vector3.new(1.2, 7.2, 7.2),
+			CFrame = baseCF * CFrame.new(0, height + 0.6, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = trussCol,
+			Material = Enum.Material.Metal,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		local beacon = makePart({
+			Name = "Beacon",
+			Size = Vector3.new(3.2, 3.2, 3.2),
+			CFrame = baseCF * CFrame.new(0, height + 2.8, 0),
 			Color = accent,
 			Material = Enum.Material.Neon,
-			Shape = Enum.PartType.Cylinder,
+			Shape = Enum.PartType.Ball,
 			Parent = model,
 		})
 		if isSpace then
 			local sp = Instance.new("Sparkles")
 			sp.SparkleColor = accent
-			sp.Parent = crown
+			sp.Parent = beacon
 		end
 
-		-- Gôndola com 6 assentos que sobe devagar e despenca no cliente!
 		makePivot(model, "Pivot", baseCF * CFrame.new(0, 3.2, 0))
 		local gondola = Instance.new("Model")
 		gondola.Name = "Gondola"
@@ -2683,7 +3078,7 @@ function AttractionBuilder.build(
 
 		local gRing = makePart({
 			Name = "Ring",
-			Size = Vector3.new(1.0, 9.2, 9.2),
+			Size = Vector3.new(0.9, 9.2, 9.2),
 			CFrame = baseCF * CFrame.new(0, 3.2, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Color = if isSpace then Color3.fromRGB(165, 75, 255) else Color3.fromRGB(231, 76, 60),
 			Shape = Enum.PartType.Cylinder,
@@ -2693,9 +3088,9 @@ function AttractionBuilder.build(
 		for i = 1, 6 do
 			local a = (i / 6) * math.pi * 2
 			makeSeat({
-				Name = "Seat_" .. tostring(i),
+				Name = "RideSeat",
 				Size = Vector3.new(1.5, 0.45, 1.5),
-				CFrame = baseCF * CFrame.new(math.cos(a) * 3.8, 3.8, math.sin(a) * 3.8) * CFrame.Angles(0, -a - math.rad(90), 0),
+				CFrame = baseCF * CFrame.new(math.cos(a) * 3.8, 3.85, math.sin(a) * 3.8) * CFrame.Angles(0, -a - math.rad(90), 0),
 				Color = Color3.fromRGB(255, 235, 120),
 				Parent = gondola,
 			})
@@ -2703,12 +3098,24 @@ function AttractionBuilder.build(
 
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(8.2, 1.8, 0.4),
-			CFrame = baseCF * CFrame.new(0, 2.2, 6.0),
+			Size = Vector3.new(8.2, 1.75, 0.4),
+			CFrame = baseCF * CFrame.new(6.2, 2.5, 0) * CFrame.Angles(0, math.rad(90), 0),
 			Color = trussCol,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isSpace then "TORRE GALÁXIA" else "QUEDA LIVRE", subText, Color3.fromRGB(32, 32, 48), accent)
+
+		local rideTitle = if isSpace then "Torre Galáxia" else "Torre Queda Livre"
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(7.2, 0, 0),
+			accent,
+			"Entrar na Queda Livre",
+			rideTitle,
+			"Ride",
+			item.Id,
+			{ RideTitle = rideTitle }
+		)
 
 		model:SetAttribute("MinY", 3.2)
 		model:SetAttribute("MaxY", height - 3.2)
@@ -2716,37 +3123,50 @@ function AttractionBuilder.build(
 		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, accent)
 
 	-- ------------------------------------------
-	-- 11. MEGA MONTANHA-RUSSA (Trilho 3D + Trenzinho ou Foguete!)
+	-- 11. MEGA MONTANHA-RUSSA (Trilhos duplos + dormentes + Trem aerodinâmico / Foguete + Ride!)
 	-- ------------------------------------------
 	elseif item.BuildType == "MontanhaRussa" then
 		local isRocket = effect == "Rocket"
 		local railCol = if isRocket then Color3.fromRGB(255, 100, 50) else Color3.fromRGB(238, 82, 83)
 		local pillarCol = Color3.fromRGB(205, 212, 224)
 
-		local rx, rz, hillH, baseH = 26, 13, 12.5, 4.5
-		local trackOrigin = baseCF * CFrame.new(0, 0, -4)
+		local rx, rz, hillH, baseH = 22, 11, 12.0, 4.5
+		local trackOrigin = baseCF
 		makePivot(model, "Pivot", trackOrigin)
 
-		-- Estação de embarque
+		-- Estação de embarque com 4 pilares reais
 		makePart({
 			Name = "Station",
-			Size = Vector3.new(10, 1.2, 6),
-			CFrame = trackOrigin * CFrame.new(0, 0.6, rz + 1),
+			Size = Vector3.new(10.5, 1.1, 6.2),
+			CFrame = trackOrigin * CFrame.new(0, 0.55, rz + 1.5),
 			Color = Color3.fromRGB(68, 76, 92),
 			Material = Enum.Material.Concrete,
 			Parent = model,
 		})
-		buildConeRoof(model, trackOrigin * CFrame.new(0, 7.2, rz + 1), 5.6, 2.2, 8, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
+		for _, sx in ipairs({ -4.6, 4.6 }) do
+			for _, sz in ipairs({ rz - 1.0, rz + 4.0 }) do
+				makePart({
+					Name = "StationCol",
+					Size = Vector3.new(6.2, 0.5, 0.5),
+					CFrame = trackOrigin * CFrame.new(sx, 4.1, sz) * CFrame.Angles(0, 0, math.rad(90)),
+					Color = Color3.fromRGB(240, 244, 248),
+					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
+					Parent = model,
+				})
+			end
+		end
+		buildConeRoof(model, trackOrigin * CFrame.new(0, 7.2, rz + 1.5), 6.2, 2.5, 10, railCol, Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 0)
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(9.6, 2.0, 0.4),
-			CFrame = trackOrigin * CFrame.new(0, 5.8, rz + 4.0),
+			Size = Vector3.new(9.6, 1.85, 0.4),
+			CFrame = trackOrigin * CFrame.new(0, 6.2, rz + 4.8),
 			Color = railCol,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isRocket then "COASTER FOGUETE" else "MONTANHA-RUSSA", subText, Color3.fromRGB(35, 32, 46), Color3.fromRGB(255, 230, 110))
 
-		-- Trilho 3D fechado com 28 segmentos e pilares de sustentação
+		-- Trilhos DUPLOS paralelos + dormentes
 		local segs = 28
 		for i = 1, segs do
 			local t1 = ((i - 1) / segs) * math.pi * 2
@@ -2754,31 +3174,41 @@ function AttractionBuilder.build(
 			local p1 = trackOrigin * sampleCoasterLocal(t1, rx, rz, hillH, baseH)
 			local p2 = trackOrigin * sampleCoasterLocal(t2, rx, rz, hillH, baseH)
 			local mid = p1:Lerp(p2, 0.5)
+			local segCF = CFrame.lookAt(mid, p2)
 			local dist = (p2 - p1).Magnitude
+			for _, sideX in ipairs({ -1.05, 1.05 }) do
+				makePart({
+					Name = "Rail_" .. tostring(i),
+					Size = Vector3.new(0.38, 0.42, dist + 0.35),
+					CFrame = segCF * CFrame.new(sideX, 0, 0),
+					Color = railCol,
+					Material = if isRocket then Enum.Material.Neon else Enum.Material.Metal,
+					Parent = model,
+				})
+			end
 			makePart({
-				Name = "Rail_" .. tostring(i),
-				Size = Vector3.new(2.4, 0.6, dist + 0.3),
-				CFrame = CFrame.lookAt(mid, p2),
-				Color = railCol,
-				Material = if isRocket then Enum.Material.Neon else Enum.Material.Metal,
+				Name = "Tie_" .. tostring(i),
+				Size = Vector3.new(2.5, 0.25, 0.5),
+				CFrame = segCF * CFrame.new(0, -0.25, 0),
+				Color = Color3.fromRGB(64, 72, 86),
+				Material = Enum.Material.Metal,
 				Parent = model,
 			})
-			-- Pilar vertical a cada 2 segmentos
 			if i % 2 == 1 then
 				local groundY = trackOrigin.Position.Y
 				local h = math.max(1, p1.Y - groundY)
 				makePart({
 					Name = "Support_" .. tostring(i),
-					Size = Vector3.new(0.85, h, 0.85),
-					CFrame = CFrame.new(p1.X, groundY + h / 2, p1.Z),
+					Size = Vector3.new(h, 0.72, 0.72),
+					CFrame = CFrame.new(p1.X, groundY + h / 2, p1.Z) * CFrame.Angles(0, 0, math.rad(90)),
 					Color = pillarCol,
 					Material = Enum.Material.Metal,
+					Shape = Enum.PartType.Cylinder,
 					Parent = model,
 				})
 			end
 		end
 
-		-- Trem / Foguete animado no cliente
 		local train = Instance.new("Model")
 		train.Name = "CoasterTrain"
 		train.Parent = model
@@ -2790,25 +3220,32 @@ function AttractionBuilder.build(
 		if isRocket then
 			local body = makePart({
 				Name = "RocketBody",
-				Size = Vector3.new(6.8, 2.8, 2.8),
+				Size = Vector3.new(6.8, 2.7, 2.7),
 				CFrame = startCF * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(248, 250, 255),
 				Shape = Enum.PartType.Cylinder,
 				Parent = train,
 			})
 			train.PrimaryPart = body
-			makePart({
-				Name = "NoseCone",
-				Size = Vector3.new(2.7, 2.7, 2.7),
-				CFrame = startCF * CFrame.new(0, 0, -3.6),
+			-- Bico cônico apontando para a frente (-Z)
+			makeWedge({
+				Name = "NoseTop",
+				Size = Vector3.new(2.2, 1.35, 3.2),
+				CFrame = startCF * CFrame.new(0, 0.65, -4.8),
 				Color = Color3.fromRGB(231, 76, 60),
-				Shape = Enum.PartType.Ball,
+				Parent = train,
+			})
+			makeWedge({
+				Name = "NoseBot",
+				Size = Vector3.new(2.2, 1.35, 3.2),
+				CFrame = startCF * CFrame.new(0, -0.65, -4.8) * CFrame.Angles(0, 0, math.rad(180)),
+				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			makePart({
 				Name = "Window",
 				Size = Vector3.new(1.3, 1.3, 1.3),
-				CFrame = startCF * CFrame.new(0, 1.0, -1.0),
+				CFrame = startCF * CFrame.new(0, 1.05, -0.9),
 				Color = Color3.fromRGB(100, 220, 255),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Ball,
@@ -2825,10 +3262,18 @@ function AttractionBuilder.build(
 			end
 			local thruster = makePart({
 				Name = "Thruster",
-				Size = Vector3.new(1.8, 1.8, 1.4),
-				CFrame = startCF * CFrame.new(0, 0, 3.8),
+				Size = Vector3.new(1.6, 1.9, 1.9),
+				CFrame = startCF * CFrame.new(0, 0, 3.9) * CFrame.Angles(0, math.rad(90), 0),
 				Color = Color3.fromRGB(255, 150, 0),
 				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Cylinder,
+				Parent = train,
+			})
+			makeSeat({
+				Name = "RideSeat",
+				Size = Vector3.new(1.8, 0.35, 1.8),
+				CFrame = startCF * CFrame.new(0, 1.2, 0.4),
+				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
 			local f = Instance.new("Fire")
@@ -2838,39 +3283,66 @@ function AttractionBuilder.build(
 		else
 			local lead = makePart({
 				Name = "LeadCar",
-				Size = Vector3.new(2.6, 1.8, 3.6),
+				Size = Vector3.new(2.4, 1.45, 3.2),
 				CFrame = startCF,
 				Color = Color3.fromRGB(241, 196, 15),
 				Parent = train,
 			})
 			train.PrimaryPart = lead
-			makeSeat({
-				Name = "Seat",
-				Size = Vector3.new(1.8, 0.35, 1.8),
-				CFrame = startCF * CFrame.new(0, 0.9, 0),
+			makeWedge({
+				Name = "AeroNose",
+				Size = Vector3.new(2.4, 1.2, 2.0),
+				CFrame = startCF * CFrame.new(0, -0.1, -2.5),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = train,
 			})
-			for cIdx, zOff in ipairs({ 4.0, 8.0 }) do
+			makeSeat({
+				Name = "RideSeat",
+				Size = Vector3.new(1.8, 0.35, 1.8),
+				CFrame = startCF * CFrame.new(0, 0.85, 0),
+				Color = Color3.fromRGB(231, 76, 60),
+				Parent = train,
+			})
+			for cIdx, zOff in ipairs({ 3.8, 7.4 }) do
 				makePart({
 					Name = "Car_" .. tostring(cIdx),
-					Size = Vector3.new(2.6, 1.6, 3.2),
+					Size = Vector3.new(2.4, 1.4, 3.0),
 					CFrame = startCF * CFrame.new(0, 0, zOff),
 					Color = if cIdx == 1 then Color3.fromRGB(52, 152, 219) else Color3.fromRGB(231, 76, 60),
 					Parent = train,
 				})
+				makePart({
+					Name = "Bumper_" .. tostring(cIdx),
+					Size = Vector3.new(0.4, 2.2, 2.2),
+					CFrame = startCF * CFrame.new(0, 0, zOff + 1.55) * CFrame.Angles(0, math.rad(90), 0),
+					Color = Color3.fromRGB(45, 52, 68),
+					Shape = Enum.PartType.Cylinder,
+					Parent = train,
+				})
 			end
 		end
+
+		local rideTitle = if isRocket then "Montanha-Russa Foguete" else "Mega Montanha-Russa"
+		addInteractionPost(
+			model,
+			trackOrigin * CFrame.new(0, 0, rz + 5.2),
+			railCol,
+			if isRocket then "Decolar no Foguete" else "Embarcar na Montanha-Russa",
+			rideTitle,
+			"Ride",
+			item.Id,
+			{ RideTitle = rideTitle }
+		)
 
 		model:SetAttribute("TrackRx", rx)
 		model:SetAttribute("TrackRz", rz)
 		model:SetAttribute("TrackHillH", hillH)
 		model:SetAttribute("TrackBaseH", baseH)
 		CollectionService:AddTag(model, "Anim_RollerCoaster")
-		spoutWorldPos = buildDropperNozzle(model, plotOrigin, -20, railCol)
+		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, railCol)
 
 	-- ------------------------------------------
-	-- 12. CASTELO MÁGICO DO PARQUE (e Skin Cristal Gelado!)
+	-- 12. CASTELO MÁGICO DO PARQUE (Rosácea, 5 torres cônicas, bandeiras + Fogos!)
 	-- ------------------------------------------
 	elseif item.BuildType == "CasteloDoParque" then
 		local isIce = effect == "Ice"
@@ -2881,7 +3353,6 @@ function AttractionBuilder.build(
 		local roofMat = if isIce then Enum.Material.Glass else Enum.Material.SmoothPlastic
 		local roofTrans = if isIce then 0.2 else 0
 
-		-- Corpo principal em camadas
 		makePart({
 			Name = "OuterKeep",
 			Size = Vector3.new(26, 12, 14),
@@ -2898,7 +3369,6 @@ function AttractionBuilder.build(
 			Material = wallMat,
 			Parent = model,
 		})
-		-- Ameias na muralha
 		for x = -11, 11, 3 do
 			makePart({
 				Name = "Merlon",
@@ -2909,34 +3379,59 @@ function AttractionBuilder.build(
 				Parent = model,
 			})
 		end
-		-- Portão central arqueado
+		-- Portão arqueado
 		makePart({
 			Name = "Gate",
-			Size = Vector3.new(6.0, 8.2, 0.8),
-			CFrame = baseCF * CFrame.new(0, 4.1, 7.0),
+			Size = Vector3.new(6.0, 6.2, 0.8),
+			CFrame = baseCF * CFrame.new(0, 3.1, 7.0),
 			Color = if isIce then Color3.fromRGB(40, 110, 170) else Color3.fromRGB(52, 42, 68),
 			Parent = model,
 		})
-		-- Janelas brilhantes
-		for _, sx in ipairs({ -7, 7 }) do
+		makePart({
+			Name = "GateArch",
+			Size = Vector3.new(0.9, 6.0, 6.0),
+			CFrame = baseCF * CFrame.new(0, 6.2, 7.0) * CFrame.Angles(0, math.rad(90), 0),
+			Color = if isIce then Color3.fromRGB(40, 110, 170) else Color3.fromRGB(52, 42, 68),
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		-- Rosácea circular brilhante
+		makePart({
+			Name = "RoseWindow",
+			Size = Vector3.new(0.5, 4.4, 4.4),
+			CFrame = baseCF * CFrame.new(0, 15.8, 4.1) * CFrame.Angles(0, math.rad(90), 0),
+			Color = if isIce then Color3.fromRGB(160, 245, 255) else Color3.fromRGB(255, 215, 110),
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Cylinder,
+			Parent = model,
+		})
+		for _, sx in ipairs({ -7.5, 7.5 }) do
 			makePart({
 				Name = "StainedWindow",
-				Size = Vector3.new(2.6, 4.4, 0.5),
-				CFrame = baseCF * CFrame.new(sx, 7.2, 7.0),
+				Size = Vector3.new(2.2, 3.4, 0.5),
+				CFrame = baseCF * CFrame.new(sx, 6.6, 7.0),
 				Color = if isIce then Color3.fromRGB(130, 240, 255) else Color3.fromRGB(255, 225, 110),
 				Material = Enum.Material.Neon,
 				Parent = model,
 			})
+			makePart({
+				Name = "StainedArch",
+				Size = Vector3.new(0.55, 2.2, 2.2),
+				CFrame = baseCF * CFrame.new(sx, 8.3, 7.0) * CFrame.Angles(0, math.rad(90), 0),
+				Color = if isIce then Color3.fromRGB(130, 240, 255) else Color3.fromRGB(255, 225, 110),
+				Material = Enum.Material.Neon,
+				Shape = Enum.PartType.Cylinder,
+				Parent = model,
+			})
 		end
-		-- 5 torres cilíndricas com telhados cônicos pontudos
-		local towers = {
-			{ -12, 5, 19, 3.6, 7.0 },
-			{ 12, 5, 19, 3.6, 7.0 },
-			{ -12, -5, 21, 3.6, 7.5 },
-			{ 12, -5, 21, 3.6, 7.5 },
-			{ 0, -1, 30, 4.4, 10.5 },
-		}
-		for i, tw in ipairs(towers) do
+		-- 5 torres cilíndricas com telhados cônicos pontudos + bandeiras
+		for i, tw in ipairs({
+			{ -12, 5, 19, 3.6, 7.5 },
+			{ 12, 5, 19, 3.6, 7.5 },
+			{ -12, -5, 21, 3.6, 8.0 },
+			{ 12, -5, 21, 3.6, 8.0 },
+			{ 0, -1, 30, 4.4, 11.2 },
+		}) do
 			local x, z, h, r, rh = tw[1], tw[2], tw[3], tw[4], tw[5]
 			makePart({
 				Name = "Tower_" .. tostring(i),
@@ -2948,10 +3443,17 @@ function AttractionBuilder.build(
 				Parent = model,
 			})
 			buildConeRoof(model, baseCF * CFrame.new(x, h, z), r * 1.05, rh, 10, roofA, roofB, roofMat, roofTrans)
+			makeWedge({
+				Name = "Flag_" .. tostring(i),
+				Size = Vector3.new(0.2, 1.3, 2.4),
+				CFrame = baseCF * CFrame.new(x + 1.2, h + rh + 1.5, z) * CFrame.Angles(0, math.rad(90), 0),
+				Color = if isIce then Color3.fromRGB(160, 240, 255) else Color3.fromRGB(255, 215, 0),
+				Parent = model,
+			})
 			local finial = makePart({
 				Name = "Finial_" .. tostring(i),
-				Size = Vector3.new(1.5, 1.5, 1.5),
-				CFrame = baseCF * CFrame.new(x, h + rh + 0.6, z),
+				Size = Vector3.new(1.4, 1.4, 1.4),
+				CFrame = baseCF * CFrame.new(x, h + rh + 0.5, z),
 				Color = if isIce then Color3.fromRGB(200, 250, 255) else Color3.fromRGB(255, 215, 0),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Ball,
@@ -2966,14 +3468,23 @@ function AttractionBuilder.build(
 
 		local sign = makePart({
 			Name = "SignBoard",
-			Size = Vector3.new(12, 2.2, 0.4),
-			CFrame = baseCF * CFrame.new(0, 9.6, 7.2),
+			Size = Vector3.new(12, 2.1, 0.4),
+			CFrame = baseCF * CFrame.new(0, 10.6, 7.2),
 			Color = roofA,
 			Parent = model,
 		})
 		addFacadeSign(sign, Enum.NormalId.Front, if isIce then "CASTELO DE CRISTAL" else "CASTELO MÁGICO", subText, roofA, Color3.fromRGB(255, 240, 150))
 
-		spoutWorldPos = buildDropperNozzle(model, plotOrigin, -22, roofA)
+		addInteractionPost(
+			model,
+			baseCF * CFrame.new(0, 0, 10.6),
+			if isIce then Color3.fromRGB(130, 225, 255) else Color3.fromRGB(255, 215, 0),
+			"Soltar Fogos do Castelo",
+			"Castelo Mágico",
+			"CastleFireworks",
+			item.Id
+		)
+		spoutWorldPos = buildDropperNozzle(model, plotOrigin, dropZ, roofA)
 	end
 
 	return model, spoutWorldPos
@@ -2983,7 +3494,307 @@ return AttractionBuilder
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000005">
+    <Item class="Script" referent="RBX000005">
+      <Properties>
+        <string name="Name">AttractionInteraction</string>
+        <ProtectedString name="Source"><![CDATA[--!strict
+-- AttractionInteraction.server.luau
+-- Gerencia todas as interações via ProximityPrompt nas atrações:
+-- Ride (andar nos brinquedos), Tool (Pipoca / Algodão-Doce), BonusTicket, HauntedScare e CastleFireworks.
+
+local Debris = game:GetService("Debris")
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TycoonConfig = require(Shared:WaitForChild("TycoonConfig"))
+local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
+local DataManager = require(script.Parent:WaitForChild("DataManager"))
+local StateSync = require(script.Parent:WaitForChild("StateSync"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local NotifyPlayer = Remotes:WaitForChild("NotifyPlayer") :: RemoteEvent
+local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
+local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
+local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
+local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+
+local cooldowns: { [string]: number } = {}
+local seatRoundRobin: { [Instance]: number } = {}
+local activeRiders: { [number]: boolean } = {}
+
+local function checkCooldown(player: Player, key: string, seconds: number): (boolean, number)
+	local fullKey = tostring(player.UserId) .. "_" .. key
+	local now = os.clock()
+	local last = cooldowns[fullKey] or 0
+	if last > 0 and (now - last) < seconds then
+		return false, math.ceil(seconds - (now - last))
+	end
+	cooldowns[fullKey] = now
+	return true, 0
+end
+
+local function makeToolPart(name: string, size: Vector3, color: Color3, shape: Enum.PartType?, material: Enum.Material?): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	if shape then
+		p.Shape = shape
+	end
+	p.CanCollide = false
+	p.Massless = true
+	return p
+end
+
+local function weldTo(handle: BasePart, part: BasePart, offset: CFrame)
+	part.CFrame = handle.CFrame * offset
+	local w = Instance.new("WeldConstraint")
+	w.Part0 = handle
+	w.Part1 = part
+	w.Parent = handle
+end
+
+local function giveSnackTool(player: Player, toolKind: string)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	local char = player.Character
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	if not backpack or not char or not hum then
+		return
+	end
+
+	local toolName = if toolKind == "Popcorn" then "Balde de Pipoca" else "Algodão-Doce"
+	local existing = backpack:FindFirstChild(toolName) or char:FindFirstChild(toolName)
+	if existing and existing:IsA("Tool") then
+		hum:EquipTool(existing)
+		NotifyPlayer:FireClient(player, "Você já está com seu " .. toolName .. "!", "info")
+		return
+	end
+
+	local tool = Instance.new("Tool")
+	tool.Name = toolName
+	tool.CanBeDropped = false
+	tool.RequiresHandle = true
+
+	local handle: Part
+	if toolKind == "Popcorn" then
+		handle = makeToolPart("Handle", Vector3.new(0.95, 1.1, 0.95), Color3.fromRGB(220, 48, 48), Enum.PartType.Cylinder)
+		handle.Parent = tool
+		local rim = makeToolPart("Rim", Vector3.new(0.2, 1.05, 1.05), Color3.fromRGB(255, 250, 245), Enum.PartType.Cylinder)
+		rim.Parent = tool
+		weldTo(handle, rim, CFrame.new(0.45, 0, 0))
+		for _, off in ipairs({ Vector3.new(0.65, 0.15, 0), Vector3.new(0.65, -0.18, 0.2), Vector3.new(0.65, -0.1, -0.22), Vector3.new(0.8, 0, 0) }) do
+			local k = makeToolPart("PopcornBall", Vector3.new(0.48, 0.48, 0.48), Color3.fromRGB(255, 240, 150), Enum.PartType.Ball)
+			k.Parent = tool
+			weldTo(handle, k, CFrame.new(off))
+		end
+		tool.Grip = CFrame.Angles(0, 0, math.rad(90))
+	else
+		handle = makeToolPart("Handle", Vector3.new(1.5, 0.22, 0.22), Color3.fromRGB(252, 248, 240), Enum.PartType.Cylinder)
+		handle.Parent = tool
+		for _, cf in ipairs({
+			{ Vector3.new(0.85, 0, 0), 1.05, Color3.fromRGB(255, 150, 220) },
+			{ Vector3.new(0.75, 0.25, 0.2), 0.78, Color3.fromRGB(160, 225, 255) },
+			{ Vector3.new(0.95, -0.2, -0.15), 0.75, Color3.fromRGB(255, 195, 235) },
+		}) do
+			local fluff = makeToolPart("Fluff", Vector3.new(cf[2], cf[2], cf[2]), cf[3], Enum.PartType.Ball)
+			fluff.Parent = tool
+			weldTo(handle, fluff, CFrame.new(cf[1]))
+		end
+		tool.Grip = CFrame.Angles(0, 0, math.rad(90))
+	end
+
+	tool.Parent = backpack
+	hum:EquipTool(tool)
+
+	-- Pequeno bônus divertido por 10s
+	if toolKind == "Popcorn" then
+		local baseSpeed = hum.WalkSpeed
+		hum.WalkSpeed = math.max(baseSpeed, baseSpeed + 5)
+		NotifyPlayer:FireClient(player, "🍿 Pipoca quentinha! +5 Velocidade por 10s!", "success")
+		task.delay(10, function()
+			if hum.Parent then
+				local data = DataManager.getData(player)
+				hum.WalkSpeed = if data and data.Upgrades["SpeedBoost"] then 28 else 16
+			end
+		end)
+	else
+		local oldJump = hum.JumpHeight
+		hum.UseJumpPower = false
+		hum.JumpHeight = 11
+		NotifyPlayer:FireClient(player, "🍭 Algodão-doce mágico! Super pulo por 10s!", "success")
+		task.delay(10, function()
+			if hum.Parent then
+				hum.JumpHeight = oldJump
+			end
+		end)
+	end
+end
+
+local function launchCastleFireworks(originPos: Vector3)
+	local colors = {
+		Color3.fromRGB(255, 85, 85),
+		Color3.fromRGB(85, 225, 255),
+		Color3.fromRGB(255, 220, 75),
+		Color3.fromRGB(190, 105, 255),
+		Color3.fromRGB(95, 255, 155),
+	}
+	for i = 1, 5 do
+		task.delay((i - 1) * 0.32, function()
+			local col = colors[i]
+			local startPos = originPos + Vector3.new(math.random(-12, 12), 18, math.random(-6, 6))
+			local endPos = startPos + Vector3.new(math.random(-4, 4), math.random(24, 34), math.random(-4, 4))
+
+			local rocket = Instance.new("Part")
+			rocket.Name = "FireworkRocket"
+			rocket.Size = Vector3.new(0.8, 0.8, 0.8)
+			rocket.Shape = Enum.PartType.Ball
+			rocket.Material = Enum.Material.Neon
+			rocket.Color = col
+			rocket.Position = startPos
+			rocket.Anchored = true
+			rocket.CanCollide = false
+			rocket.Parent = Workspace
+
+			local tw = TweenService:Create(rocket, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Position = endPos,
+			})
+			tw:Play()
+			tw.Completed:Wait()
+
+			local pe = Instance.new("ParticleEmitter")
+			pe.Color = ColorSequence.new(col, Color3.fromRGB(255, 255, 255))
+			pe.Size = NumberSequence.new(1.3, 0)
+			pe.Transparency = NumberSequence.new(0, 1)
+			pe.Lifetime = NumberRange.new(0.8, 1.4)
+			pe.Speed = NumberRange.new(14, 28)
+			pe.SpreadAngle = Vector2.new(180, 180)
+			pe.Acceleration = Vector3.new(0, -14, 0)
+			pe.Rate = 0
+			pe.Parent = rocket
+			rocket.Transparency = 1
+			pe:Emit(45)
+
+			Debris:AddItem(rocket, 1.8)
+		end)
+	end
+end
+
+ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
+	local actionType = prompt:GetAttribute("ActionType")
+	if type(actionType) ~= "string" then
+		return
+	end
+	local promptPart = prompt.Parent
+	if not promptPart or not promptPart:IsA("BasePart") then
+		return
+	end
+	local attraction = prompt:FindFirstAncestorOfClass("Model")
+	if not attraction then
+		return
+	end
+
+	if actionType == "Ride" then
+		local seats: { Seat } = {}
+		for _, desc in ipairs(attraction:GetDescendants()) do
+			if desc:IsA("Seat") and desc.Name == "RideSeat" then
+				table.insert(seats, desc)
+			end
+		end
+		if #seats == 0 then
+			NotifyPlayer:FireClient(player, "Nenhum assento disponível neste brinquedo.", "error")
+			return
+		end
+		local idx = ((seatRoundRobin[attraction] or 0) % #seats) + 1
+		seatRoundRobin[attraction] = idx
+		local seat = seats[idx]
+
+		-- Calcula ponto de saída seguro para fora da atração
+		local centerPos = attraction:GetBoundingBox().Position
+		local outDir = Vector3.new(promptPart.Position.X - centerPos.X, 0, promptPart.Position.Z - centerPos.Z)
+		if outDir.Magnitude < 0.1 then
+			outDir = Vector3.new(0, 0, 1)
+		else
+			outDir = outDir.Unit
+		end
+		local exitPos = promptPart.Position + outDir * 3.5 + Vector3.new(0, 0.8, 0)
+		local exitCF = CFrame.lookAt(exitPos, exitPos + outDir)
+
+		local rideTitle = tostring(prompt:GetAttribute("RideTitle") or attraction.Name)
+		activeRiders[player.UserId] = true
+		RideState:FireClient(player, true, seat, exitCF, rideTitle)
+
+	elseif actionType == "Tool" then
+		local toolKind = tostring(prompt:GetAttribute("ToolKind") or "Popcorn")
+		giveSnackTool(player, toolKind)
+
+	elseif actionType == "BonusTicket" then
+		local ok, rem = checkCooldown(player, "BonusTicket", 30)
+		if not ok then
+			NotifyPlayer:FireClient(player, "Aguarde " .. tostring(rem) .. "s para emitir outro ingresso bônus!", "info")
+			return
+		end
+		local data = DataManager.getData(player)
+		if not data then
+			return
+		end
+		local bonus = math.max(10, math.floor(TycoonConfig.getWheelMaxPrize(data.UnlockedItems) * 0.25))
+		data.Cash += bonus
+		CashFeedback:FireClient(player, bonus, promptPart.Position)
+		BuildEffect:FireClient(player, promptPart.Position + Vector3.new(0, 2, 0), Color3.fromRGB(255, 221, 87))
+		StateSync.sync(player)
+		NotifyPlayer:FireClient(player, "🎟️ Ingresso bônus emitido! +" .. NumberFormat.formatCash(bonus), "cash")
+
+	elseif actionType == "HauntedScare" then
+		local ok, rem = checkCooldown(player, "HauntedScare", 45)
+		if not ok then
+			NotifyPlayer:FireClient(player, "Aguarde " .. tostring(rem) .. "s para explorar novamente!", "info")
+			return
+		end
+		local data = DataManager.getData(player)
+		if not data then
+			return
+		end
+		local bonus = math.max(15, math.floor(TycoonConfig.getWheelMaxPrize(data.UnlockedItems) * 0.35))
+		data.Cash += bonus
+		CashFeedback:FireClient(player, bonus, promptPart.Position)
+		BuildEffect:FireClient(player, promptPart.Position + Vector3.new(0, 3, 0), Color3.fromRGB(165, 85, 255))
+		StateSync.sync(player)
+		NotifyPlayer:FireClient(player, "👻 Você sobreviveu à Casa do Terror! +" .. NumberFormat.formatCash(bonus), "success")
+
+	elseif actionType == "CastleFireworks" then
+		local ok, rem = checkCooldown(player, "CastleFireworks", 15)
+		if not ok then
+			NotifyPlayer:FireClient(player, "Fogos recarregando! Aguarde " .. tostring(rem) .. "s.", "info")
+			return
+		end
+		local cPos = attraction:GetBoundingBox().Position
+		launchCastleFireworks(Vector3.new(cPos.X, 1, cPos.Z))
+		NotifyPlayer:FireClient(player, "🎆 Show de fogos no Castelo Mágico!", "success")
+	end
+end)
+
+ExitRide.OnServerEvent:Connect(function(player: Player)
+	activeRiders[player.UserId] = nil
+end)
+
+Players.PlayerRemoving:Connect(function(player: Player)
+	activeRiders[player.UserId] = nil
+	local prefix = tostring(player.UserId) .. "_"
+	for k in pairs(cooldowns) do
+		if string.sub(k, 1, #prefix) == prefix then
+			cooldowns[k] = nil
+		end
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX000006">
       <Properties>
         <string name="Name">DataManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3166,7 +3977,7 @@ return DataManager
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000006">
+    <Item class="Script" referent="RBX000007">
       <Properties>
         <string name="Name">InitRemotes</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3209,10 +4020,12 @@ ensureRemote("RemoteEvent", "TeleportRequest")
 ensureRemote("RemoteFunction", "BuySkinCash")
 ensureRemote("RemoteFunction", "BuySkinRobux")
 ensureRemote("RemoteFunction", "EquipSkin")
+ensureRemote("RemoteEvent", "RideState")
+ensureRemote("RemoteEvent", "ExitRide")
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000007">
+    <Item class="Script" referent="RBX000008">
       <Properties>
         <string name="Name">Monetization</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3325,7 +4138,7 @@ end
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000008">
+    <Item class="Script" referent="RBX000009">
       <Properties>
         <string name="Name">ParkLife</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3538,11 +4351,19 @@ local function spawnVisitor(plotName: string, startPos: Vector3, targetPos: Vect
 	local shirt = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
 	local skin = SKIN_COLORS[math.random(1, #SKIN_COLORS)]
 
-	local torso = makeVisitorPart(npc, "Torso", Vector3.new(1.5, 1.7, 0.9), lookCF, shirt)
+	local torso = makeVisitorPart(npc, "Torso", Vector3.new(1.35, 1.55, 0.85), lookCF, shirt)
 	npc.PrimaryPart = torso
 
-	local head = makeVisitorPart(npc, "Head", Vector3.new(1.25, 1.25, 1.25), lookCF * CFrame.new(0, 1.5, 0), skin, Enum.PartType.Ball)
-	makeVisitorPart(npc, "Legs", Vector3.new(1.4, 1.4, 0.8), lookCF * CFrame.new(0, -1.5, 0), Color3.fromRGB(48, 56, 74))
+	local head = makeVisitorPart(npc, "Head", Vector3.new(1.2, 1.2, 1.2), lookCF * CFrame.new(0, 1.45, 0), skin, Enum.PartType.Ball)
+	local capCol = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
+	makeVisitorPart(npc, "CapTop", Vector3.new(0.45, 1.28, 1.28), lookCF * CFrame.new(0, 1.88, 0) * CFrame.Angles(0, 0, math.rad(90)), capCol, Enum.PartType.Cylinder)
+	makeVisitorPart(npc, "CapBrim", Vector3.new(0.95, 0.16, 0.55), lookCF * CFrame.new(0, 1.72, -0.68), capCol)
+	for _, sx in ipairs({ -0.35, 0.35 }) do
+		makeVisitorPart(npc, "Leg", Vector3.new(1.35, 0.5, 0.5), lookCF * CFrame.new(sx, -1.42, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(48, 56, 74), Enum.PartType.Cylinder)
+	end
+	for _, sx in ipairs({ -0.92, 0.92 }) do
+		makeVisitorPart(npc, "Arm", Vector3.new(1.2, 0.42, 0.42), lookCF * CFrame.new(sx, 0.12, 0) * CFrame.Angles(0, 0, math.rad(90)), shirt, Enum.PartType.Cylinder)
+	end
 
 	-- Balão colorido opcional para dar charme de parque!
 	if math.random(1, 2) == 1 then
@@ -3624,7 +4445,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000009">
+    <Item class="ModuleScript" referent="RBX000010">
       <Properties>
         <string name="Name">PlotManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -3839,65 +4660,65 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			Parent = model,
 		})
 
-		-- Piso interno em paralelepípedo
+		-- Piso interno amplo em paralelepípedo (140 x 160)
 		makePart({
 			Name = "ParkFloor",
-			Size = Vector3.new(82, 0.45, 102),
+			Size = Vector3.new(140, 0.45, 160),
 			CFrame = origin * CFrame.new(0, 1.1, 0),
 			Color = Color3.fromRGB(232, 226, 212),
 			Material = Enum.Material.Cobblestone,
 			Parent = model,
 		})
 
-		-- Cerquinha baixa nas bordas laterais/traseiras
+		-- Cerquinha baixa nas bordas do terreno (X = ±73, Z = -83 / +82)
 		local fenceCol = Color3.fromRGB(245, 240, 232)
 		makePart({
 			Name = "FenceBack",
-			Size = Vector3.new(86, 2.2, 1.0),
-			CFrame = origin * CFrame.new(0, 2.1, -53),
+			Size = Vector3.new(146, 2.2, 1.0),
+			CFrame = origin * CFrame.new(0, 2.1, -83),
 			Color = fenceCol,
 			Parent = model,
 		})
-		for _, sx in ipairs({ -43, 43 }) do
+		for _, sx in ipairs({ -73, 73 }) do
 			makePart({
 				Name = "FenceSide",
-				Size = Vector3.new(1.0, 2.2, 106),
+				Size = Vector3.new(1.0, 2.2, 166),
 				CFrame = origin * CFrame.new(sx, 2.1, 0),
 				Color = fenceCol,
 				Parent = model,
 			})
 		end
-		-- Postes de entrada ao lado do arco
-		for _, fx in ipairs({ -27, 27 }) do
+		-- Cercas frontais deixando abertura central em X ∈ [-14, +14]
+		for _, fx in ipairs({ -43.5, 43.5 }) do
 			makePart({
 				Name = "FenceFront",
-				Size = Vector3.new(32, 2.2, 1.0),
-				CFrame = origin * CFrame.new(fx, 2.1, 52),
+				Size = Vector3.new(59, 2.2, 1.0),
+				CFrame = origin * CFrame.new(fx, 2.1, 82),
 				Color = fenceCol,
 				Parent = model,
 			})
 		end
 
-		-- Arco de Entrada Temático do Parque
+		-- Arco de Entrada Temático do Parque (Z = +76)
 		for _, sx in ipairs({ -10.5, 10.5 }) do
 			makePart({
 				Name = "ArchPedestal",
 				Size = Vector3.new(3.4, 2.0, 3.4),
-				CFrame = origin * CFrame.new(sx, 2.0, 50),
+				CFrame = origin * CFrame.new(sx, 2.0, 76),
 				Color = Color3.fromRGB(241, 196, 15),
 				Parent = model,
 			})
 			makePart({
 				Name = "ArchPillar",
 				Size = Vector3.new(2.4, 12.5, 2.4),
-				CFrame = origin * CFrame.new(sx, 9.2, 50),
+				CFrame = origin * CFrame.new(sx, 9.2, 76),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = model,
 			})
 			makePart({
 				Name = "ArchCap",
 				Size = Vector3.new(3.2, 3.2, 3.2),
-				CFrame = origin * CFrame.new(sx, 16.4, 50),
+				CFrame = origin * CFrame.new(sx, 16.4, 76),
 				Color = Color3.fromRGB(255, 225, 100),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Ball,
@@ -3907,7 +4728,7 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		local archTop = makePart({
 			Name = "ArchSign",
 			Size = Vector3.new(24, 4.4, 2.4),
-			CFrame = origin * CFrame.new(0, 15.8, 50),
+			CFrame = origin * CFrame.new(0, 15.8, 76),
 			Color = Color3.fromRGB(41, 128, 185),
 			Parent = model,
 		})
@@ -3926,22 +4747,22 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		signLabel.Font = Enum.Font.FredokaOne
 		signLabel.Parent = signGui
 
-		-- Pad circular para Reivindicar o Terreno
+		-- Pad circular para Reivindicar o Terreno (Z = +67)
 		local claimPad = createCircularPad(
 			model,
 			"ClaimPad",
-			origin * CFrame.new(0, 1.35, 43),
+			origin * CFrame.new(0, 1.35, 67),
 			9.5,
 			Color3.fromRGB(120, 255, 175),
 			Color3.fromRGB(46, 204, 113)
 		)
 		addBillboard(claimPad, "🎟️ PARQUE LIVRE", "Pise para começar!", Color3.fromRGB(85, 239, 150), 3.4, 45, 7.0, 2.1)
 
-		-- Esteira Principal
+		-- Esteira Principal (Z = -15..+47, comprimento 62)
 		local conveyor = makePart({
 			Name = "Conveyor",
-			Size = Vector3.new(6, 1.1, 54),
-			CFrame = origin * CFrame.new(0, 1.8, 2),
+			Size = Vector3.new(6, 1.1, 62),
+			CFrame = origin * CFrame.new(0, 1.8, 16),
 			Color = Color3.fromRGB(50, 58, 70),
 			Material = Enum.Material.DiamondPlate,
 			Parent = model,
@@ -3952,19 +4773,19 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		for _, sx in ipairs({ -3.3, 3.3 }) do
 			makePart({
 				Name = "ConveyorRail",
-				Size = Vector3.new(0.6, 1.9, 54),
-				CFrame = origin * CFrame.new(sx, 2.15, 2),
+				Size = Vector3.new(0.6, 1.9, 62),
+				CFrame = origin * CFrame.new(sx, 2.15, 16),
 				Color = Color3.fromRGB(241, 196, 15),
 				Material = Enum.Material.Metal,
 				Parent = model,
 			})
 		end
 
-		-- Sensor no final da esteira
+		-- Sensor no final da esteira (Z = +48)
 		local collectorSensor = makePart({
 			Name = "CollectorSensor",
 			Size = Vector3.new(7, 4, 4),
-			CFrame = origin * CFrame.new(0, 3.2, 30),
+			CFrame = origin * CFrame.new(0, 3.2, 48),
 			Color = Color3.fromRGB(46, 204, 113),
 			Material = Enum.Material.Neon,
 			Transparency = 0.35,
@@ -3972,11 +4793,11 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			Parent = model,
 		})
 
-		-- Estrutura moderna do Cofre com tela digital física
+		-- Estrutura moderna do Cofre com tela digital física (Z = +52)
 		local vaultBox = makePart({
 			Name = "VaultBox",
 			Size = Vector3.new(8.2, 6.2, 6.2),
-			CFrame = origin * CFrame.new(0, 4.2, 33.2),
+			CFrame = origin * CFrame.new(0, 4.2, 52),
 			Color = Color3.fromRGB(34, 44, 62),
 			Material = Enum.Material.Metal,
 			Parent = model,
@@ -3984,7 +4805,7 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		makePart({
 			Name = "VaultTrim",
 			Size = Vector3.new(8.8, 0.8, 6.8),
-			CFrame = origin * CFrame.new(0, 7.5, 33.2),
+			CFrame = origin * CFrame.new(0, 7.5, 52),
 			Color = Color3.fromRGB(241, 196, 15),
 			Material = Enum.Material.Neon,
 			Parent = model,
@@ -4014,11 +4835,11 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		vaultScreenLabel.Font = Enum.Font.FredokaOne
 		vaultScreenLabel.Parent = screenFrame
 
-		-- Pad circular de Coleta de Dinheiro
+		-- Pad circular de Coleta de Dinheiro (14, 1.35, 50)
 		local collectPad = createCircularPad(
 			model,
 			"CollectPad",
-			origin * CFrame.new(10, 1.35, 32),
+			origin * CFrame.new(14, 1.35, 50),
 			7.8,
 			Color3.fromRGB(255, 238, 120),
 			Color3.fromRGB(241, 196, 15)
@@ -4210,7 +5031,7 @@ return PlotManager
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000010">
+    <Item class="Script" referent="RBX000011">
       <Properties>
         <string name="Name">ProgressionAndSocial</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4508,11 +5329,35 @@ SpinWheel.OnServerInvoke = function(player: Player)
 	end
 	StateSync.setLastWheelSpin(player, now)
 
-	local prizes = { 500, 1500, 5000, 12000, 25000 }
-	local prize = prizes[math.random(1, #prizes)]
+	local nextItem = TycoonConfig.getNextBuildItem(data.UnlockedItems)
+	local maxPrize = TycoonConfig.getWheelMaxPrize(data.UnlockedItems)
+	local weights = {
+		{ Pct = 0.02, Weight = 35 },
+		{ Pct = 0.04, Weight = 30 },
+		{ Pct = 0.06, Weight = 20 },
+		{ Pct = 0.08, Weight = 10 },
+		{ Pct = 0.10, Weight = 5 },
+	}
+	local totalW = 100
+	local roll = math.random(1, totalW)
+	local acc = 0
+	local pct = 0.02
+	for _, entry in ipairs(weights) do
+		acc += entry.Weight
+		if roll <= acc then
+			pct = entry.Pct
+			break
+		end
+	end
+	local prize = math.clamp(math.floor(nextItem.Cost * pct), 2, maxPrize)
 	data.Cash += prize
 	StateSync.sync(player)
-	local msg = "🎡 Roleta da Sorte: você ganhou " .. NumberFormat.formatCash(prize) .. "!"
+	local msg = string.format(
+		"🎡 Roleta: +%s (%d%% de %s)!",
+		NumberFormat.formatCash(prize),
+		math.floor(pct * 100 + 0.5),
+		nextItem.Name
+	)
 	NotifyPlayer:FireClient(player, msg, "cash")
 	return true, msg
 end
@@ -4537,7 +5382,7 @@ TeleportRequest.OnServerEvent:Connect(function(player: Player, dest: string)
 					local rotAttr = plotModel:GetAttribute("OriginRotationY")
 					if typeof(posAttr) == "Vector3" and type(rotAttr) == "number" then
 						local origin = CFrame.new(posAttr) * CFrame.Angles(0, math.rad(rotAttr), 0)
-						hrp.CFrame = origin * CFrame.new(0, 5, 42)
+						hrp.CFrame = origin * CFrame.new(0, 5, 65)
 						return
 					end
 				end
@@ -4664,8 +5509,10 @@ task.spawn(function()
 					coin:Destroy()
 					local d = DataManager.getData(p)
 					if d then
-						d.Cash += 1000
-						CashFeedback:FireClient(p, 1000, pos)
+						local nextItem = TycoonConfig.getNextBuildItem(d.UnlockedItems)
+						local reward = math.clamp(math.floor(nextItem.Cost * 0.03), 15, 2500)
+						d.Cash += reward
+						CashFeedback:FireClient(p, reward, pos)
 						StateSync.sync(p)
 					end
 				end)
@@ -4690,7 +5537,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000011">
+    <Item class="Script" referent="RBX000012">
       <Properties>
         <string name="Name">SkinShopManager</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4815,7 +5662,7 @@ end
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="RBX000012">
+    <Item class="ModuleScript" referent="RBX000013">
       <Properties>
         <string name="Name">StateSync</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -4938,6 +5785,7 @@ function StateSync.buildPayload(player: Player): { [string]: any }?
 	local lastSpin = StateSync.getLastWheelSpin(player)
 	local wheelCd = if lastSpin > 0 then math.max(0, math.ceil(WHEEL_COOLDOWN - (now - lastSpin))) else 0
 	local rebirthCost = TycoonConfig.getRebirthCost(data.Rebirths)
+	local nextItem = TycoonConfig.getNextBuildItem(data.UnlockedItems)
 
 	return {
 		Cash = data.Cash,
@@ -4958,6 +5806,8 @@ function StateSync.buildPayload(player: Player): { [string]: any }?
 		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= rebirthCost,
 		RebirthCost = rebirthCost,
 		OwnedPlotName = ownedPlotNames[player.UserId],
+		NextItemName = nextItem.Name,
+		WheelMaxPrize = TycoonConfig.getWheelMaxPrize(data.UnlockedItems),
 	}
 end
 
@@ -4977,7 +5827,7 @@ return StateSync
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000013">
+    <Item class="Script" referent="RBX000014">
       <Properties>
         <string name="Name">TycoonServer</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5349,7 +6199,7 @@ end)
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX000014">
+    <Item class="Script" referent="RBX000015">
       <Properties>
         <string name="Name">WorldBuilder</string>
         <ProtectedString name="Source"><![CDATA[--!strict
@@ -5445,10 +6295,10 @@ local function makePart(props: {
 	return p
 end
 
--- Gramado principal do mundo
+-- Gramado principal ampliado do mundo
 makePart({
 	Name = "Ground",
-	Size = Vector3.new(440, 2, 440),
+	Size = Vector3.new(660, 2, 660),
 	CFrame = CFrame.new(0, -1, 0),
 	Color = Color3.fromRGB(88, 177, 82),
 	Material = Enum.Material.Grass,
@@ -5474,10 +6324,10 @@ makePart({
 	Shape = Enum.PartType.Cylinder,
 })
 
--- Calçadas conectando a praça aos 4 terrenos
+-- Calçadas principais e avenidas ligando a praça às entradas dos 4 terrenos (Z = ±58)
 makePart({
 	Name = "PathNorthSouth",
-	Size = Vector3.new(16, 0.65, 220),
+	Size = Vector3.new(18, 0.65, 320),
 	CFrame = CFrame.new(0, 0.35, 0),
 	Color = Color3.fromRGB(224, 218, 204),
 	Material = Enum.Material.Concrete,
@@ -5485,11 +6335,21 @@ makePart({
 
 makePart({
 	Name = "PathEastWest",
-	Size = Vector3.new(220, 0.65, 16),
+	Size = Vector3.new(320, 0.65, 18),
 	CFrame = CFrame.new(0, 0.35, 0),
 	Color = Color3.fromRGB(224, 218, 204),
 	Material = Enum.Material.Concrete,
 })
+
+for _, bz in ipairs({ -58, 58 }) do
+	makePart({
+		Name = "Boulevard_" .. tostring(bz),
+		Size = Vector3.new(240, 0.65, 16),
+		CFrame = CFrame.new(0, 0.35, bz),
+		Color = Color3.fromRGB(224, 218, 204),
+		Material = Enum.Material.Concrete,
+	})
+end
 
 -- Árvores e canteiros nos 4 cantos da Praça Central
 local function buildTree(pos: Vector3, parent: Instance)
@@ -5696,15 +6556,15 @@ spawnLoc.Duration = 0
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX000055">
+  <Item class="StarterPlayer" referent="RBX000058">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="RBX000056">
+    <Item class="StarterPlayerScripts" referent="RBX000059">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="LocalScript" referent="RBX000015">
+      <Item class="LocalScript" referent="RBX000016">
         <Properties>
           <string name="Name">ClientAnimations</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -5717,6 +6577,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -5725,6 +6586,96 @@ local NumberFormat = require(Shared:WaitForChild("NumberFormat"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuildEffect = Remotes:WaitForChild("BuildEffect") :: RemoteEvent
 local CashFeedback = Remotes:WaitForChild("CashFeedback") :: RemoteEvent
+local RideState = Remotes:WaitForChild("RideState") :: RemoteEvent
+local ExitRide = Remotes:WaitForChild("ExitRide") :: RemoteEvent
+
+local localPlayer = Players.LocalPlayer
+local activeRide: { Seat: Seat, ExitCF: CFrame, Title: string }? = nil
+
+-- Pílula discreta na base para sair do brinquedo
+local rideGui = Instance.new("ScreenGui")
+rideGui.Name = "RideExitHUD"
+rideGui.ResetOnSpawn = false
+rideGui.Parent = localPlayer:WaitForChild("PlayerGui")
+
+local ridePill = Instance.new("Frame")
+ridePill.AnchorPoint = Vector2.new(0.5, 1)
+ridePill.Position = UDim2.new(0.5, 0, 1, -54)
+ridePill.Size = UDim2.fromOffset(330, 38)
+ridePill.BackgroundColor3 = Color3.fromRGB(22, 27, 40)
+ridePill.BackgroundTransparency = 0.12
+ridePill.Visible = false
+ridePill.Parent = rideGui
+local rpCorner = Instance.new("UICorner")
+rpCorner.CornerRadius = UDim.new(0, 19)
+rpCorner.Parent = ridePill
+local rpStroke = Instance.new("UIStroke")
+rpStroke.Color = Color3.fromRGB(255, 220, 95)
+rpStroke.Thickness = 1.6
+rpStroke.Parent = ridePill
+
+local rideLabel = Instance.new("TextLabel")
+rideLabel.Size = UDim2.new(1, -86, 1, 0)
+rideLabel.Position = UDim2.fromOffset(14, 0)
+rideLabel.BackgroundTransparency = 1
+rideLabel.Text = "🎢 No brinquedo"
+rideLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rideLabel.TextSize = 13
+rideLabel.TextXAlignment = Enum.TextXAlignment.Left
+rideLabel.Font = Enum.Font.FredokaOne
+rideLabel.Parent = ridePill
+
+local exitBtn = Instance.new("TextButton")
+exitBtn.Size = UDim2.fromOffset(64, 26)
+exitBtn.AnchorPoint = Vector2.new(1, 0.5)
+exitBtn.Position = UDim2.new(1, -8, 0.5, 0)
+exitBtn.BackgroundColor3 = Color3.fromRGB(220, 62, 58)
+exitBtn.Text = "Sair"
+exitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+exitBtn.TextSize = 12
+exitBtn.Font = Enum.Font.FredokaOne
+exitBtn.Parent = ridePill
+local ebCorner = Instance.new("UICorner")
+ebCorner.CornerRadius = UDim.new(0, 13)
+ebCorner.Parent = exitBtn
+
+local function dismountRide()
+	if not activeRide then
+		return
+	end
+	local exitCF = activeRide.ExitCF
+	activeRide = nil
+	ridePill.Visible = false
+
+	local char = localPlayer.Character
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+	if hum then
+		hum.Sit = false
+	end
+	if hrp then
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+		hrp.CFrame = exitCF
+	end
+	ExitRide:FireServer()
+end
+
+exitBtn.MouseButton1Click:Connect(dismountRide)
+UserInputService.JumpRequest:Connect(function()
+	if activeRide then
+		dismountRide()
+	end
+end)
+RideState.OnClientEvent:Connect(function(isRiding: boolean, seatPart: Seat?, exitCF: CFrame?, rideTitle: string?)
+	if isRiding and seatPart and seatPart:IsA("Seat") and typeof(exitCF) == "CFrame" then
+		activeRide = { Seat = seatPart, ExitCF = exitCF, Title = tostring(rideTitle or "Atração") }
+		rideLabel.Text = "🎢 " .. activeRide.Title .. " · [ESPAÇO] Sair"
+		ridePill.Visible = true
+	else
+		dismountRide()
+	end
+end)
 
 -- Função paramétrica idêntica à de AttractionBuilder para alinhamento exato do trilho
 local function sampleCoasterLocal(t: number, rx: number, rz: number, hillH: number, baseH: number): Vector3
@@ -6041,11 +6992,8 @@ RunService.RenderStepped:Connect(function()
 				local pos = cache.Origin * Vector3.new(math.cos(a) * 6.5, yOff, math.sin(a * 2) * 3.8)
 				local nxt = cache.Origin * Vector3.new(math.cos(aNext) * 6.5, yOff, math.sin(aNext * 2) * 3.8)
 				local look = CFrame.lookAt(pos, nxt)
-				if car.IsUFO then
-					car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
-				else
-					car.Model:PivotTo(look)
-				end
+				-- Ambos os modelos (Bate-Bate e OVNI) usam Cylinder horizontal como PrimaryPart
+				car.Model:PivotTo(look * CFrame.Angles(0, 0, math.rad(90)))
 			end
 		end
 	end
@@ -6068,6 +7016,21 @@ RunService.RenderStepped:Connect(function()
 				local cur = petInfo.Model:GetPivot()
 				petInfo.Model:PivotTo(cur:Lerp(target, 0.14))
 			end
+		end
+	end
+
+	-- Mantém o jogador sentado com fluidez total no brinquedo animado
+	if activeRide then
+		local char = localPlayer.Character
+		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if not activeRide.Seat.Parent or not char or not hum or not hrp or hum.Health <= 0 then
+			dismountRide()
+		else
+			hum.Sit = true
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+			hrp.CFrame = activeRide.Seat.CFrame * CFrame.new(0, 1.5, 0)
 		end
 	end
 end)
@@ -6156,7 +7119,7 @@ end)
 ]]></ProtectedString>
         </Properties>
       </Item>
-      <Item class="LocalScript" referent="RBX000016">
+      <Item class="LocalScript" referent="RBX000017">
         <Properties>
           <string name="Name">HUDController</string>
           <ProtectedString name="Source"><![CDATA[--!strict
@@ -6214,6 +7177,8 @@ local state = {
 	CanRebirth = false,
 	RebirthCost = TycoonConfig.BaseRebirthCost,
 	OwnedPlotName = nil :: string?,
+	NextItemName = "Barraca de Pipoca",
+	WheelMaxPrize = 7,
 }
 local lastSyncClock = os.clock()
 local displayedCash = 0
@@ -6779,8 +7744,13 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	d.Parent = row
 
 	local cashB = Instance.new("TextButton")
-	cashB.Size = UDim2.fromOffset(92, 32)
-	cashB.Position = UDim2.new(1, -196, 0.5, -16)
+	if skin.RobuxPrice <= 0 then
+		cashB.Size = UDim2.fromOffset(186, 36)
+		cashB.Position = UDim2.new(1, -196, 0.5, -18)
+	else
+		cashB.Size = UDim2.fromOffset(112, 34)
+		cashB.Position = UDim2.new(1, -196, 0.5, -17)
+	end
 	cashB.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
 	cashB.Text = "💰 " .. NumberFormat.formatCash(skin.CashCost)
 	cashB.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -6791,13 +7761,14 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	addCorner(cashB, 8)
 
 	local robuxB = Instance.new("TextButton")
-	robuxB.Size = UDim2.fromOffset(92, 32)
-	robuxB.Position = UDim2.new(1, -98, 0.5, -16)
-	robuxB.BackgroundColor3 = Color3.fromRGB(241, 196, 15)
-	robuxB.Text = "💎 " .. tostring(skin.RobuxPrice) .. " R$"
-	robuxB.TextColor3 = Color3.fromRGB(25, 25, 30)
+	robuxB.Size = UDim2.fromOffset(70, 34)
+	robuxB.Position = UDim2.new(1, -80, 0.5, -17)
+	robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
+	robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
+	robuxB.TextColor3 = Color3.fromRGB(250, 248, 240)
 	robuxB.TextScaled = true
-	robuxB.Font = Enum.Font.FredokaOne
+	robuxB.Font = Enum.Font.GothamBold
+	robuxB.Visible = skin.RobuxPrice > 0
 	robuxB.ZIndex = 8
 	robuxB.Parent = row
 	addCorner(robuxB, 8)
@@ -7060,13 +8031,13 @@ wheelIcon.ZIndex = 8
 wheelIcon.Parent = wheelPanel
 
 local wheelDesc = Instance.new("TextLabel")
-wheelDesc.Size = UDim2.new(1, -30, 0, 46)
-wheelDesc.Position = UDim2.fromOffset(15, 134)
+wheelDesc.Size = UDim2.new(1, -30, 0, 62)
+wheelDesc.Position = UDim2.fromOffset(15, 130)
 wheelDesc.BackgroundTransparency = 1
-wheelDesc.Text = "Gire grátis a cada 3 minutos!\nPrêmios de $500 até $25K!"
+wheelDesc.Text = "Gire grátis a cada 3 min!\nPrêmio: 2% a 10% da próxima atração."
 wheelDesc.TextColor3 = Color3.fromRGB(235, 240, 255)
 wheelDesc.TextWrapped = true
-wheelDesc.TextSize = 15
+wheelDesc.TextSize = 14
 wheelDesc.Font = Enum.Font.GothamMedium
 wheelDesc.ZIndex = 8
 wheelDesc.Parent = wheelPanel
@@ -7314,11 +8285,18 @@ local function refreshUI()
 			end
 		else
 			ref.CashBtn.Visible = true
-			ref.RobuxBtn.Visible = true
+			ref.RobuxBtn.Visible = s.RobuxPrice > 0
 			ref.EquipBtn.Visible = false
 			ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
 		end
 	end
+
+	-- Descrição dinâmica da Roleta (máx 10% da próxima atração)
+	wheelDesc.Text = string.format(
+		"Gire grátis a cada 3 min!\nPróxima atração: %s\nPrêmio: 2%% a 10%% (máx %s)",
+		tostring(state.NextItemName),
+		NumberFormat.formatCash(state.WheelMaxPrize)
+	)
 
 	-- Mascotes
 	for _, pet in ipairs(TycoonConfig.Pets) do

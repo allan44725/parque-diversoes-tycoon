@@ -53,6 +53,8 @@ local state = {
 	CanRebirth = false,
 	RebirthCost = TycoonConfig.BaseRebirthCost,
 	OwnedPlotName = nil :: string?,
+	NextItemName = "Barraca de Pipoca",
+	WheelMaxPrize = 7,
 }
 local lastSyncClock = os.clock()
 local displayedCash = 0
@@ -618,8 +620,13 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	d.Parent = row
 
 	local cashB = Instance.new("TextButton")
-	cashB.Size = UDim2.fromOffset(92, 32)
-	cashB.Position = UDim2.new(1, -196, 0.5, -16)
+	if skin.RobuxPrice <= 0 then
+		cashB.Size = UDim2.fromOffset(186, 36)
+		cashB.Position = UDim2.new(1, -196, 0.5, -18)
+	else
+		cashB.Size = UDim2.fromOffset(112, 34)
+		cashB.Position = UDim2.new(1, -196, 0.5, -17)
+	end
 	cashB.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
 	cashB.Text = "💰 " .. NumberFormat.formatCash(skin.CashCost)
 	cashB.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -630,13 +637,14 @@ for i, skin in ipairs(TycoonConfig.CustomSkins) do
 	addCorner(cashB, 8)
 
 	local robuxB = Instance.new("TextButton")
-	robuxB.Size = UDim2.fromOffset(92, 32)
-	robuxB.Position = UDim2.new(1, -98, 0.5, -16)
-	robuxB.BackgroundColor3 = Color3.fromRGB(241, 196, 15)
-	robuxB.Text = "💎 " .. tostring(skin.RobuxPrice) .. " R$"
-	robuxB.TextColor3 = Color3.fromRGB(25, 25, 30)
+	robuxB.Size = UDim2.fromOffset(70, 34)
+	robuxB.Position = UDim2.new(1, -80, 0.5, -17)
+	robuxB.BackgroundColor3 = Color3.fromRGB(168, 138, 62)
+	robuxB.Text = tostring(skin.RobuxPrice) .. " R$"
+	robuxB.TextColor3 = Color3.fromRGB(250, 248, 240)
 	robuxB.TextScaled = true
-	robuxB.Font = Enum.Font.FredokaOne
+	robuxB.Font = Enum.Font.GothamBold
+	robuxB.Visible = skin.RobuxPrice > 0
 	robuxB.ZIndex = 8
 	robuxB.Parent = row
 	addCorner(robuxB, 8)
@@ -899,13 +907,13 @@ wheelIcon.ZIndex = 8
 wheelIcon.Parent = wheelPanel
 
 local wheelDesc = Instance.new("TextLabel")
-wheelDesc.Size = UDim2.new(1, -30, 0, 46)
-wheelDesc.Position = UDim2.fromOffset(15, 134)
+wheelDesc.Size = UDim2.new(1, -30, 0, 62)
+wheelDesc.Position = UDim2.fromOffset(15, 130)
 wheelDesc.BackgroundTransparency = 1
-wheelDesc.Text = "Gire grátis a cada 3 minutos!\nPrêmios de $500 até $25K!"
+wheelDesc.Text = "Gire grátis a cada 3 min!\nPrêmio: 2% a 10% da próxima atração."
 wheelDesc.TextColor3 = Color3.fromRGB(235, 240, 255)
 wheelDesc.TextWrapped = true
-wheelDesc.TextSize = 15
+wheelDesc.TextSize = 14
 wheelDesc.Font = Enum.Font.GothamMedium
 wheelDesc.ZIndex = 8
 wheelDesc.Parent = wheelPanel
@@ -1153,11 +1161,18 @@ local function refreshUI()
 			end
 		else
 			ref.CashBtn.Visible = true
-			ref.RobuxBtn.Visible = true
+			ref.RobuxBtn.Visible = s.RobuxPrice > 0
 			ref.EquipBtn.Visible = false
 			ref.CashBtn.BackgroundColor3 = if state.Cash >= s.CashCost then Color3.fromRGB(46, 204, 113) else Color3.fromRGB(165, 72, 68)
 		end
 	end
+
+	-- Descrição dinâmica da Roleta (máx 10% da próxima atração)
+	wheelDesc.Text = string.format(
+		"Gire grátis a cada 3 min!\nPróxima atração: %s\nPrêmio: 2%% a 10%% (máx %s)",
+		tostring(state.NextItemName),
+		NumberFormat.formatCash(state.WheelMaxPrize)
+	)
 
 	-- Mascotes
 	for _, pet in ipairs(TycoonConfig.Pets) do

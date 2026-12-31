@@ -28,14 +28,14 @@ export type ShopUpgrade = {
 local TycoonConfig = {}
 
 TycoonConfig.MaxPlots = 4
-TycoonConfig.PlotSize = Vector3.new(90, 2, 110)
+TycoonConfig.PlotSize = Vector3.new(150, 2, 170)
 
--- Posições e rotações dos 4 terrenos ao redor da Praça Central
+-- Posições e rotações dos 4 terrenos ao redor da Praça Central e avenidas
 TycoonConfig.PlotTransforms = {
-	{ Position = Vector3.new(-85, 0, -90), RotationY = 0 },
-	{ Position = Vector3.new(85, 0, -90), RotationY = 0 },
-	{ Position = Vector3.new(-85, 0, 90), RotationY = 180 },
-	{ Position = Vector3.new(85, 0, 90), RotationY = 180 },
+	{ Position = Vector3.new(-105, 0, -135), RotationY = 0 },
+	{ Position = Vector3.new(105, 0, -135), RotationY = 0 },
+	{ Position = Vector3.new(-105, 0, 135), RotationY = 180 },
+	{ Position = Vector3.new(105, 0, 135), RotationY = 180 },
 }
 
 -- Multiplicador ganho por Rebirth (+50% cumulativo por rebirth)
@@ -50,7 +50,7 @@ function TycoonConfig.getRebirthMultiplier(rebirths: number): number
 	return 1 + (rebirths * TycoonConfig.RebirthBonusPerLevel)
 end
 
--- Lista ordenada dos itens construíveis do Parque de Diversões
+-- Lista ordenada dos itens construíveis do Parque de Diversões (espaçamento amplo, sem sobreposição)
 TycoonConfig.Items = {
 	{
 		Id = "BilheteriaInicial",
@@ -61,8 +61,8 @@ TycoonConfig.Items = {
 		DropValue = 5,
 		DropInterval = 2.5,
 		DropColor = Color3.fromRGB(255, 221, 87),
-		ButtonOffset = Vector3.new(-14, 1.5, 22),
-		BuildOffset = Vector3.new(-12, 1, 14),
+		ButtonOffset = Vector3.new(-14, 1.5, 42),
+		BuildOffset = Vector3.new(-24, 1, 40),
 		BuildType = "Bilheteria",
 		AccentColor = Color3.fromRGB(231, 76, 60),
 	},
@@ -75,8 +75,8 @@ TycoonConfig.Items = {
 		DropValue = 15,
 		DropInterval = 2.4,
 		DropColor = Color3.fromRGB(255, 243, 176),
-		ButtonOffset = Vector3.new(-14, 1.5, 10),
-		BuildOffset = Vector3.new(-12, 1, 2),
+		ButtonOffset = Vector3.new(-14, 1.5, 22),
+		BuildOffset = Vector3.new(-24, 1, 20),
 		BuildType = "BarracaPipoca",
 		AccentColor = Color3.fromRGB(241, 196, 15),
 	},
@@ -89,8 +89,8 @@ TycoonConfig.Items = {
 		DropValue = 35,
 		DropInterval = 2.2,
 		DropColor = Color3.fromRGB(255, 159, 243),
-		ButtonOffset = Vector3.new(-14, 1.5, -2),
-		BuildOffset = Vector3.new(-12, 1, -10),
+		ButtonOffset = Vector3.new(-14, 1.5, 2),
+		BuildOffset = Vector3.new(-24, 1, 0),
 		BuildType = "BarracaAlgodao",
 		AccentColor = Color3.fromRGB(255, 121, 198),
 	},
@@ -103,8 +103,8 @@ TycoonConfig.Items = {
 		DropValue = nil,
 		DropInterval = nil,
 		DropColor = nil,
-		ButtonOffset = Vector3.new(12, 1.5, 22),
-		BuildOffset = Vector3.new(0, 1, 0),
+		ButtonOffset = Vector3.new(14, 1.5, 40),
+		BuildOffset = Vector3.new(0, 1, 16),
 		BuildType = "EsteiraTurbo",
 		AccentColor = Color3.fromRGB(0, 210, 211),
 	},
@@ -117,8 +117,8 @@ TycoonConfig.Items = {
 		DropValue = 85,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(84, 160, 255),
-		ButtonOffset = Vector3.new(14, 1.5, 10),
-		BuildOffset = Vector3.new(24, 1, 16),
+		ButtonOffset = Vector3.new(16, 1.5, 28),
+		BuildOffset = Vector3.new(36, 1, 32),
 		BuildType = "Carrossel",
 		AccentColor = Color3.fromRGB(52, 152, 219),
 	},
@@ -131,8 +131,8 @@ TycoonConfig.Items = {
 		DropValue = 180,
 		DropInterval = 2.0,
 		DropColor = Color3.fromRGB(255, 107, 107),
-		ButtonOffset = Vector3.new(14, 1.5, -2),
-		BuildOffset = Vector3.new(24, 1, -8),
+		ButtonOffset = Vector3.new(16, 1.5, 0),
+		BuildOffset = Vector3.new(38, 1, -2),
 		BuildType = "BateBate",
 		AccentColor = Color3.fromRGB(230, 126, 34),
 	},
@@ -145,8 +145,8 @@ TycoonConfig.Items = {
 		DropValue = nil,
 		DropInterval = nil,
 		DropColor = nil,
-		ButtonOffset = Vector3.new(-14, 1.5, -16),
-		BuildOffset = Vector3.new(0, 1, 8),
+		ButtonOffset = Vector3.new(-14, 1.5, 10),
+		BuildOffset = Vector3.new(0, 1, 26),
 		BuildType = "PortalMultiplicador",
 		AccentColor = Color3.fromRGB(155, 89, 182),
 	},
@@ -159,8 +159,8 @@ TycoonConfig.Items = {
 		DropValue = 420,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(46, 204, 113),
-		ButtonOffset = Vector3.new(-26, 1.5, -16),
-		BuildOffset = Vector3.new(-28, 1, -28),
+		ButtonOffset = Vector3.new(-26, 1.5, -18),
+		BuildOffset = Vector3.new(-48, 1, -18),
 		BuildType = "RodaGigante",
 		AccentColor = Color3.fromRGB(46, 204, 113),
 	},
@@ -173,8 +173,8 @@ TycoonConfig.Items = {
 		DropValue = 950,
 		DropInterval = 1.8,
 		DropColor = Color3.fromRGB(142, 68, 173),
-		ButtonOffset = Vector3.new(14, 1.5, -16),
-		BuildOffset = Vector3.new(26, 1, -30),
+		ButtonOffset = Vector3.new(24, 1.5, -24),
+		BuildOffset = Vector3.new(46, 1, -28),
 		BuildType = "CasaDoTerror",
 		AccentColor = Color3.fromRGB(142, 68, 173),
 	},
@@ -187,8 +187,8 @@ TycoonConfig.Items = {
 		DropValue = 2200,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(255, 159, 67),
-		ButtonOffset = Vector3.new(-14, 1.5, -30),
-		BuildOffset = Vector3.new(-28, 1, 22),
+		ButtonOffset = Vector3.new(-36, 1.5, 26),
+		BuildOffset = Vector3.new(-50, 1, 26),
 		BuildType = "TorreQuedaLivre",
 		AccentColor = Color3.fromRGB(255, 159, 67),
 	},
@@ -201,8 +201,8 @@ TycoonConfig.Items = {
 		DropValue = 5500,
 		DropInterval = 1.5,
 		DropColor = Color3.fromRGB(238, 82, 83),
-		ButtonOffset = Vector3.new(14, 1.5, -30),
-		BuildOffset = Vector3.new(0, 1, -36),
+		ButtonOffset = Vector3.new(-14, 1.5, -34),
+		BuildOffset = Vector3.new(-26, 1, -56),
 		BuildType = "MontanhaRussa",
 		AccentColor = Color3.fromRGB(238, 82, 83),
 	},
@@ -215,8 +215,8 @@ TycoonConfig.Items = {
 		DropValue = 12000,
 		DropInterval = 1.4,
 		DropColor = Color3.fromRGB(255, 215, 0),
-		ButtonOffset = Vector3.new(0, 1.5, -42),
-		BuildOffset = Vector3.new(0, 1, -46),
+		ButtonOffset = Vector3.new(16, 1.5, -42),
+		BuildOffset = Vector3.new(32, 1, -58),
 		BuildType = "CasteloDoParque",
 		AccentColor = Color3.fromRGB(52, 172, 224),
 	},
@@ -225,6 +225,22 @@ TycoonConfig.Items = {
 TycoonConfig.ItemsById = {} :: { [string]: TycoonItem }
 for _, item in ipairs(TycoonConfig.Items) do
 	TycoonConfig.ItemsById[item.Id] = item
+end
+
+-- Retorna a próxima atração paga que o jogador está construindo (ou a última se já concluiu)
+function TycoonConfig.getNextBuildItem(unlockedItems: { [string]: boolean }): TycoonItem
+	for _, item in ipairs(TycoonConfig.Items) do
+		if item.Cost > 0 and not unlockedItems[item.Id] then
+			return item
+		end
+	end
+	return TycoonConfig.Items[#TycoonConfig.Items]
+end
+
+-- Limite estrito da Roleta: máximo de 10% do custo da atração em construção
+function TycoonConfig.getWheelMaxPrize(unlockedItems: { [string]: boolean }): number
+	local nextItem = TycoonConfig.getNextBuildItem(unlockedItems)
+	return math.max(5, math.floor(nextItem.Cost * 0.10))
 end
 
 -- Loja de Upgrades permanentes (mantidos após Rebirth)
@@ -295,22 +311,22 @@ end
 -- MISSÕES (QUESTS)
 -- ==========================================
 TycoonConfig.Quests = {
-	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 1000 },
-	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 15000 },
-	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 5000 },
-	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 7500 },
-	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 50000 },
+	{ Id = "Build3", Title = "Construa 3 atrações", Target = 3, Type = "Builds", RewardCash = 120 },
+	{ Id = "Build8", Title = "Construa 8 atrações", Target = 8, Type = "Builds", RewardCash = 2500 },
+	{ Id = "BuyUpgrade", Title = "Compre 1 Upgrade na Loja", Target = 1, Type = "Upgrades", RewardCash = 500 },
+	{ Id = "HatchPet", Title = "Choque 1 Mascote", Target = 1, Type = "Pets", RewardCash = 750 },
+	{ Id = "DoRebirth", Title = "Faça 1 Rebirth", Target = 1, Type = "Rebirths", RewardCash = 8000 },
 }
 
 -- ==========================================
 -- RECOMPENSAS POR TEMPO JOGADO (segundos)
 -- ==========================================
 TycoonConfig.PlaytimeRewards = {
-	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 500 },
-	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 2500 },
-	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 10000 },
-	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 35000 },
-	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 100000 },
+	{ Id = "PT_1m", Seconds = 60, Label = "1 min", RewardCash = 40 },
+	{ Id = "PT_3m", Seconds = 180, Label = "3 min", RewardCash = 150 },
+	{ Id = "PT_5m", Seconds = 300, Label = "5 min", RewardCash = 450 },
+	{ Id = "PT_10m", Seconds = 600, Label = "10 min", RewardCash = 1500 },
+	{ Id = "PT_15m", Seconds = 900, Label = "15 min", RewardCash = 4000 },
 }
 
 -- ==========================================
@@ -328,7 +344,8 @@ TycoonConfig.DevProducts = {
 }
 
 -- ==========================================
--- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - DINHEIRO OU ROBUX)
+-- ITENS CUSTOMIZÁVEIS (SKINS DE ATRAÇÕES - MAIORIA 100% DINHEIRO DO JOGO)
+-- Apenas as 3 skins épicas oferecem atalho opcional em Robux com preço reduzido.
 -- ==========================================
 export type CustomSkin = {
 	Id: string,
@@ -352,7 +369,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Roda-Gigante flamejante com chamas vivas e estrutura de lava!",
 		Icon = "🔥",
 		CashCost = 45000,
-		RobuxPrice = 49,
+		RobuxPrice = 25,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 85, 0),
 		SecondaryColor = Color3.fromRGB(255, 200, 0),
@@ -365,7 +382,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Transforma sua Montanha-Russa em um foguete espacial pronto para decolar!",
 		Icon = "🚀",
 		CashCost = 350000,
-		RobuxPrice = 99,
+		RobuxPrice = 45,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(245, 248, 255),
 		SecondaryColor = Color3.fromRGB(231, 76, 60),
@@ -375,10 +392,10 @@ TycoonConfig.CustomSkins = {
 		Id = "CarrosselCapivara",
 		TargetItemId = "Carrossel",
 		Name = "Carrossel com Capivara",
-		Description = "Capivaras fofas girando no seu Carrossel com clima tropical!",
+		Description = "Capivaras fofas com laranja na cabeça girando no seu Carrossel!",
 		Icon = "🦫",
 		CashCost = 15000,
-		RobuxPrice = 29,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(165, 113, 78),
 		SecondaryColor = Color3.fromRGB(46, 204, 113),
@@ -391,7 +408,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Castelo inteiro de gelo cristalino brilhante com flocos mágicos!",
 		Icon = "❄️",
 		CashCost = 750000,
-		RobuxPrice = 149,
+		RobuxPrice = 65,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(130, 225, 255),
 		SecondaryColor = Color3.fromRGB(220, 248, 255),
@@ -404,7 +421,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Mansão futurista cyberpunk com luzes roxas e ciano pulsantes!",
 		Icon = "🤖",
 		CashCost = 90000,
-		RobuxPrice = 59,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(20, 20, 35),
 		SecondaryColor = Color3.fromRGB(0, 255, 255),
@@ -417,7 +434,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Barraca de ouro maciço com brilho VIP e partículas douradas!",
 		Icon = "✨",
 		CashCost = 8000,
-		RobuxPrice = 19,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(255, 215, 0),
 		SecondaryColor = Color3.fromRGB(255, 245, 150),
@@ -430,7 +447,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Carrinhos trocados por discos voadores alienígenas brilhantes!",
 		Icon = "🛸",
 		CashCost = 25000,
-		RobuxPrice = 39,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(46, 255, 130),
 		SecondaryColor = Color3.fromRGB(140, 82, 255),
@@ -443,7 +460,7 @@ TycoonConfig.CustomSkins = {
 		Description = "Torre cósmica roxa com estrelas neon subindo até o espaço!",
 		Icon = "🌌",
 		CashCost = 180000,
-		RobuxPrice = 79,
+		RobuxPrice = 0,
 		DevProductId = 0,
 		PrimaryColor = Color3.fromRGB(60, 20, 120),
 		SecondaryColor = Color3.fromRGB(255, 100, 220),

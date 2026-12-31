@@ -118,6 +118,7 @@ function StateSync.buildPayload(player: Player): { [string]: any }?
 	local lastSpin = StateSync.getLastWheelSpin(player)
 	local wheelCd = if lastSpin > 0 then math.max(0, math.ceil(WHEEL_COOLDOWN - (now - lastSpin))) else 0
 	local rebirthCost = TycoonConfig.getRebirthCost(data.Rebirths)
+	local nextItem = TycoonConfig.getNextBuildItem(data.UnlockedItems)
 
 	return {
 		Cash = data.Cash,
@@ -138,6 +139,8 @@ function StateSync.buildPayload(player: Player): { [string]: any }?
 		CanRebirth = data.UnlockedItems["CasteloDoParque"] == true or data.Cash >= rebirthCost,
 		RebirthCost = rebirthCost,
 		OwnedPlotName = ownedPlotNames[player.UserId],
+		NextItemName = nextItem.Name,
+		WheelMaxPrize = TycoonConfig.getWheelMaxPrize(data.UnlockedItems),
 	}
 end
 

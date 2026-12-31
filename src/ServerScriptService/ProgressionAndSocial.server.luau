@@ -293,11 +293,35 @@ SpinWheel.OnServerInvoke = function(player: Player)
 	end
 	StateSync.setLastWheelSpin(player, now)
 
-	local prizes = { 500, 1500, 5000, 12000, 25000 }
-	local prize = prizes[math.random(1, #prizes)]
+	local nextItem = TycoonConfig.getNextBuildItem(data.UnlockedItems)
+	local maxPrize = TycoonConfig.getWheelMaxPrize(data.UnlockedItems)
+	local weights = {
+		{ Pct = 0.02, Weight = 35 },
+		{ Pct = 0.04, Weight = 30 },
+		{ Pct = 0.06, Weight = 20 },
+		{ Pct = 0.08, Weight = 10 },
+		{ Pct = 0.10, Weight = 5 },
+	}
+	local totalW = 100
+	local roll = math.random(1, totalW)
+	local acc = 0
+	local pct = 0.02
+	for _, entry in ipairs(weights) do
+		acc += entry.Weight
+		if roll <= acc then
+			pct = entry.Pct
+			break
+		end
+	end
+	local prize = math.clamp(math.floor(nextItem.Cost * pct), 2, maxPrize)
 	data.Cash += prize
 	StateSync.sync(player)
-	local msg = "🎡 Roleta da Sorte: você ganhou " .. NumberFormat.formatCash(prize) .. "!"
+	local msg = string.format(
+		"🎡 Roleta: +%s (%d%% de %s)!",
+		NumberFormat.formatCash(prize),
+		math.floor(pct * 100 + 0.5),
+		nextItem.Name
+	)
 	NotifyPlayer:FireClient(player, msg, "cash")
 	return true, msg
 end
@@ -322,7 +346,7 @@ TeleportRequest.OnServerEvent:Connect(function(player: Player, dest: string)
 					local rotAttr = plotModel:GetAttribute("OriginRotationY")
 					if typeof(posAttr) == "Vector3" and type(rotAttr) == "number" then
 						local origin = CFrame.new(posAttr) * CFrame.Angles(0, math.rad(rotAttr), 0)
-						hrp.CFrame = origin * CFrame.new(0, 5, 42)
+						hrp.CFrame = origin * CFrame.new(0, 5, 65)
 						return
 					end
 				end
@@ -449,8 +473,10 @@ task.spawn(function()
 					coin:Destroy()
 					local d = DataManager.getData(p)
 					if d then
-						d.Cash += 1000
-						CashFeedback:FireClient(p, 1000, pos)
+						local nextItem = TycoonConfig.getNextBuildItem(d.UnlockedItems)
+						local reward = math.clamp(math.floor(nextItem.Cost * 0.03), 15, 2500)
+						d.Cash += reward
+						CashFeedback:FireClient(p, reward, pos)
 						StateSync.sync(p)
 					end
 				end)

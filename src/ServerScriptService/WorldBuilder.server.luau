@@ -91,10 +91,10 @@ local function makePart(props: {
 	return p
 end
 
--- Gramado principal do mundo
+-- Gramado principal ampliado do mundo
 makePart({
 	Name = "Ground",
-	Size = Vector3.new(440, 2, 440),
+	Size = Vector3.new(660, 2, 660),
 	CFrame = CFrame.new(0, -1, 0),
 	Color = Color3.fromRGB(88, 177, 82),
 	Material = Enum.Material.Grass,
@@ -120,10 +120,10 @@ makePart({
 	Shape = Enum.PartType.Cylinder,
 })
 
--- Calçadas conectando a praça aos 4 terrenos
+-- Calçadas principais e avenidas ligando a praça às entradas dos 4 terrenos (Z = ±58)
 makePart({
 	Name = "PathNorthSouth",
-	Size = Vector3.new(16, 0.65, 220),
+	Size = Vector3.new(18, 0.65, 320),
 	CFrame = CFrame.new(0, 0.35, 0),
 	Color = Color3.fromRGB(224, 218, 204),
 	Material = Enum.Material.Concrete,
@@ -131,11 +131,21 @@ makePart({
 
 makePart({
 	Name = "PathEastWest",
-	Size = Vector3.new(220, 0.65, 16),
+	Size = Vector3.new(320, 0.65, 18),
 	CFrame = CFrame.new(0, 0.35, 0),
 	Color = Color3.fromRGB(224, 218, 204),
 	Material = Enum.Material.Concrete,
 })
+
+for _, bz in ipairs({ -58, 58 }) do
+	makePart({
+		Name = "Boulevard_" .. tostring(bz),
+		Size = Vector3.new(240, 0.65, 16),
+		CFrame = CFrame.new(0, 0.35, bz),
+		Color = Color3.fromRGB(224, 218, 204),
+		Material = Enum.Material.Concrete,
+	})
+end
 
 -- Árvores e canteiros nos 4 cantos da Praça Central
 local function buildTree(pos: Vector3, parent: Instance)

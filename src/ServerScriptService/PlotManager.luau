@@ -210,65 +210,65 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			Parent = model,
 		})
 
-		-- Piso interno em paralelepípedo
+		-- Piso interno amplo em paralelepípedo (140 x 160)
 		makePart({
 			Name = "ParkFloor",
-			Size = Vector3.new(82, 0.45, 102),
+			Size = Vector3.new(140, 0.45, 160),
 			CFrame = origin * CFrame.new(0, 1.1, 0),
 			Color = Color3.fromRGB(232, 226, 212),
 			Material = Enum.Material.Cobblestone,
 			Parent = model,
 		})
 
-		-- Cerquinha baixa nas bordas laterais/traseiras
+		-- Cerquinha baixa nas bordas do terreno (X = ±73, Z = -83 / +82)
 		local fenceCol = Color3.fromRGB(245, 240, 232)
 		makePart({
 			Name = "FenceBack",
-			Size = Vector3.new(86, 2.2, 1.0),
-			CFrame = origin * CFrame.new(0, 2.1, -53),
+			Size = Vector3.new(146, 2.2, 1.0),
+			CFrame = origin * CFrame.new(0, 2.1, -83),
 			Color = fenceCol,
 			Parent = model,
 		})
-		for _, sx in ipairs({ -43, 43 }) do
+		for _, sx in ipairs({ -73, 73 }) do
 			makePart({
 				Name = "FenceSide",
-				Size = Vector3.new(1.0, 2.2, 106),
+				Size = Vector3.new(1.0, 2.2, 166),
 				CFrame = origin * CFrame.new(sx, 2.1, 0),
 				Color = fenceCol,
 				Parent = model,
 			})
 		end
-		-- Postes de entrada ao lado do arco
-		for _, fx in ipairs({ -27, 27 }) do
+		-- Cercas frontais deixando abertura central em X ∈ [-14, +14]
+		for _, fx in ipairs({ -43.5, 43.5 }) do
 			makePart({
 				Name = "FenceFront",
-				Size = Vector3.new(32, 2.2, 1.0),
-				CFrame = origin * CFrame.new(fx, 2.1, 52),
+				Size = Vector3.new(59, 2.2, 1.0),
+				CFrame = origin * CFrame.new(fx, 2.1, 82),
 				Color = fenceCol,
 				Parent = model,
 			})
 		end
 
-		-- Arco de Entrada Temático do Parque
+		-- Arco de Entrada Temático do Parque (Z = +76)
 		for _, sx in ipairs({ -10.5, 10.5 }) do
 			makePart({
 				Name = "ArchPedestal",
 				Size = Vector3.new(3.4, 2.0, 3.4),
-				CFrame = origin * CFrame.new(sx, 2.0, 50),
+				CFrame = origin * CFrame.new(sx, 2.0, 76),
 				Color = Color3.fromRGB(241, 196, 15),
 				Parent = model,
 			})
 			makePart({
 				Name = "ArchPillar",
 				Size = Vector3.new(2.4, 12.5, 2.4),
-				CFrame = origin * CFrame.new(sx, 9.2, 50),
+				CFrame = origin * CFrame.new(sx, 9.2, 76),
 				Color = Color3.fromRGB(231, 76, 60),
 				Parent = model,
 			})
 			makePart({
 				Name = "ArchCap",
 				Size = Vector3.new(3.2, 3.2, 3.2),
-				CFrame = origin * CFrame.new(sx, 16.4, 50),
+				CFrame = origin * CFrame.new(sx, 16.4, 76),
 				Color = Color3.fromRGB(255, 225, 100),
 				Material = Enum.Material.Neon,
 				Shape = Enum.PartType.Ball,
@@ -278,7 +278,7 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		local archTop = makePart({
 			Name = "ArchSign",
 			Size = Vector3.new(24, 4.4, 2.4),
-			CFrame = origin * CFrame.new(0, 15.8, 50),
+			CFrame = origin * CFrame.new(0, 15.8, 76),
 			Color = Color3.fromRGB(41, 128, 185),
 			Parent = model,
 		})
@@ -297,22 +297,22 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		signLabel.Font = Enum.Font.FredokaOne
 		signLabel.Parent = signGui
 
-		-- Pad circular para Reivindicar o Terreno
+		-- Pad circular para Reivindicar o Terreno (Z = +67)
 		local claimPad = createCircularPad(
 			model,
 			"ClaimPad",
-			origin * CFrame.new(0, 1.35, 43),
+			origin * CFrame.new(0, 1.35, 67),
 			9.5,
 			Color3.fromRGB(120, 255, 175),
 			Color3.fromRGB(46, 204, 113)
 		)
 		addBillboard(claimPad, "🎟️ PARQUE LIVRE", "Pise para começar!", Color3.fromRGB(85, 239, 150), 3.4, 45, 7.0, 2.1)
 
-		-- Esteira Principal
+		-- Esteira Principal (Z = -15..+47, comprimento 62)
 		local conveyor = makePart({
 			Name = "Conveyor",
-			Size = Vector3.new(6, 1.1, 54),
-			CFrame = origin * CFrame.new(0, 1.8, 2),
+			Size = Vector3.new(6, 1.1, 62),
+			CFrame = origin * CFrame.new(0, 1.8, 16),
 			Color = Color3.fromRGB(50, 58, 70),
 			Material = Enum.Material.DiamondPlate,
 			Parent = model,
@@ -323,19 +323,19 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		for _, sx in ipairs({ -3.3, 3.3 }) do
 			makePart({
 				Name = "ConveyorRail",
-				Size = Vector3.new(0.6, 1.9, 54),
-				CFrame = origin * CFrame.new(sx, 2.15, 2),
+				Size = Vector3.new(0.6, 1.9, 62),
+				CFrame = origin * CFrame.new(sx, 2.15, 16),
 				Color = Color3.fromRGB(241, 196, 15),
 				Material = Enum.Material.Metal,
 				Parent = model,
 			})
 		end
 
-		-- Sensor no final da esteira
+		-- Sensor no final da esteira (Z = +48)
 		local collectorSensor = makePart({
 			Name = "CollectorSensor",
 			Size = Vector3.new(7, 4, 4),
-			CFrame = origin * CFrame.new(0, 3.2, 30),
+			CFrame = origin * CFrame.new(0, 3.2, 48),
 			Color = Color3.fromRGB(46, 204, 113),
 			Material = Enum.Material.Neon,
 			Transparency = 0.35,
@@ -343,11 +343,11 @@ function PlotManager.createAllPlots(): { PlotInstance }
 			Parent = model,
 		})
 
-		-- Estrutura moderna do Cofre com tela digital física
+		-- Estrutura moderna do Cofre com tela digital física (Z = +52)
 		local vaultBox = makePart({
 			Name = "VaultBox",
 			Size = Vector3.new(8.2, 6.2, 6.2),
-			CFrame = origin * CFrame.new(0, 4.2, 33.2),
+			CFrame = origin * CFrame.new(0, 4.2, 52),
 			Color = Color3.fromRGB(34, 44, 62),
 			Material = Enum.Material.Metal,
 			Parent = model,
@@ -355,7 +355,7 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		makePart({
 			Name = "VaultTrim",
 			Size = Vector3.new(8.8, 0.8, 6.8),
-			CFrame = origin * CFrame.new(0, 7.5, 33.2),
+			CFrame = origin * CFrame.new(0, 7.5, 52),
 			Color = Color3.fromRGB(241, 196, 15),
 			Material = Enum.Material.Neon,
 			Parent = model,
@@ -385,11 +385,11 @@ function PlotManager.createAllPlots(): { PlotInstance }
 		vaultScreenLabel.Font = Enum.Font.FredokaOne
 		vaultScreenLabel.Parent = screenFrame
 
-		-- Pad circular de Coleta de Dinheiro
+		-- Pad circular de Coleta de Dinheiro (14, 1.35, 50)
 		local collectPad = createCircularPad(
 			model,
 			"CollectPad",
-			origin * CFrame.new(10, 1.35, 32),
+			origin * CFrame.new(14, 1.35, 50),
 			7.8,
 			Color3.fromRGB(255, 238, 120),
 			Color3.fromRGB(241, 196, 15)

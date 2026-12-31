@@ -208,11 +208,19 @@ local function spawnVisitor(plotName: string, startPos: Vector3, targetPos: Vect
 	local shirt = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
 	local skin = SKIN_COLORS[math.random(1, #SKIN_COLORS)]
 
-	local torso = makeVisitorPart(npc, "Torso", Vector3.new(1.5, 1.7, 0.9), lookCF, shirt)
+	local torso = makeVisitorPart(npc, "Torso", Vector3.new(1.35, 1.55, 0.85), lookCF, shirt)
 	npc.PrimaryPart = torso
 
-	local head = makeVisitorPart(npc, "Head", Vector3.new(1.25, 1.25, 1.25), lookCF * CFrame.new(0, 1.5, 0), skin, Enum.PartType.Ball)
-	makeVisitorPart(npc, "Legs", Vector3.new(1.4, 1.4, 0.8), lookCF * CFrame.new(0, -1.5, 0), Color3.fromRGB(48, 56, 74))
+	local head = makeVisitorPart(npc, "Head", Vector3.new(1.2, 1.2, 1.2), lookCF * CFrame.new(0, 1.45, 0), skin, Enum.PartType.Ball)
+	local capCol = SHIRT_COLORS[math.random(1, #SHIRT_COLORS)]
+	makeVisitorPart(npc, "CapTop", Vector3.new(0.45, 1.28, 1.28), lookCF * CFrame.new(0, 1.88, 0) * CFrame.Angles(0, 0, math.rad(90)), capCol, Enum.PartType.Cylinder)
+	makeVisitorPart(npc, "CapBrim", Vector3.new(0.95, 0.16, 0.55), lookCF * CFrame.new(0, 1.72, -0.68), capCol)
+	for _, sx in ipairs({ -0.35, 0.35 }) do
+		makeVisitorPart(npc, "Leg", Vector3.new(1.35, 0.5, 0.5), lookCF * CFrame.new(sx, -1.42, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(48, 56, 74), Enum.PartType.Cylinder)
+	end
+	for _, sx in ipairs({ -0.92, 0.92 }) do
+		makeVisitorPart(npc, "Arm", Vector3.new(1.2, 0.42, 0.42), lookCF * CFrame.new(sx, 0.12, 0) * CFrame.Angles(0, 0, math.rad(90)), shirt, Enum.PartType.Cylinder)
+	end
 
 	-- Balão colorido opcional para dar charme de parque!
 	if math.random(1, 2) == 1 then

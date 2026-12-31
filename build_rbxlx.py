@@ -104,30 +104,33 @@ def part_item(
 
 def build_editor_preview() -> str:
     parts: list[str] = []
-    # Gramado principal
-    parts.append(part_item("Ground", (440, 2, 440), (0, -1, 0), (88, 177, 82), MAT_GRASS))
+    # Gramado principal ampliado
+    parts.append(part_item("Ground", (660, 2, 660), (0, -1, 0), (88, 177, 82), MAT_GRASS))
     # Praça circular + meio-fio
     parts.append(part_item("PlazaCurb", (1.6, 68, 68), (0, 0.1, 0), (190, 196, 204), MAT_CONCRETE, SHAPE_CYLINDER, (0, 0, 90)))
     parts.append(part_item("CentralPlaza", (2, 64, 64), (0, 0.25, 0), (238, 240, 242), MAT_COBBLESTONE, SHAPE_CYLINDER, (0, 0, 90)))
-    # Calçadas
-    parts.append(part_item("PathNorthSouth", (16, 0.65, 220), (0, 0.35, 0), (224, 218, 204), MAT_CONCRETE))
-    parts.append(part_item("PathEastWest", (220, 0.65, 16), (0, 0.35, 0), (224, 218, 204), MAT_CONCRETE))
+    # Calçadas principais e avenidas (Z = ±58)
+    parts.append(part_item("PathNorthSouth", (18, 0.65, 320), (0, 0.35, 0), (224, 218, 204), MAT_CONCRETE))
+    parts.append(part_item("PathEastWest", (320, 0.65, 18), (0, 0.35, 0), (224, 218, 204), MAT_CONCRETE))
+    for bz in (-58, 58):
+        parts.append(part_item(f"Boulevard_{bz}", (240, 0.65, 16), (0, 0.35, bz), (224, 218, 204), MAT_CONCRETE))
     # Fonte central preview
     parts.append(part_item("FountainBasin", (2.6, 17, 17), (0, 1.6, 0), (220, 224, 232), MAT_MARBLE, SHAPE_CYLINDER, (0, 0, 90)))
     parts.append(part_item("FountainWater", (2.0, 14.2, 14.2), (0, 2.3, 0), (52, 195, 240), MAT_NEON, SHAPE_CYLINDER, (0, 0, 90)))
     parts.append(part_item("FountainColumn", (8.2, 2.8, 2.8), (0, 5.6, 0), (245, 247, 250), MAT_MARBLE, SHAPE_CYLINDER, (0, 0, 90)))
 
-    # 4 terrenos (mesmas posições de TycoonConfig.PlotTransforms)
-    plots = [(-85, -90, 0), (85, -90, 0), (-85, 90, 180), (85, 90, 180)]
+    # 4 terrenos ampliados (150 x 170, mesmas posições de TycoonConfig.PlotTransforms)
+    plots = [(-105, -135, 0), (105, -135, 0), (-105, 135, 180), (105, 135, 180)]
     for idx, (px, pz, ry) in enumerate(plots, start=1):
-        parts.append(part_item(f"PlotBase_{idx}", (90, 2, 110), (px, 0, pz), (108, 192, 98), MAT_GRASS, rot=(0, ry, 0)))
-        parts.append(part_item(f"ParkFloor_{idx}", (82, 0.45, 102), (px, 1.1, pz), (232, 226, 212), MAT_COBBLESTONE, rot=(0, ry, 0)))
-        sign_z = pz + (50 if ry == 0 else -50)
+        dir_z = 1 if ry == 0 else -1
+        parts.append(part_item(f"PlotBase_{idx}", (150, 2, 170), (px, 0, pz), (108, 192, 98), MAT_GRASS, rot=(0, ry, 0)))
+        parts.append(part_item(f"ParkFloor_{idx}", (140, 0.45, 160), (px, 1.1, pz), (232, 226, 212), MAT_COBBLESTONE, rot=(0, ry, 0)))
+        sign_z = pz + 76 * dir_z
         parts.append(part_item(f"ArchSign_{idx}", (24, 4.4, 2.4), (px, 15.8, sign_z), (41, 128, 185), rot=(0, ry, 0)))
         parts.append(part_item(f"ArchPillarL_{idx}", (2.4, 14.5, 2.4), (px - 10.5, 8.2, sign_z), (231, 76, 60), rot=(0, ry, 0)))
         parts.append(part_item(f"ArchPillarR_{idx}", (2.4, 14.5, 2.4), (px + 10.5, 8.2, sign_z), (231, 76, 60), rot=(0, ry, 0)))
-        conv_z = pz + (2 if ry == 0 else -2)
-        parts.append(part_item(f"Conveyor_{idx}", (6, 1.1, 54), (px, 1.8, conv_z), (50, 58, 70), MAT_CONCRETE, rot=(0, ry, 0)))
+        conv_z = pz + 16 * dir_z
+        parts.append(part_item(f"Conveyor_{idx}", (6, 1.1, 62), (px, 1.8, conv_z), (50, 58, 70), MAT_CONCRETE, rot=(0, ry, 0)))
 
     inner = "".join(parts)
     spawn = part_item(
